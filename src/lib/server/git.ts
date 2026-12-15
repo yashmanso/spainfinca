@@ -1,12 +1,12 @@
 /**
  * "Save to GitHub": commits the listing data and pushes it. Server only.
- * Only data/listings, data/photos and data/snapshots are staged, so app code is never committed by accident.
+ * Only data/listings, data/photos, data/snapshots and data/market are staged, so app code is never committed by accident.
  */
 import { execFile } from "node:child_process";
 import { promisify } from "node:util";
 
 const run = promisify(execFile);
-const PATHS = ["data/listings", "data/photos", "data/snapshots"];
+const PATHS = ["data/listings", "data/photos", "data/snapshots", "data/market"];
 
 async function git(args: string[], raw = false) {
   const { stdout, stderr } = await run("git", args, { cwd: process.cwd(), maxBuffer: 10 * 1024 * 1024 });
@@ -22,7 +22,9 @@ export interface GitStatus {
   error?: string;
 }
 
-const idOf = (p: string) => p.replace(/^data\/(listings|photos|snapshots)\//, "").split("/")[0].replace(/\.json$/, "");
+/** The listing id a changed file belongs to. Market snapshots count as "area <name>". */
+const idOf = (p: string) =>
+  p.startsWith("data/market/") ? `area ${p.split("/")[2]}` : p.replace(/^data\/(listings|photos|snapshots)\//, "").split("/")[0].replace(/\.json$/, "");
 
 export async function status(): Promise<GitStatus> {
   try {
@@ -34,7 +36,7 @@ export async function status(): Promise<GitStatus> {
     for (const line of lines) {
       const code = line.slice(0, 2);
       const file = line.slice(3);
-      if (!file.startsWith("data/listings/")) continue;
+      if (!file.startsWith("data/listings/") && !(file.startsWith("data/market/") && file.endsWith(".json"))) continue;
       const id = idOf(file);
       if (code.includes("?") || code.includes("A")) added.add(id);
       else if (code.includes("D")) removed.add(id);

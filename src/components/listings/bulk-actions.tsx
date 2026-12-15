@@ -1,6 +1,7 @@
 "use client";
 import { useState } from "react";
-import { DownloadCloud, Loader2, MapPinned } from "lucide-react";
+import Link from "next/link";
+import { DownloadCloud, ListChecks, Loader2, MapPinned } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { notifyDataChanged } from "@/components/layout/save-to-github";
 import type { Listing } from "@/lib/types";
@@ -46,8 +47,11 @@ export function BulkActions({ listings, onDone }: { listings: Listing[]; onDone:
 
   return (
     <div className="flex flex-wrap items-center gap-2 text-sm">
-      <Button variant="outline" size="sm" onClick={updateAll} disabled={!!busy || listings.length === 0}>
-        <DownloadCloud /> Update all
+      <Button size="sm" nativeButton={false} render={<Link href="/check?start=1" />} title="Opens each idealista listing in turn. One bookmark click per house brings in the latest price.">
+        <ListChecks /> Check all on idealista
+      </Button>
+      <Button variant="outline" size="sm" onClick={updateAll} disabled={!!busy || listings.length === 0} title="Reads the saved copies of all pages again. Fast, but cannot see new prices.">
+        <DownloadCloud /> Re-read saved pages
       </Button>
       {missing.length > 0 && (
         <Button variant="outline" size="sm" onClick={nearbyAll} disabled={!!busy}>

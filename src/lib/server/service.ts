@@ -133,3 +133,25 @@ export async function refreshListing(id: string): Promise<RefreshResult | null> 
   }
   return { mode, changes: result.changes, blockedReason: live.ok ? undefined : live.reason, listing: result.listing };
 }
+
+/**
+ * "Check all on idealista" (decision D021): a house you already saved is updated without the review form.
+ * Your photo choices, notes, verdict and hand-corrected position are kept. Returns null for a house not saved yet,
+ * which then goes to the normal review form.
+ */
+export async function quickUpdate(parsed: import("@/lib/types").ParsedListing, html: string) {
+  const old = await getListing(parsed.id);
+  if (!old) return null;
+  const idx = (role: "view" | "house") => {
+    const src = old.photos.find((x) => x.role === role)?.sourceUrl;
+    const i = src ? parsed.images.indexOf(src) : -1;
+    return i >= 0 ? i : null;
+  };
+  if (old.location.lat !== null) parsed.location = { ...parsed.location, lat: old.location.lat, lng: old.location.lng, precision: old.location.precision };
+  const r = await saveImport({ parsed, view: idx("view"), house: idx("house") }, html, "updated");
+  if (old.photos.length && !old.photos.every((ph) => parsed.images.includes(ph.sourceUrl))) {
+    r.listing.photos = old.photos;
+    await writeListing(r.listing);
+  }
+  return { id: parsed.id, changes: r.changes, price: r.listing.facts.price, active: r.listing.activeOnSite };
+}

@@ -159,3 +159,43 @@ export function diffListing(old: Listing, next: ParsedListing): HistoryEntry["ch
   }
   return changes;
 }
+
+// ---- Market snapshots (decision D020): data/market/<areaKey>/<date>.json and the raw page as <date>-<n>.html.gz ----
+
+const MARKET = path.join(DATA, "market");
+const validAreaKey = (k: string) => /^[a-z0-9,_-]{1,120}$/i.test(k);
+
+/** Saves one search page. Results from more pages of the same search on the same day are merged. */
+export async function saveMarketSnapshot(s: import("@/lib/types").MarketSnapshot, html: string): Promise<import("@/lib/types").MarketSnapshot> {
+  if (!validAreaKey(s.areaKey)) throw new Error(`Invalid area: ${s.areaKey}`);
+  const dir = path.join(MARKET, s.areaKey);
+  await mkdir(dir, { recursive: true });
+  const file = path.join(dir, `${s.date}.json`);
+  let merged = s;
+  if (existsSync(file)) {
+    const old = JSON.parse(await readFile(file, "utf8")) as import("@/lib/types").MarketSnapshot;
+    const byId = new Map(old.items.map((i) => [i.id, i]));
+    for (const i of s.items) byId.set(i.id, i);
+    merged = { ...old, totalResults: s.totalResults ?? old.totalResults, items: [...byId.values()] };
+  }
+  await writeFile(file, JSON.stringify(merged, null, 2) + "\n");
+  const n = (await readdir(dir)).filter((f) => f.startsWith(s.date) && f.endsWith(".html.gz")).length + 1;
+  await writeFile(path.join(dir, `${s.date}-${n}.html.gz`), gzipSync(html, { level: 9 }));
+  return merged;
+}
+
+export async function listMarket(): Promise<Array<import("@/lib/types").MarketSnapshot>> {
+  if (!existsSync(MARKET)) return [];
+  const out: Array<import("@/lib/types").MarketSnapshot> = [];
+  for (const area of await readdir(MARKET)) {
+    const dir = path.join(MARKET, area);
+    if (!validAreaKey(area) || !existsSync(dir)) continue;
+    for (const f of (await readdir(dir)).filter((x) => x.endsWith(".json"))) out.push(JSON.parse(await readFile(path.join(dir, f), "utf8")));
+  }
+  return out;
+}
+
+export async function deleteMarketArea(areaKey: string): Promise<void> {
+  if (!validAreaKey(areaKey)) throw new Error(`Invalid area: ${areaKey}`);
+  await rm(path.join(MARKET, areaKey), { recursive: true, force: true });
+}

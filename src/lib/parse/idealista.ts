@@ -35,6 +35,8 @@ export function fromIdealista($: CheerioAPI, html: string): Partial {
 
   const priceText = $(".info-data-price").first().text() || $(".price-features__container .price").first().text();
   out.facts.price = parseNumber(priceText);
+  // After a price cut idealista shows the earlier price and the drop: "399,000 €  410,000 €  3%" (seen on a real page).
+  out.facts.previousPrice = parseNumber($(".info-data .pricedown_price").first().text());
   // Idealista states the price per built m² next to the price ("1,588 €/m²").
   out.facts.pricePerM2 = parseNumber($(".info-data-price-by-area").first().text()) ?? parseNumber($(".squaredmeterprice span").last().text());
 

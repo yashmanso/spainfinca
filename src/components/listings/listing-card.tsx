@@ -4,6 +4,7 @@ import { Badge } from "@/components/ui/badge";
 import type { Listing } from "@/lib/types";
 import { eur, eurSmall, land, m2, photoSrc, pricePerLandM2, pricePerM2, verdictOf } from "@/lib/format";
 import { cn } from "@/lib/utils";
+import { priceChange } from "@/lib/prices";
 
 function Photo({ l, role }: { l: Listing; role: "view" | "house" }) {
   const p = l.photos.find((x) => x.role === role);
@@ -25,7 +26,7 @@ function Photo({ l, role }: { l: Listing; role: "view" | "house" }) {
 export function ListingCard({ l, selected, onHover }: { l: Listing; selected?: boolean; onHover?: (id: string | null) => void }) {
   const v = verdictOf(l.verdict);
   const ppm = pricePerM2(l);
-  const lastPrice = [...l.history].reverse().find((h) => h.changes.price);
+  const change = priceChange(l);
   return (
     <Link
       href={`/listing/${l.id}`}
@@ -57,9 +58,9 @@ export function ListingCard({ l, selected, onHover }: { l: Listing; selected?: b
           {[l.location.municipality, l.location.province].filter(Boolean).join(", ") || l.location.district || "Unknown place"}
         </span>
         {!l.activeOnSite && <Badge variant="destructive">Off the market</Badge>}
-        {lastPrice && (
-          <Badge variant="outline">
-            Price {Number(lastPrice.changes.price[1]) < Number(lastPrice.changes.price[0]) ? "dropped" : "changed"}
+        {change && (
+          <Badge variant="outline" className={change.pct < 0 ? "border-emerald-500/50 text-emerald-500" : "border-amber-500/50 text-amber-500"}>
+            {change.pct < 0 ? "Dropped" : "Rose"} {Math.abs(change.pct)}%
           </Badge>
         )}
         {l.nearby?.places.internationalSchool.length ? (

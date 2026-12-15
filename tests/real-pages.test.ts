@@ -36,3 +36,13 @@ describe("real idealista pages", () => {
     });
   }
 });
+
+describe("real price cut", () => {
+  const folder = path.join(dir, "idealista-111985344");
+  it.skipIf(!existsSync(folder))("reads the earlier price next to a cut (399,000 € was 410,000 €)", () => {
+    const html = gunzipSync(readFileSync(path.join(folder, readdirSync(folder).sort()[0]))).toString("utf8");
+    const p = parsePage({ url: "https://www.idealista.com/en/inmueble/111985344/", html });
+    expect(p.facts.price).toBe(399000);
+    expect(p.facts.previousPrice).toBe(410000);
+  });
+});

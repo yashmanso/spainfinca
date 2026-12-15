@@ -12,6 +12,7 @@ import { cn } from "@/lib/utils";
 const ALL_TABS = [
   { href: "/", label: "Map" },
   { href: "/compare", label: "Compare" },
+  { href: "/prices", label: "Prices" },
   { href: "/import", label: "Add listing" },
   { href: "/guide", label: "Laws & taxes" },
   { href: "/decisions", label: "Decisions", localOnly: true },

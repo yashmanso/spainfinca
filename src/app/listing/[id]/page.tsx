@@ -14,6 +14,7 @@ import type { Listing, Place, PlaceCategory, Verdict } from "@/lib/types";
 import { daysAgo, eur, eurSmall, land, m2, num, photoSrc, PRECISION_LABEL, pricePerLandM2, pricePerM2, VERDICTS } from "@/lib/format";
 import { cn } from "@/lib/utils";
 import { READ_ONLY } from "@/lib/read-only";
+import { PriceCard } from "@/components/listings/price-card";
 
 const ListingMap = dynamic(() => import("@/components/listings/listing-map"), { ssr: false });
 
@@ -291,6 +292,7 @@ export default function ListingPage({ params }: PageProps<"/listing/[id]">) {
         </div>
 
         <div className="space-y-4">
+          <PriceCard l={l} />
           <Card>
             <CardHeader>
               <CardTitle>Location</CardTitle>

@@ -21,11 +21,11 @@ const nextConfig: NextConfig = {
   // Naming them here makes Vercel ship them with the server code. Snapshots stay out (only needed locally).
   // Locally the files are read straight from disk, so this only matters on Vercel.
   outputFileTracingIncludes: {
-    "/*": ["./data/listings/**/*", "./data/photos/**/*"],
+    "/*": ["./data/listings/**/*", "./data/photos/**/*", "./data/market/**/*.json"],
   },
   // The decision log and progress log are not part of the online copy (decision D017).
   outputFileTracingExcludes: {
-    "/*": ["./data/progress.json", "./docs/**/*", "./data/snapshots/**/*"],
+    "/*": ["./data/progress.json", "./docs/**/*", "./data/snapshots/**/*", "./data/market/**/*.html.gz"],
   },
   env: {
     NEXT_PUBLIC_READ_ONLY: readOnly ? "1" : "",

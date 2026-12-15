@@ -42,6 +42,8 @@ export interface Facts {
   yearBuilt: number | null;
   /** Price per built m² as the listing site states it. Older files lack it, so it is optional. */
   pricePerM2?: number | null;
+  /** The earlier price idealista shows next to a price cut ("410,000 €  3%"). Optional because older files lack it. */
+  previousPrice?: number | null;
 }
 
 export interface Place {
@@ -129,4 +131,30 @@ export const emptyFacts = (): Facts => ({
   energyCertificate: null,
   yearBuilt: null,
   pricePerM2: null,
+  previousPrice: null,
 });
+
+/** One property on a search results page (decision D020). Only what the result card shows. */
+export interface MarketItem {
+  id: string;
+  url: string;
+  title: string;
+  price: number | null;
+  builtArea: number | null;
+  bedrooms: number | null;
+  /** Previous price when the card shows a price cut. */
+  previousPrice: number | null;
+}
+
+/** All results you sent from one search page (or several pages of the same search) on one day. */
+export interface MarketSnapshot {
+  /** Stable key from the search address, for example "venta-viviendas_axarquia_con-chalets". */
+  areaKey: string;
+  /** The heading of the search page, for example "Country houses for sale in Axarquía". */
+  areaName: string;
+  url: string;
+  date: string;
+  /** How many results the site says the search has, when the page states it. */
+  totalResults: number | null;
+  items: MarketItem[];
+}

@@ -129,3 +129,25 @@ Every consequential choice in this project. Each entry has the options, the choi
 - Chosen: No change in how data travels. The online map page now says when the copy was built, and the version label uses the commit Vercel reports.
 - Why: GitHub had all 12 houses and Vercel's build reports on GitHub showed every push built successfully. The newest one finished about 50 seconds after the save. A check of the online copy right after showed all 12. The gap is the build time, and an open browser tab also keeps the old list until it is reloaded.
 - Lesson: When two copies disagree, check each step of the path in order (computer, GitHub, build, live site) before changing code. Here every step worked, and the cause was timing.
+
+## D020 - Price changes and area prices (2026-12-15)
+- Asked: A way to know how the price of the same house changes, and what houses in the area cost. Options A, B1 and B2 were chosen after a proposal.
+- Options: A (price history of your houses), B1 (compare with your own houses), B2 (area snapshots from idealista search pages), B3 (official sale prices).
+- Chosen: A, B1 and B2, shown in a new Prices tab and a Price card on every listing. A reads idealista's own "previous price and drop" next to a cut (found on one of your real pages, 399,000 € was 410,000 €), so cuts made before you saved a house count too. B1 compares each house's €/m² built and land with the median of your other houses in the same town, district and province. B2 turns an idealista search results page sent with the bookmark into a dated market snapshot, and pages 2 and 3 of the same search on the same day are combined.
+- Why: All three use pages you open yourself, which keeps to idealista's terms (D002). The median is used instead of the average because one luxury villa would otherwise distort the typical price of an area.
+- Trade-off: These are asking prices, not sale prices. The search page reader was built from idealista's known layout and a synthetic page. Its raw pages are saved, so it can be corrected once a real search page has been sent.
+- Lesson: Compare like with like. A median of a few similar houses tells you more than a national average of everything.
+
+## D021 - Checking all houses for new prices (2026-12-15)
+- Asked: One button to update all listings at once instead of one page at a time.
+- Options: Let the app download every idealista page (forbidden by idealista's terms, and blocked during testing). Re-read saved pages only (fast, but blind to new prices). A guided walk through all houses in one tab.
+- Chosen: "Check all on idealista". The app opens your houses one after another in the same tab, oldest checked first. On each, one bookmark click saves the update without the review form and opens the next house. A summary lists what changed. "Re-read saved pages" stays as a second, faster button.
+- Why: This is as close to automatic as the site's terms allow. You still open each page yourself, but the clicking, saving and navigating are done for you.
+- Trade-off: About 10 seconds and one click per house. The bookmark must be dragged again once, because the new version knows the check mode.
+- Lesson: When full automation is not allowed, remove every step except the one that must stay human.
+
+## D022 - Official sale prices (B3) are not automated (2026-12-15)
+- Asked: Is there no way to automate B3?
+- Chosen: Not automated. The Notaries' portal (penotariado.com) has the right data (real sale prices per m² by town and postal code since 2007), but it offers no download, no API and no reuse licence, and it showed only a maintenance page during the check.
+- Why: Automating it would mean copying the private requests behind its map, which is fragile and not something the site permits. Official open data that may be downloaded (the Ministry's valuation statistics) covers only towns above 25,000 people, which leaves out the villages you look at.
+- Lesson: Check the licence before building on someone else's data. "Publicly visible" and "free to reuse" are different things.
