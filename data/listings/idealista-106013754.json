@@ -114,7 +114,17 @@
   ],
   "addedAt": "2026-12-15T20:32:34.639Z",
   "updatedAt": "2026-12-15T20:32:34.639Z",
-  "nearby": null,
+  "nearby": {
+    "computedAt": "2026-12-15T20:32:35.339Z",
+    "from": "exact",
+    "places": {
+      "supermarket": [],
+      "kindergarten": [],
+      "school": [],
+      "internationalSchool": []
+    },
+    "error": "Unexpected token '<', \"<?xml vers\"... is not valid JSON"
+  },
   "history": [
     {
       "date": "2026-12-15T20:32:34.639Z",
