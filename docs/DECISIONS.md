@@ -73,3 +73,17 @@ Every consequential choice in this project. Each entry has the options, the choi
 - Chosen: npm run serve builds and starts the production server on http://localhost:9999. npm run update pulls, installs, builds and restarts in one command.
 - Why: The production build is faster and matches what is tested. Port 9999 keeps it apart from skattochsont on 7777, so both can run at once.
 - Lesson: Give each local project its own fixed port, and keep a list of which port belongs to which project.
+
+## D012 - How the laws and taxes guide is built (2026-12-15)
+- Asked: A tab that clearly explains the laws, regulations and taxes, preferably in a graphical way.
+- Options: Long text pages. Structured data with visuals (calculator, timeline, traffic lights, calendar).
+- Chosen: Structured data in src/data/guide.ts shown as six visual tabs. Every figure carries a status (Checked, Confirm, Typical), its sources and the date it was checked, the same rule skattochsont uses for tax numbers.
+- Why: A calculator answers "how much cash do I need" directly. A traffic-light list tells you what kills a finca purchase and what is only a nuisance. Status labels show where the research is solid and where you must ask a professional.
+- Trade-off: Laws change. Each item has a date, so stale items are easy to spot and update. Research used about 10 web searches, mostly official sources (BOE, BOJA, Agencia Tributaria, Junta de Andalucía) and established law and tax firms.
+- Lesson: When you summarise rules for yourself, record where each fact came from and how sure you are. In two years you will not remember which facts were solid.
+
+## D013 - Corrections found during research (2026-12-15)
+- Asked: Nothing. These are corrections to my own starting assumptions, recorded so you can see how research changed the content.
+- Chosen: The guide states that the 1976 Sweden–Spain tax treaty applies. I had first assumed Sweden ended it, but that happened with Portugal and Greece, and Spain's tax agency still applies the Swedish treaty to pensions. The 6-year limit for illegal works on rustic land is marked Confirm, because I could not read the exact article of LISTA.
+- Why: Showing what was checked and what was corrected makes the guide more trustworthy than presenting everything with equal confidence.
+- Lesson: Write down your assumptions before researching, then check each one. The ones you are most sure of are the ones you forget to check.

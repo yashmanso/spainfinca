@@ -123,7 +123,7 @@ export function parseDecisions(markdown: string): Decision[] {
       continue;
     }
     if (!current) continue;
-    const f = line.match(/^\s*-\s*([A-Z][A-Za-z ]{1,30}):\s*(.*)$/);
+    const f = line.match(/^\s*-\s*([A-Z][A-Za-z -]{1,30}):\s*(.*)$/);
     if (f) {
       const value = stripMarkdown(f[2]);
       current.fields.push({ key: f[1].trim(), value });
