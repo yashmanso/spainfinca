@@ -92,7 +92,7 @@
   "addedAt": "2026-12-15T20:34:54.677Z",
   "updatedAt": "2026-12-15T20:34:54.677Z",
   "nearby": {
-    "computedAt": "2026-12-15T20:34:55.174Z",
+    "computedAt": "2026-12-15T20:41:35.120Z",
     "from": "exact",
     "places": {
       "supermarket": [],
@@ -100,7 +100,7 @@
       "school": [],
       "internationalSchool": []
     },
-    "error": "Unexpected token '<', \"<?xml vers\"... is not valid JSON"
+    "error": "No map server could answer. overpass-api.de: HTTP 502. maps.mail.ru: busy (HTTP 504). overpass.kumi.systems: runtime error: open64: 2 No such file or directory /opt/osm/db//osm3s_osm_base Unix_Socket::7. overpass.private.coffee: runtime error: open64: 2 No such file or directory /opt/osm/db//osm3s_osm_base Unix_Socket::7. Try again in a few minutes."
   },
   "history": [
     {
