@@ -10,18 +10,20 @@
     "plotArea": 1792,
     "bedrooms": 3,
     "bathrooms": 2,
-    "propertyType": null,
+    "propertyType": "Estate",
     "condition": "Second hand/good condition",
     "energyCertificate": "D",
-    "yearBuilt": null
+    "yearBuilt": null,
+    "pricePerM2": 3252
   },
   "location": {
     "lat": 36.8334485,
     "lng": -3.9748725,
     "precision": "exact",
-    "address": "Costa del Sol Oriental - Axarquía, Malaga",
-    "municipality": "Costa del Sol Oriental - Axarquía, Malaga",
-    "province": null
+    "address": null,
+    "municipality": "Competa",
+    "province": "Malaga",
+    "district": "Costa del Sol Oriental - Axarquía"
   },
   "features": [
     "Estate",
@@ -87,23 +89,160 @@
     }
   ],
   "addedAt": "2026-12-15T20:34:22.959Z",
-  "updatedAt": "2026-12-15T20:34:22.959Z",
+  "updatedAt": "2026-12-15T20:56:11.077Z",
   "nearby": {
-    "computedAt": "2026-12-15T20:34:23.523Z",
+    "computedAt": "2026-12-15T20:49:51.808Z",
     "from": "exact",
     "places": {
-      "supermarket": [],
-      "kindergarten": [],
-      "school": [],
-      "internationalSchool": []
-    },
-    "error": "Unexpected token '<', \"<?xml vers\"... is not valid JSON"
+      "supermarket": [
+        {
+          "name": "Eroski",
+          "lat": 36.8329709,
+          "lng": -3.9752898,
+          "km": 0.1,
+          "driveMin": 1,
+          "driveKm": 0.4
+        },
+        {
+          "name": "Emilo",
+          "lat": 36.8326548,
+          "lng": -3.9757848,
+          "km": 0.1,
+          "driveMin": 1,
+          "driveKm": 0.5
+        },
+        {
+          "name": "(unnamed)",
+          "lat": 36.8329085,
+          "lng": -3.9740728,
+          "km": 0.1,
+          "driveMin": 1,
+          "driveKm": 0.3
+        }
+      ],
+      "kindergarten": [
+        {
+          "name": "Escuela Infantil",
+          "lat": 36.7881182,
+          "lng": -3.8943473,
+          "km": 8.8,
+          "driveMin": 37,
+          "driveKm": 26.4
+        },
+        {
+          "name": "(unnamed)",
+          "lat": 36.7481685,
+          "lng": -4.0570363,
+          "km": 12,
+          "driveMin": 33,
+          "driveKm": 26.1
+        },
+        {
+          "name": "Pequenecos II",
+          "lat": 36.7446847,
+          "lng": -3.8849561,
+          "km": 12.7,
+          "driveMin": 34,
+          "driveKm": 25.3
+        }
+      ],
+      "school": [
+        {
+          "name": "Colegio de Educación Infantil y Primaria Cándido Lara",
+          "lat": 36.8342051,
+          "lng": -3.9767881,
+          "km": 0.2,
+          "driveMin": 2,
+          "driveKm": 0.8
+        },
+        {
+          "name": "(unnamed)",
+          "lat": 36.8557138,
+          "lng": -4.0235702,
+          "km": 5,
+          "driveMin": 18,
+          "driveKm": 10.5
+        },
+        {
+          "name": "Colegio de Educación Infantil y Primaria Ramón María del Valle Inclán",
+          "lat": 36.8154076,
+          "lng": -4.0425147,
+          "km": 6.3,
+          "driveMin": 25,
+          "driveKm": 15.5
+        }
+      ],
+      "internationalSchool": [
+        {
+          "name": "The British School of Málaga",
+          "lat": 36.7387753,
+          "lng": -4.3814514,
+          "km": 37.7,
+          "driveMin": 58,
+          "driveKm": 58
+        },
+        {
+          "name": "Liceo Francés Internacional de Málaga",
+          "lat": 36.7296507,
+          "lng": -4.382672,
+          "km": 38.1,
+          "driveMin": 58,
+          "driveKm": 58.1
+        },
+        {
+          "name": "Colegio Internacional de Granada",
+          "lat": 37.0567763,
+          "lng": -3.6445998,
+          "km": 38.4,
+          "driveMin": 85,
+          "driveKm": 100.8
+        },
+        {
+          "name": "Colegio Diocesano Internacional Virgen de Gracia",
+          "lat": 37.1727916,
+          "lng": -3.6058059,
+          "km": 50,
+          "driveMin": 97,
+          "driveKm": 115.1
+        },
+        {
+          "name": "Kings English",
+          "lat": 36.615787,
+          "lng": -4.5105799,
+          "km": 53.5,
+          "driveMin": 77,
+          "driveKm": 82.2
+        }
+      ]
+    }
   },
   "history": [
     {
       "date": "2026-12-15T20:34:22.959Z",
       "kind": "added",
       "changes": {}
+    },
+    {
+      "date": "2026-12-15T20:56:00.794Z",
+      "kind": "reparsed",
+      "changes": {
+        "pricePerM2": [
+          null,
+          3252
+        ],
+        "propertyType": [
+          null,
+          "Estate"
+        ],
+        "town": [
+          "Costa del Sol Oriental - Axarquía, Malaga",
+          "Competa"
+        ],
+        "province": [
+          null,
+          "Malaga"
+        ]
+      }
     }
   ],
   "notes": "",

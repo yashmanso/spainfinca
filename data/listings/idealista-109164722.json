@@ -123,15 +123,130 @@
   "addedAt": "2026-12-15T20:44:00.340Z",
   "updatedAt": "2026-12-15T20:44:00.340Z",
   "nearby": {
-    "computedAt": "2026-12-15T20:44:00.881Z",
+    "computedAt": "2026-12-15T20:49:35.443Z",
     "from": "approximate",
     "places": {
-      "supermarket": [],
-      "kindergarten": [],
-      "school": [],
-      "internationalSchool": []
-    },
-    "error": "No map server could answer. overpass-api.de: HTTP 502. maps.mail.ru: busy (HTTP 504). overpass.kumi.systems: runtime error: open64: 2 No such file or directory /opt/osm/db//osm3s_osm_base Unix_Socket::7. overpass.private.coffee: runtime error: open64: 2 No such file or directory /opt/osm/db//osm3s_osm_base Unix_Socket::7. Try again in a few minutes."
+      "supermarket": [
+        {
+          "name": "Supermercado Juanita",
+          "lat": 36.7464323,
+          "lng": -3.6631433,
+          "km": 1.6,
+          "driveMin": 8,
+          "driveKm": 4.9
+        },
+        {
+          "name": "Komo Komo",
+          "lat": 36.7594601,
+          "lng": -3.6897783,
+          "km": 2.9,
+          "driveMin": 16,
+          "driveKm": 10.4
+        },
+        {
+          "name": "Lidl",
+          "lat": 36.735801,
+          "lng": -3.6870176,
+          "km": 3.8,
+          "driveMin": 12,
+          "driveKm": 7.5
+        }
+      ],
+      "kindergarten": [
+        {
+          "name": "Centro Infantil Chupetes",
+          "lat": 36.7254826,
+          "lng": -3.5362693,
+          "km": 11.5,
+          "driveMin": 16,
+          "driveKm": 16.7
+        },
+        {
+          "name": "Centro de Educación Infantil Pompitas",
+          "lat": 36.7426029,
+          "lng": -3.5239491,
+          "km": 12,
+          "driveMin": 19,
+          "driveKm": 17.1
+        },
+        {
+          "name": "Centro de Educación Infantil La Cigüeña",
+          "lat": 36.7434697,
+          "lng": -3.5129753,
+          "km": 13,
+          "driveMin": 20,
+          "driveKm": 18.8
+        }
+      ],
+      "school": [
+        {
+          "name": "Colegio de Educación Infantil y Primaria Arcos de Torrecuevas",
+          "lat": 36.7621539,
+          "lng": -3.6905583,
+          "km": 3,
+          "driveMin": 17,
+          "driveKm": 10.8
+        },
+        {
+          "name": "Colegio de Educación Infantil y Primaria La Santa Cruz",
+          "lat": 36.7401898,
+          "lng": -3.6889842,
+          "km": 3.6,
+          "driveMin": 12,
+          "driveKm": 7.8
+        },
+        {
+          "name": "Instituto de Educación Secundaria Al-Ándalus",
+          "lat": 36.7392613,
+          "lng": -3.6908885,
+          "km": 3.8,
+          "driveMin": 15,
+          "driveKm": 9.2
+        }
+      ],
+      "internationalSchool": [
+        {
+          "name": "Colegio Internacional de Granada",
+          "lat": 37.0567763,
+          "lng": -3.6445998,
+          "km": 33,
+          "driveMin": 43,
+          "driveKm": 57.1
+        },
+        {
+          "name": "Colegio Diocesano Internacional Virgen de Gracia",
+          "lat": 37.1727916,
+          "lng": -3.6058059,
+          "km": 46.1,
+          "driveMin": 55,
+          "driveKm": 71.5
+        },
+        {
+          "name": "Agora Granada College International School",
+          "lat": 37.2882419,
+          "lng": -3.6788892,
+          "km": 58.7,
+          "driveMin": 68,
+          "driveKm": 89.1
+        },
+        {
+          "name": "The British School of Málaga",
+          "lat": 36.7387753,
+          "lng": -4.3814514,
+          "km": 64.6,
+          "driveMin": 57,
+          "driveKm": 72.2
+        },
+        {
+          "name": "Liceo Francés Internacional de Málaga",
+          "lat": 36.7296507,
+          "lng": -4.382672,
+          "km": 64.7,
+          "driveMin": 57,
+          "driveKm": 72.4
+        }
+      ]
+    }
   },
   "history": [
     {

@@ -133,7 +133,116 @@
   ],
   "addedAt": "2026-12-15T20:49:00.454Z",
   "updatedAt": "2026-12-15T20:49:00.454Z",
-  "nearby": null,
+  "nearby": {
+    "computedAt": "2026-12-15T20:49:01.075Z",
+    "from": "exact",
+    "places": {
+      "supermarket": [
+        {
+          "name": "Covirán",
+          "lat": 37.1927007,
+          "lng": -3.4656018,
+          "km": 4.8,
+          "driveMin": 24,
+          "driveKm": 15.6
+        },
+        {
+          "name": "Spar",
+          "lat": 37.1926408,
+          "lng": -3.4648508,
+          "km": 4.8,
+          "driveMin": 24,
+          "driveKm": 15.7
+        },
+        {
+          "name": "Pingu",
+          "lat": 37.097829,
+          "lng": -3.3979357,
+          "km": 7.3,
+          "driveMin": 37,
+          "driveKm": 21.8
+        }
+      ],
+      "kindergarten": [
+        {
+          "name": "Pecosetes Centro Infantil",
+          "lat": 37.1550431,
+          "lng": -3.568914,
+          "km": 12,
+          "driveMin": 29,
+          "driveKm": 18.7
+        },
+        {
+          "name": "Escuela Infantil Asunción Linares",
+          "lat": 37.1591981,
+          "lng": -3.5753546,
+          "km": 12.5,
+          "driveMin": 29,
+          "driveKm": 18.6
+        },
+        {
+          "name": "Escuela Infantil Municipal Duende",
+          "lat": 37.1678926,
+          "lng": -3.5853671,
+          "km": 13.5,
+          "driveMin": 34,
+          "driveKm": 18
+        }
+      ],
+      "school": [
+        {
+          "name": "Colegio de Educación Infantil y Primaria Sierra Nevada",
+          "lat": 37.1591705,
+          "lng": -3.4405594,
+          "km": 0.6,
+          "driveMin": 3,
+          "driveKm": 1.4
+        },
+        {
+          "name": "Colegio Público Rural Ribera de Aguas Blancas",
+          "lat": 37.1940589,
+          "lng": -3.4626159,
+          "km": 4.8,
+          "driveMin": 25,
+          "driveKm": 16.1
+        },
+        {
+          "name": "Colegio Público Rural Ribera de Aguas Blancas",
+          "lat": 37.1865894,
+          "lng": -3.4831033,
+          "km": 5.4,
+          "driveMin": 21,
+          "driveKm": 13.7
+        }
+      ],
+      "internationalSchool": [
+        {
+          "name": "Colegio Diocesano Internacional Virgen de Gracia",
+          "lat": 37.1727916,
+          "lng": -3.6058059,
+          "km": 15.3,
+          "driveMin": 31,
+          "driveKm": 19.9
+        },
+        {
+          "name": "Colegio Internacional de Granada",
+          "lat": 37.0567763,
+          "lng": -3.6445998,
+          "km": 21.8,
+          "driveMin": 38,
+          "driveKm": 31.5
+        },
+        {
+          "name": "Agora Granada College International School",
+          "lat": 37.2882419,
+          "lng": -3.6788892,
+          "km": 26.1,
+          "driveMin": 46,
+          "driveKm": 40.5
+        }
+      ]
+    }
+  },
   "history": [
     {
       "date": "2026-12-15T20:49:00.454Z",
