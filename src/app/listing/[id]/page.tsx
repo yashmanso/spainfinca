@@ -3,7 +3,7 @@ import { use, useCallback, useEffect, useRef, useState } from "react";
 import dynamic from "next/dynamic";
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
-import { ArrowLeft, Baby, ExternalLink, GraduationCap, Globe2, Loader2, RefreshCw, ShoppingCart, Star, Trash2 } from "lucide-react";
+import { ArrowLeft, Baby, DownloadCloud, ExternalLink, GraduationCap, Globe2, Loader2, RefreshCw, ShoppingCart, Star, Trash2 } from "lucide-react";
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -11,7 +11,7 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 import { Textarea } from "@/components/ui/textarea";
 import { notifyDataChanged } from "@/components/layout/save-to-github";
 import type { Listing, Place, PlaceCategory, Verdict } from "@/lib/types";
-import { daysAgo, eur, land, m2, num, photoSrc, PRECISION_LABEL, pricePerM2, VERDICTS } from "@/lib/format";
+import { daysAgo, eur, eurSmall, land, m2, num, photoSrc, PRECISION_LABEL, pricePerLandM2, pricePerM2, VERDICTS } from "@/lib/format";
 import { cn } from "@/lib/utils";
 import { READ_ONLY } from "@/lib/read-only";
 
@@ -54,6 +54,8 @@ export default function ListingPage({ params }: PageProps<"/listing/[id]">) {
   const [err, setErr] = useState<string | null>(null);
   const [nearbyBusy, setNearbyBusy] = useState(false);
   const [notes, setNotes] = useState("");
+  const [updating, setUpdating] = useState(false);
+  const [updateMsg, setUpdateMsg] = useState<{ ok: boolean; text: string; blocked?: boolean } | null>(null);
   const autoRan = useRef(false);
 
   const load = useCallback(async () => {
@@ -88,14 +90,36 @@ export default function ListingPage({ params }: PageProps<"/listing/[id]">) {
     return () => clearTimeout(t);
   }, [load]);
 
-  // Distances are looked up once, right after the first save or after the position changed.
+  // Distances are looked up once per visit when they are missing or the last lookup failed.
   useEffect(() => {
-    if (!READ_ONLY && l && !l.nearby && l.location.lat !== null && !autoRan.current) {
+    if (!READ_ONLY && l && (!l.nearby || l.nearby.error) && l.location.lat !== null && !autoRan.current) {
       autoRan.current = true;
       const t = setTimeout(() => void runNearby(), 0);
       return () => clearTimeout(t);
     }
   }, [l, runNearby]);
+
+  /** The Update button: live page if the site allows it, otherwise the saved copy read again (decision D016). */
+  async function update() {
+    setUpdating(true);
+    setUpdateMsg(null);
+    try {
+      const r = await fetch(`/api/listings/${id}/refresh`, { method: "POST" });
+      const j = await r.json();
+      if (!r.ok) throw new Error(j.error ?? `HTTP ${r.status}`);
+      setL(j.listing);
+      notifyDataChanged();
+      const what = j.changes ? `${j.changes} field(s) changed or filled in. See History.` : "Nothing changed.";
+      setUpdateMsg(
+        j.mode === "fetched"
+          ? { ok: true, text: `Downloaded the live page. ${what}` }
+          : { ok: true, blocked: true, text: `Read the saved copy of the page again with the current parser. ${what} The live page could not be downloaded (${j.blockedReason}).` },
+      );
+    } catch (e) {
+      setUpdateMsg({ ok: false, text: (e as Error).message });
+    }
+    setUpdating(false);
+  }
 
   async function remove() {
     if (!l || !window.confirm(`Delete “${l.title}” with its photos and history? You can still undo this until you press Save to GitHub (by restoring with git), after that it is gone from the latest version.`)) return;
@@ -128,7 +152,7 @@ export default function ListingPage({ params }: PageProps<"/listing/[id]">) {
         <div>
           <h1 className="text-2xl font-semibold tracking-tight">{l.title}</h1>
           <p className="text-sm text-muted-foreground">
-            {[l.location.municipality, l.location.province].filter(Boolean).join(", ")} · {l.source} · added {daysAgo(l.addedAt)} · last checked {daysAgo(l.updatedAt)}
+            {[l.location.municipality, l.location.district, l.location.province].filter(Boolean).join(", ")} · {l.source} · added {daysAgo(l.addedAt)} · last checked {daysAgo(l.updatedAt)}
           </p>
         </div>
         <div className="flex flex-wrap gap-2">
@@ -136,12 +160,35 @@ export default function ListingPage({ params }: PageProps<"/listing/[id]">) {
             <ExternalLink /> Open on {l.source}
           </Button>
           {!READ_ONLY && (
+            <Button size="sm" onClick={update} disabled={updating}>
+              {updating ? <Loader2 className="animate-spin" /> : <DownloadCloud />} Update
+            </Button>
+          )}
+          {!READ_ONLY && (
             <Button variant="outline" size="sm" onClick={remove}>
               <Trash2 /> Delete
             </Button>
           )}
         </div>
       </div>
+
+      {updateMsg && (
+        <Alert variant={updateMsg.ok ? "default" : "destructive"}>
+          <AlertTitle>{updateMsg.ok ? "Update finished" : "Update failed"}</AlertTitle>
+          <AlertDescription>
+            <p>{updateMsg.text}</p>
+            {updateMsg.blocked && (
+              <p className="mt-1">
+                For the latest price and description,{" "}
+                <a href={l.url} target="_blank" rel="noreferrer" className="font-medium underline">
+                  open the listing on {l.source}
+                </a>{" "}
+                and click the “Send to Finca Finder” bookmark there.
+              </p>
+            )}
+          </AlertDescription>
+        </Alert>
+      )}
 
       {!l.activeOnSite && (
         <Alert variant="destructive">
@@ -178,6 +225,8 @@ export default function ListingPage({ params }: PageProps<"/listing/[id]">) {
               <Fact label="Built" value={m2(l.facts.builtArea)} />
               <Fact label="Land" value={land(l.facts.plotArea)} />
               <Fact label="€ per built m²" value={eur(ppm)} />
+              <Fact label="€ per m² of land" value={eurSmall(pricePerLandM2(l))} />
+              <Fact label="Type" value={l.facts.propertyType ?? "–"} />
               <Fact label="Bedrooms" value={num(l.facts.bedrooms)} />
               <Fact label="Bathrooms" value={num(l.facts.bathrooms)} />
               <Fact label="Year built" value={l.facts.yearBuilt ? String(l.facts.yearBuilt) : "–"} />
@@ -308,7 +357,7 @@ export default function ListingPage({ params }: PageProps<"/listing/[id]">) {
                 {[...l.history].reverse().map((h, i) => (
                   <li key={i}>
                     <div className="font-medium">
-                      {h.kind === "added" ? "Added" : h.kind === "edited" ? "Edited by you" : h.kind === "removed-from-site" ? "Taken off the market" : "Updated from the site"}
+                      {h.kind === "added" ? "Added" : h.kind === "edited" ? "Edited by you" : h.kind === "removed-from-site" ? "Taken off the market" : h.kind === "reparsed" ? "Re-read from the saved page" : "Updated from the site"}
                       <span className="ml-2 text-xs font-normal text-muted-foreground">{new Date(h.date).toLocaleDateString("en-GB")}</span>
                     </div>
                     {Object.entries(h.changes).map(([k, [a, b]]) => (

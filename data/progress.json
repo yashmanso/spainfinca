@@ -52,6 +52,11 @@
       "id": "P7",
       "name": "Read-only online copy on Vercel",
       "status": "done"
+    },
+    {
+      "id": "P8",
+      "name": "Real-data fixes: parser, Update, nearby",
+      "status": "done"
     }
   ],
   "steps": [
@@ -187,6 +192,34 @@
       "tokens": 20000,
       "kind": "estimate",
       "decision": "D015"
+    },
+    {
+      "phase": "P8",
+      "action": "Diagnosed empty nearby lists: busy main server, broken mirrors returning HTML, slow query (70s); switched to box query (13s)",
+      "tokens": 35000,
+      "kind": "estimate",
+      "decision": "D016"
+    },
+    {
+      "phase": "P8",
+      "action": "Fixed parser on 6 real idealista pages: \u20ac/m\u00b2, town, district, province, type; added real-page regression test",
+      "tokens": 25000,
+      "kind": "estimate",
+      "decision": "D016"
+    },
+    {
+      "phase": "P8",
+      "action": "Added Update and Update all (re-read saved pages, never fetch idealista), nearby retry and bulk lookup, \u20ac/m\u00b2 land",
+      "tokens": 35000,
+      "kind": "estimate",
+      "decision": "D016"
+    },
+    {
+      "phase": "P8",
+      "action": "Hid Decisions and Progress on Vercel; tested read-only build",
+      "tokens": 10000,
+      "kind": "estimate",
+      "decision": "D017"
     }
   ]
 }

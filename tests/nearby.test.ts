@@ -10,7 +10,7 @@ describe("categorise OpenStreetMap results", () => {
     { center: { lat: 36.91, lon: -3.41 }, tags: { amenity: "kindergarten", name: "Escuela Infantil Los Olivos" } },
     { lat: 36.92, lon: -3.43, tags: { amenity: "school", name: "CEIP Padre Majón" } },
     { lat: 36.75, lon: -3.9, tags: { amenity: "school", name: "Sunny View International School" } },
-    { lat: 36.6, lon: -4.5, tags: { amenity: "school", name: "Colegio Alemán", "school:type": "international" } },
+    { lat: 36.75, lon: -3.95, tags: { amenity: "school", name: "Colegio Alemán", "school:type": "international" } },
     { lat: 36.6, lon: -4.5, tags: { amenity: "school", name: "Far ordinary school" } },
     { tags: { shop: "supermarket" } } as OsmElement,
   ];
@@ -24,9 +24,27 @@ describe("categorise OpenStreetMap results", () => {
     expect(r.school.map((p) => p.name)).toEqual(["CEIP Padre Majón"]);
     expect(r.internationalSchool.map((p) => p.name)).toEqual(["Sunny View International School", "Colegio Alemán"]);
   });
-  it("builds a query with both radii", () => {
+  it("builds a fast query: local circle plus a school box", () => {
     const q = overpassQuery(home.lat, home.lng);
     expect(q).toContain("around:15000,36.9,-3.42");
-    expect(q).toContain("around:70000,36.9,-3.42");
+    // A box of about 70 km each way: 0.6288 degrees of latitude.
+    expect(q).toContain('nwr["amenity"="school"](36.2712,');
+    expect(q).not.toContain('"name"~');
+  });
+});
+
+import { readOverpassAnswer } from "@/lib/server/nearby";
+
+describe("readOverpassAnswer", () => {
+  it("reads normal JSON", () => {
+    expect(readOverpassAnswer('{"version":0.6,"elements":[{"lat":1,"lon":2}]}')).toHaveLength(1);
+  });
+  it("turns the HTML error page from the screenshot into a readable error", () => {
+    const html = `<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html><html><body><p>The data included in this document is from www.openstreetmap.org.</p>
+<p><strong style="color:#FF0000">Error</strong>: runtime error: open64: 2 No such file or directory /opt/osm/db//osm3s_osm_base Unix_Socket::4 </p></body></html>`;
+    expect(() => readOverpassAnswer(html)).toThrow(/runtime error: open64/);
+  });
+  it("treats a timeout remark without data as an error", () => {
+    expect(() => readOverpassAnswer('{"elements":[],"remark":"runtime error: Query timed out in \\"query\\" at line 3 after 61 seconds."}')).toThrow(/timed out/);
   });
 });

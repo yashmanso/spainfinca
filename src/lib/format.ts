@@ -11,8 +11,17 @@ export const m2 = (n: number | null | undefined) => (n === null || n === undefin
 export const land = (n: number | null | undefined) =>
   n === null || n === undefined ? "–" : n >= 10000 ? `${(n / 10000).toLocaleString("en-GB", { maximumFractionDigits: 2 })} ha` : m2(n);
 
+/** Price per built m²: the site's own figure when the page states it, otherwise price divided by built area. */
 export const pricePerM2 = (l: Pick<Listing, "facts">) =>
-  l.facts.price && l.facts.builtArea ? Math.round(l.facts.price / l.facts.builtArea) : null;
+  l.facts.pricePerM2 ?? (l.facts.price && l.facts.builtArea ? Math.round(l.facts.price / l.facts.builtArea) : null);
+
+/** Price per m² of land, which says more than built area for a finca. */
+export const pricePerLandM2 = (l: Pick<Listing, "facts">) =>
+  l.facts.price && l.facts.plotArea ? Math.round((l.facts.price / l.facts.plotArea) * 10) / 10 : null;
+
+/** Same as eur, with cents for small numbers such as land prices (€32.3/m²). */
+export const eurSmall = (n: number | null | undefined) =>
+  n === null || n === undefined ? "–" : n < 100 ? `€${n.toLocaleString("en-GB", { maximumFractionDigits: 1 })}` : eur(n);
 
 export const photoSrc = (p: { file: string | null; sourceUrl: string }) => (p.file ? `/api/photos/${p.file}` : p.sourceUrl);
 

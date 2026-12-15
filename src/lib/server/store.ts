@@ -62,6 +62,17 @@ export async function saveSnapshot(id: string, html: string): Promise<void> {
   await writeFile(path.join(dir, `${stamp}.html.gz`), gzipSync(html, { level: 9 }));
 }
 
+/** The newest saved copy of a listing's page, or null when there is none. */
+export async function latestSnapshot(id: string): Promise<string | null> {
+  assertId(id);
+  const dir = path.join(SNAPSHOTS, id);
+  if (!existsSync(dir)) return null;
+  const files = (await readdir(dir)).filter((f) => f.endsWith(".html.gz")).sort();
+  if (!files.length) return null;
+  const { gunzipSync } = await import("node:zlib");
+  return gunzipSync(await readFile(path.join(dir, files[files.length - 1]))).toString("utf8");
+}
+
 export interface PendingImport {
   token: string;
   createdAt: string;
@@ -131,6 +142,10 @@ const TRACKED: Array<[string, (l: ParsedListing | Listing) => unknown]> = [
   ["description", (l) => l.description],
   ["activeOnSite", (l) => l.activeOnSite],
   ["features", (l) => l.features.join(" | ")],
+  ["pricePerM2", (l) => l.facts.pricePerM2 ?? null],
+  ["propertyType", (l) => l.facts.propertyType],
+  ["town", (l) => l.location.municipality],
+  ["province", (l) => l.location.province],
 ];
 
 export function diffListing(old: Listing, next: ParsedListing): HistoryEntry["changes"] {

@@ -62,7 +62,7 @@ export function parsePage(input: PageInput): ParsedListing {
 
   const methods: string[] = [];
   const facts: Facts = emptyFacts();
-  const location: ListingLocation = { lat: null, lng: null, precision: "none", address: null, municipality: null, province: null };
+  const location: ListingLocation = { lat: null, lng: null, precision: "none", address: null, municipality: null, province: null, district: null };
   let title: string | null = null;
   let description: string | null = null;
   let features: string[] = [];
@@ -79,7 +79,7 @@ export function parsePage(input: PageInput): ParsedListing {
         used = true;
       }
     }
-    for (const k of ["address", "municipality", "province"] as const) {
+    for (const k of ["address", "municipality", "province", "district"] as const) {
       const v = p.location[k];
       if (v && !location[k]) {
         location[k] = v;
@@ -124,6 +124,7 @@ export function parsePage(input: PageInput): ParsedListing {
   if (!activeOnSite) warnings.push("The page says this listing is no longer advertised.");
 
   if (!location.municipality && location.address) location.municipality = location.address.split(",").pop()?.trim() ?? null;
+  if (facts.pricePerM2 === null && facts.price && facts.builtArea) facts.pricePerM2 = Math.round(facts.price / facts.builtArea);
 
   const url = canonicalUrl(input.url);
   return {

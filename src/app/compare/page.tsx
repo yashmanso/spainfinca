@@ -6,7 +6,7 @@ import { ArrowUpDown } from "lucide-react";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { useListings } from "@/lib/use-listings";
-import { eur, land, m2, photoSrc, pricePerM2, verdictOf } from "@/lib/format";
+import { eur, eurSmall, land, m2, photoSrc, pricePerLandM2, pricePerM2, verdictOf } from "@/lib/format";
 import type { Listing, PlaceCategory } from "@/lib/types";
 
 const nearest = (l: Listing, c: PlaceCategory) => l.nearby?.places[c]?.[0] ?? null;
@@ -22,7 +22,8 @@ const COLS: Col[] = [
   { id: "price", label: "Price", value: (l) => l.facts.price, show: (l) => eur(l.facts.price) },
   { id: "built", label: "Built", value: (l) => l.facts.builtArea, show: (l) => m2(l.facts.builtArea) },
   { id: "land", label: "Land", value: (l) => l.facts.plotArea, show: (l) => land(l.facts.plotArea) },
-  { id: "ppm", label: "€/m²", value: pricePerM2, show: (l) => eur(pricePerM2(l)) },
+  { id: "ppm", label: "€/m² built", value: pricePerM2, show: (l) => eur(pricePerM2(l)) },
+  { id: "ppl", label: "€/m² land", value: pricePerLandM2, show: (l) => eurSmall(pricePerLandM2(l)) },
   { id: "beds", label: "Beds", value: (l) => l.facts.bedrooms, show: (l) => l.facts.bedrooms ?? "–" },
   { id: "super", label: "Supermarket", value: (l) => nearest(l, "supermarket")?.km ?? null, show: near("supermarket") },
   { id: "kinder", label: "Kindergarten", value: (l) => nearest(l, "kindergarten")?.km ?? null, show: near("kindergarten") },

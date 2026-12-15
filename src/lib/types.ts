@@ -10,6 +10,8 @@ export interface ListingLocation {
   lat: number | null;
   lng: number | null;
   precision: LocationPrecision;
+  /** District (comarca), such as "Costa del Sol Oriental - Axarquía". Optional because older files lack it. */
+  district?: string | null;
   /** Free text such as "Calle Real, Órgiva". */
   address: string | null;
   municipality: string | null;
@@ -38,6 +40,8 @@ export interface Facts {
   condition: string | null;
   energyCertificate: string | null;
   yearBuilt: number | null;
+  /** Price per built m² as the listing site states it. Older files lack it, so it is optional. */
+  pricePerM2?: number | null;
 }
 
 export interface Place {
@@ -63,7 +67,7 @@ export interface Nearby {
 
 export interface HistoryEntry {
   date: string;
-  kind: "added" | "updated" | "removed-from-site" | "edited";
+  kind: "added" | "updated" | "removed-from-site" | "edited" | "reparsed";
   /** Field name to [old, new]. */
   changes: Record<string, [unknown, unknown]>;
 }
@@ -124,4 +128,5 @@ export const emptyFacts = (): Facts => ({
   condition: null,
   energyCertificate: null,
   yearBuilt: null,
+  pricePerM2: null,
 });

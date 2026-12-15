@@ -6,7 +6,17 @@ import type { Listing, Nearby, Place, PlaceCategory } from "@/lib/types";
 import { haversineKm } from "@/lib/parse/util";
 
 const UA = "spainfinca-personal-house-search/0.1";
-const OVERPASS = ["https://overpass-api.de/api/interpreter", "https://overpass.kumi.systems/api/interpreter"];
+/**
+ * Public Overpass servers, tried in order (decision D016). overpass-api.de is the main one.
+ * maps.mail.ru is a full worldwide mirror. The last two were returning "database missing" errors in December 2026
+ * and stay only as a last resort.
+ */
+export const OVERPASS = [
+  "https://overpass-api.de/api/interpreter",
+  "https://maps.mail.ru/osm/tools/overpass/api/interpreter",
+  "https://overpass.kumi.systems/api/interpreter",
+  "https://overpass.private.coffee/api/interpreter",
+];
 
 /** Words that mark a school as international or foreign-curriculum in its OpenStreetMap name. */
 export const INTERNATIONAL_NAME =
@@ -15,15 +25,21 @@ export const INTERNATIONAL_NAME =
 const LOCAL_RADIUS_M = 15_000;
 const INTERNATIONAL_RADIUS_M = 70_000;
 
+/**
+ * One query, two parts (decision D016).
+ * Supermarkets and kindergartens within 15 km. Every school inside a box of about 70 km around the house.
+ * Filtering school names on the server took about 70 seconds and timed out, while fetching all schools in a box
+ * takes about 13 seconds, so the names are matched here instead (in categorise).
+ */
 export function overpassQuery(lat: number, lng: number): string {
   const a = `(around:${LOCAL_RADIUS_M},${lat},${lng})`;
-  const b = `(around:${INTERNATIONAL_RADIUS_M},${lat},${lng})`;
-  return `[out:json][timeout:60];(
+  const dLat = INTERNATIONAL_RADIUS_M / 111_320;
+  const dLng = INTERNATIONAL_RADIUS_M / (111_320 * Math.cos((lat * Math.PI) / 180));
+  const box = `(${(lat - dLat).toFixed(4)},${(lng - dLng).toFixed(4)},${(lat + dLat).toFixed(4)},${(lng + dLng).toFixed(4)})`;
+  return `[out:json][timeout:90];(
 nwr["shop"="supermarket"]${a};
 nwr["amenity"="kindergarten"]${a};
-nwr["amenity"="school"]${a};
-nwr["amenity"="school"]["name"~"${INTERNATIONAL_NAME}",i]${b};
-nwr["school:type"~"international",i]${b};
+nwr["amenity"="school"]${box};
 );out center tags;`;
 }
 
@@ -52,7 +68,9 @@ export function categorise(origin: { lat: number; lng: number }, elements: OsmEl
     if (t.shop === "supermarket") buckets.supermarket.push(place);
     else if (t.amenity === "kindergarten") buckets.kindergarten.push(place);
     else if (t.amenity === "school" || t["school:type"]) {
-      if (re.test(name) || /international/i.test(t["school:type"] ?? "")) buckets.internationalSchool.push(place);
+      const international = re.test(name) || /international/i.test(t["school:type"] ?? "");
+      // The box has corners beyond 70 km, so the distance is checked here.
+      if (international && place.km <= INTERNATIONAL_RADIUS_M / 1000) buckets.internationalSchool.push(place);
       else if (place.km <= LOCAL_RADIUS_M / 1000) buckets.school.push(place);
     }
   }
@@ -61,23 +79,54 @@ export function categorise(origin: { lat: number; lng: number }, elements: OsmEl
   return buckets;
 }
 
+/**
+ * Reads an Overpass answer. Overpass reports many errors as an HTML page with status 200,
+ * so the body is checked instead of trusting the status. Returns the elements or throws Overpass's own error text.
+ */
+export function readOverpassAnswer(body: string): OsmElement[] {
+  try {
+    const j = JSON.parse(body) as { elements?: OsmElement[]; remark?: string };
+    if (!Array.isArray(j.elements)) throw new Error("answer has no elements");
+    // A timeout or memory error arrives as a "remark" with partial or no data.
+    if (j.remark && /error/i.test(j.remark) && j.elements.length === 0) throw new Error(j.remark.trim());
+    return j.elements;
+  } catch (e) {
+    if (body.trimStart().startsWith("{")) throw e;
+    const m = body.match(/<strong[^>]*>\s*Error\s*<\/strong>\s*:?\s*([^<]+)/i);
+    throw new Error(m ? m[1].replace(/\s+/g, " ").trim().slice(0, 160) : "the server sent a web page instead of data");
+  }
+}
+
+const hostOf = (u: string) => new URL(u).hostname;
+const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
+
 async function overpass(q: string): Promise<OsmElement[]> {
-  let lastErr: unknown;
+  const problems: string[] = [];
   for (const url of OVERPASS) {
-    try {
-      const res = await fetch(url, {
-        method: "POST",
-        headers: { "User-Agent": UA, "Content-Type": "application/x-www-form-urlencoded" },
-        body: "data=" + encodeURIComponent(q),
-        signal: AbortSignal.timeout(70_000),
-      });
-      if (!res.ok) throw new Error(`Overpass answered ${res.status}`);
-      return ((await res.json()) as { elements: OsmElement[] }).elements;
-    } catch (e) {
-      lastErr = e;
+    // The main server limits how often one computer may ask. On "busy" (429/504) it is worth one more try after a pause.
+    for (let attempt = 0; attempt < (url === OVERPASS[0] ? 2 : 1); attempt++) {
+      try {
+        const res = await fetch(url, {
+          method: "POST",
+          headers: { "User-Agent": UA, "Content-Type": "application/x-www-form-urlencoded" },
+          body: "data=" + encodeURIComponent(q),
+          signal: AbortSignal.timeout(70_000),
+        });
+        const body = await res.text();
+        if (res.status === 429 || res.status === 504) {
+          problems.push(`${hostOf(url)}: busy (HTTP ${res.status})`);
+          if (attempt === 0) await sleep(5000);
+          continue;
+        }
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        return readOverpassAnswer(body);
+      } catch (e) {
+        problems.push(`${hostOf(url)}: ${(e as Error).message}`);
+        break;
+      }
     }
   }
-  throw lastErr instanceof Error ? lastErr : new Error("Overpass did not answer");
+  throw new Error(`No map server could answer. ${problems.join(". ")}. Try again in a few minutes.`);
 }
 
 /** Adds driving minutes and km from the house to each place with one OSRM table request. */

@@ -35,6 +35,8 @@ export function fromIdealista($: CheerioAPI, html: string): Partial {
 
   const priceText = $(".info-data-price").first().text() || $(".price-features__container .price").first().text();
   out.facts.price = parseNumber(priceText);
+  // Idealista states the price per built m² next to the price ("1,588 €/m²").
+  out.facts.pricePerM2 = parseNumber($(".info-data-price-by-area").first().text()) ?? parseNumber($(".squaredmeterprice span").last().text());
 
   // "Basic features", "Building", "Equipment" lists.
   const features: string[] = [];
@@ -43,6 +45,8 @@ export function fromIdealista($: CheerioAPI, html: string): Partial {
     if (t && !features.includes(t)) features.push(t);
   });
   out.features = features;
+  // The first feature line is the property type ("Cortijo", "Detached house", "Country house").
+  if (features[0] && !/\d/.test(features[0]) && features[0].length < 40) out.facts.propertyType = features[0];
 
   for (const f of features) {
     const low = f.toLowerCase();
@@ -69,14 +73,27 @@ export function fromIdealista($: CheerioAPI, html: string): Partial {
   out.description =
     clean($(".adCommentsLanguage p").first().text()) ?? clean($(".comment p").first().text()) ?? clean($(".comment").first().text());
 
-  // Address lines in the map header: street, neighbourhood, town, district, province.
+  // Address lines in the map header. Checked on real pages (December 2026):
+  // the last line is always "District, Province", e.g. "Costa del Sol Oriental - Axarquía, Malaga".
+  // With an exact address the lines are street, town, "District, Province".
+  // With a hidden address there is only the last line, and the line under the title repeats it,
+  // so the town is taken from the title ("Cortijo for sale in Macharaviaya").
   const mapLines = $("#headerMap li, .header-map-list").map((_, el) => clean($(el).text())).get().filter(Boolean) as string[];
-  if (mapLines.length) {
+  const last = mapLines[mapLines.length - 1] ?? null;
+  if (last) {
+    const comma = last.lastIndexOf(",");
+    out.location.province = comma > 0 ? clean(last.slice(comma + 1)) : null;
+    out.location.district = comma > 0 ? clean(last.slice(0, comma)) : last;
+  }
+  const fromTitle = out.title?.match(/\b(?:in|en)\s+([^,]+?)\s*$/i)?.[1] ?? null;
+  const minorIsTown = minor && minor !== last;
+  if (mapLines.length >= 3) {
     out.location.address = mapLines[0];
-    out.location.province = mapLines.length > 1 ? mapLines[mapLines.length - 1].replace(/^(provincia de|province of)\s*/i, "") : null;
-    // The line under the title is the town. The map lines can end with a district (comarca) before the province.
-    out.location.municipality = minor ?? (mapLines.length > 2 ? mapLines[mapLines.length - 2] : null);
-  } else out.location.municipality = minor;
+    out.location.municipality = minorIsTown ? minor : mapLines[mapLines.length - 2];
+  } else {
+    out.location.municipality = minorIsTown ? minor : fromTitle;
+    out.location.address = null;
+  }
 
   // Coordinates from the page scripts.
   const lat = html.match(/latitude["']?\s*[:=]\s*["']?(-?\d{1,2}\.\d+)/i)?.[1];

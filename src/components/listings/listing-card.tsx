@@ -2,7 +2,7 @@ import Link from "next/link";
 import { ImageOff, MapPin } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import type { Listing } from "@/lib/types";
-import { eur, land, m2, photoSrc, pricePerM2, verdictOf } from "@/lib/format";
+import { eur, eurSmall, land, m2, photoSrc, pricePerLandM2, pricePerM2, verdictOf } from "@/lib/format";
 import { cn } from "@/lib/utils";
 
 function Photo({ l, role }: { l: Listing; role: "view" | "house" }) {
@@ -48,12 +48,13 @@ export function ListingCard({ l, selected, onHover }: { l: Listing; selected?: b
         <span>{m2(l.facts.builtArea)} built</span>
         <span>{land(l.facts.plotArea)} land</span>
         {l.facts.bedrooms !== null && <span>{l.facts.bedrooms} bed</span>}
-        {ppm && <span>{eur(ppm)}/m²</span>}
+        {ppm && <span>{eur(ppm)}/m² built</span>}
+        {pricePerLandM2(l) !== null && <span>{eurSmall(pricePerLandM2(l))}/m² land</span>}
       </div>
       <div className="mt-1 flex flex-wrap items-center gap-2 text-xs text-muted-foreground">
         <span className="flex items-center gap-1">
           <MapPin className="size-3" />
-          {[l.location.municipality, l.location.province].filter(Boolean).join(", ") || "Unknown place"}
+          {[l.location.municipality, l.location.province].filter(Boolean).join(", ") || l.location.district || "Unknown place"}
         </span>
         {!l.activeOnSite && <Badge variant="destructive">Off the market</Badge>}
         {lastPrice && (

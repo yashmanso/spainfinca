@@ -17,8 +17,13 @@ const readOnly = process.env.VERCEL === "1" || process.env.SPAINFINCA_READONLY =
 const nextConfig: NextConfig = {
   // The listing files are found by reading a folder at run time, which Next.js cannot see when it packs the app.
   // Naming them here makes Vercel ship them with the server code. Snapshots stay out (only needed locally).
+  // Locally the files are read straight from disk, so this only matters on Vercel.
   outputFileTracingIncludes: {
-    "/*": ["./data/listings/**/*", "./data/photos/**/*", "./data/progress.json", "./docs/DECISIONS.md"],
+    "/*": ["./data/listings/**/*", "./data/photos/**/*"],
+  },
+  // The decision log and progress log are not part of the online copy (decision D017).
+  outputFileTracingExcludes: {
+    "/*": ["./data/progress.json", "./docs/**/*", "./data/snapshots/**/*"],
   },
   env: {
     NEXT_PUBLIC_READ_ONLY: readOnly ? "1" : "",

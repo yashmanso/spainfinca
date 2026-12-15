@@ -9,14 +9,16 @@ import { READ_ONLY } from "@/lib/read-only";
 import { useMounted } from "@/lib/use-mounted";
 import { cn } from "@/lib/utils";
 
-const TABS = [
+const ALL_TABS = [
   { href: "/", label: "Map" },
   { href: "/compare", label: "Compare" },
   { href: "/import", label: "Add listing" },
   { href: "/guide", label: "Laws & taxes" },
-  { href: "/decisions", label: "Decisions" },
-  { href: "/progress", label: "Progress" },
+  { href: "/decisions", label: "Decisions", localOnly: true },
+  { href: "/progress", label: "Progress", localOnly: true },
 ];
+// Decisions and Progress are about building the app, so the online copy leaves them out (decision D017).
+const TABS = ALL_TABS.filter((t) => !(READ_ONLY && t.localOnly));
 
 export function SiteHeader() {
   const pathname = usePathname();

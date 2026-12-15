@@ -1,3 +1,4 @@
+import { READ_ONLY } from "@/lib/read-only";
 import { readFile } from "node:fs/promises";
 import path from "node:path";
 import { normalizeProgress, parseDecisions } from "./parse";
@@ -8,6 +9,8 @@ export const dynamic = "force-dynamic";
 const NO_STORE = { "Cache-Control": "no-store" };
 
 export async function GET() {
+  // Not part of the online copy (decision D017).
+  if (READ_ONLY) return Response.json({ error: "Not found" }, { status: 404 });
   const root = process.cwd();
   let rawProgress: unknown;
   try {

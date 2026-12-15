@@ -51,6 +51,7 @@ describe("idealista page (synthetic)", () => {
     expect(p.location.precision).toBe("approximate");
     expect(p.location.municipality).toBe("Órgiva");
     expect(p.location.province).toBe("Granada");
+    expect(p.location.district).toBe("Alpujarra Granadina");
   });
   it("finds photos once each and picks view and house by tag", () => {
     expect(p.images).toHaveLength(3);

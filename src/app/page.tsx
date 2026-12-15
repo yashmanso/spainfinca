@@ -7,6 +7,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { ListingCard } from "@/components/listings/listing-card";
+import { BulkActions } from "@/components/listings/bulk-actions";
 import { useListings } from "@/lib/use-listings";
 import { VERDICTS } from "@/lib/format";
 import { READ_ONLY } from "@/lib/read-only";
@@ -22,7 +23,7 @@ const ListingMap = dynamic(() => import("@/components/listings/listing-map"), {
 type SortKey = "added" | "price" | "plot" | "ppm";
 
 export default function HomePage() {
-  const { listings, error } = useListings();
+  const { listings, error, reload } = useListings();
   const [hidden, setHidden] = useState<Verdict[]>(["rejected"]);
   const [maxPrice, setMaxPrice] = useState("");
   const [minPlot, setMinPlot] = useState("");
@@ -78,6 +79,7 @@ export default function HomePage() {
           )}
         </div>
       </div>
+      {!READ_ONLY && listings && listings.length > 0 && <BulkActions listings={listings} onDone={reload} />}
       <div className="flex flex-wrap gap-1.5">
         {VERDICTS.map((v) => (
           <button
