@@ -130,7 +130,116 @@
   ],
   "addedAt": "2026-12-15T20:48:18.961Z",
   "updatedAt": "2026-12-15T20:48:18.961Z",
-  "nearby": null,
+  "nearby": {
+    "computedAt": "2026-12-15T20:48:19.526Z",
+    "from": "exact",
+    "places": {
+      "supermarket": [
+        {
+          "name": "Spar",
+          "lat": 37.1750367,
+          "lng": -3.6898603,
+          "km": 1.6,
+          "driveMin": 4,
+          "driveKm": 2
+        },
+        {
+          "name": "Dia",
+          "lat": 37.159194,
+          "lng": -3.673043,
+          "km": 2,
+          "driveMin": 5,
+          "driveKm": 2.4
+        },
+        {
+          "name": "Mercadona",
+          "lat": 37.1491371,
+          "lng": -3.6728784,
+          "km": 2.4,
+          "driveMin": 5,
+          "driveKm": 3.3
+        }
+      ],
+      "kindergarten": [
+        {
+          "name": "Escuela Infantil El Aljibe",
+          "lat": 37.1573718,
+          "lng": -3.6775806,
+          "km": 1.6,
+          "driveMin": 4,
+          "driveKm": 1.8
+        },
+        {
+          "name": "Centro de Educación Infantil Pío Pío",
+          "lat": 37.1568628,
+          "lng": -3.6097874,
+          "km": 7.6,
+          "driveMin": 17,
+          "driveKm": 10.9
+        },
+        {
+          "name": "Escuela Infantil Los Mondragones",
+          "lat": 37.1895685,
+          "lng": -3.6112735,
+          "km": 8.1,
+          "driveMin": 19,
+          "driveKm": 12.3
+        }
+      ],
+      "school": [
+        {
+          "name": "Colegio de Educación Infantil y Primaria La Almohada",
+          "lat": 37.1737843,
+          "lng": -3.6869145,
+          "km": 1.5,
+          "driveMin": 4,
+          "driveKm": 2
+        },
+        {
+          "name": "Colegio de Educación Primaria Francisco Ayala",
+          "lat": 37.1589319,
+          "lng": -3.6773689,
+          "km": 1.6,
+          "driveMin": 4,
+          "driveKm": 1.7
+        },
+        {
+          "name": "Instituto de Educación Secundaria Arabuleila",
+          "lat": 37.1596355,
+          "lng": -3.6772918,
+          "km": 1.6,
+          "driveMin": 4,
+          "driveKm": 1.9
+        }
+      ],
+      "internationalSchool": [
+        {
+          "name": "Colegio Diocesano Internacional Virgen de Gracia",
+          "lat": 37.1727916,
+          "lng": -3.6058059,
+          "km": 8,
+          "driveMin": 19,
+          "driveKm": 11.1
+        },
+        {
+          "name": "Colegio Internacional de Granada",
+          "lat": 37.0567763,
+          "lng": -3.6445998,
+          "km": 12.5,
+          "driveMin": 18,
+          "driveKm": 19.6
+        },
+        {
+          "name": "Agora Granada College International School",
+          "lat": 37.2882419,
+          "lng": -3.6788892,
+          "km": 14.2,
+          "driveMin": 22,
+          "driveKm": 20.9
+        }
+      ]
+    }
+  },
   "history": [
     {
       "date": "2026-12-15T20:48:18.961Z",
