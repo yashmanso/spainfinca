@@ -94,15 +94,130 @@
   "addedAt": "2026-12-15T20:34:54.677Z",
   "updatedAt": "2026-12-15T21:19:10.794Z",
   "nearby": {
-    "computedAt": "2026-12-15T21:18:48.765Z",
+    "computedAt": "2026-12-15T21:20:10.356Z",
     "from": "exact",
     "places": {
-      "supermarket": [],
-      "kindergarten": [],
-      "school": [],
-      "internationalSchool": []
-    },
-    "error": "No map server could answer. overpass-api.de: HTTP 502. maps.mail.ru: busy (HTTP 504). overpass.kumi.systems: runtime error: open64: 2 No such file or directory /opt/osm/db//osm3s_osm_base Unix_Socket::7. overpass.private.coffee: runtime error: open64: 2 No such file or directory /opt/osm/db//osm3s_osm_base Unix_Socket::7. Try again in a few minutes."
+      "supermarket": [
+        {
+          "name": "(unnamed)",
+          "lat": 36.8329085,
+          "lng": -3.9740728,
+          "km": 0.1,
+          "driveMin": 1,
+          "driveKm": 0.2
+        },
+        {
+          "name": "Eroski",
+          "lat": 36.8329709,
+          "lng": -3.9752898,
+          "km": 0.2,
+          "driveMin": 1,
+          "driveKm": 0.3
+        },
+        {
+          "name": "Emilo",
+          "lat": 36.8326548,
+          "lng": -3.9757848,
+          "km": 0.2,
+          "driveMin": 1,
+          "driveKm": 0.4
+        }
+      ],
+      "kindergarten": [
+        {
+          "name": "Escuela Infantil",
+          "lat": 36.7881182,
+          "lng": -3.8943473,
+          "km": 8.6,
+          "driveMin": 37,
+          "driveKm": 26.2
+        },
+        {
+          "name": "(unnamed)",
+          "lat": 36.7481685,
+          "lng": -4.0570363,
+          "km": 11.9,
+          "driveMin": 32,
+          "driveKm": 17.8
+        },
+        {
+          "name": "Pequenecos II",
+          "lat": 36.7446847,
+          "lng": -3.8849561,
+          "km": 12.5,
+          "driveMin": 34,
+          "driveKm": 25.1
+        }
+      ],
+      "school": [
+        {
+          "name": "Colegio de Educación Infantil y Primaria Cándido Lara",
+          "lat": 36.8342051,
+          "lng": -3.9767881,
+          "km": 0.4,
+          "driveMin": 2,
+          "driveKm": 0.8
+        },
+        {
+          "name": "(unnamed)",
+          "lat": 36.8557138,
+          "lng": -4.0235702,
+          "km": 5.2,
+          "driveMin": 18,
+          "driveKm": 10.5
+        },
+        {
+          "name": "Colegio de Educación Infantil y Primaria Ramón María del Valle Inclán",
+          "lat": 36.8154076,
+          "lng": -4.0425147,
+          "km": 6.4,
+          "driveMin": 24,
+          "driveKm": 15.6
+        }
+      ],
+      "internationalSchool": [
+        {
+          "name": "The British School of Málaga",
+          "lat": 36.7387753,
+          "lng": -4.3814514,
+          "km": 37.8,
+          "driveMin": 58,
+          "driveKm": 57.8
+        },
+        {
+          "name": "Liceo Francés Internacional de Málaga",
+          "lat": 36.7296507,
+          "lng": -4.382672,
+          "km": 38.2,
+          "driveMin": 58,
+          "driveKm": 57.9
+        },
+        {
+          "name": "Colegio Internacional de Granada",
+          "lat": 37.0567763,
+          "lng": -3.6445998,
+          "km": 38.4,
+          "driveMin": 85,
+          "driveKm": 100.6
+        },
+        {
+          "name": "Colegio Diocesano Internacional Virgen de Gracia",
+          "lat": 37.1727916,
+          "lng": -3.6058059,
+          "km": 50,
+          "driveMin": 96,
+          "driveKm": 114.9
+        },
+        {
+          "name": "Kings English",
+          "lat": 36.615787,
+          "lng": -4.5105799,
+          "km": 53.6,
+          "driveMin": 76,
+          "driveKm": 82
+        }
+      ]
+    }
   },
   "history": [
     {

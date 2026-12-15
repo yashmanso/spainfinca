@@ -139,15 +139,90 @@
   "addedAt": "2026-12-15T20:17:14.038Z",
   "updatedAt": "2026-12-15T21:19:10.962Z",
   "nearby": {
-    "computedAt": "2026-12-15T20:17:14.527Z",
+    "computedAt": "2026-12-15T21:20:39.924Z",
     "from": "approximate",
     "places": {
-      "supermarket": [],
-      "kindergarten": [],
-      "school": [],
-      "internationalSchool": []
-    },
-    "error": "Unexpected token '<', \"<?xml vers\"... is not valid JSON"
+      "supermarket": [
+        {
+          "name": "Dia",
+          "lat": 37.0567198,
+          "lng": -2.3881085,
+          "km": 1,
+          "driveMin": 3,
+          "driveKm": 1.5
+        },
+        {
+          "name": "Charter",
+          "lat": 37.0542253,
+          "lng": -2.3890946,
+          "km": 1,
+          "driveMin": 3,
+          "driveKm": 1.1
+        },
+        {
+          "name": "Spar",
+          "lat": 37.0496672,
+          "lng": -2.3935068,
+          "km": 1.6,
+          "driveMin": 3,
+          "driveKm": 1.6
+        }
+      ],
+      "kindergarten": [
+        {
+          "name": "(unnamed)",
+          "lat": 37.0485169,
+          "lng": -2.3942769,
+          "km": 1.7,
+          "driveMin": 4,
+          "driveKm": 1.8
+        }
+      ],
+      "school": [
+        {
+          "name": "Colegio de Educación Infantil y Primaria Virgen de las Angustias",
+          "lat": 37.048864,
+          "lng": -2.3940056,
+          "km": 1.6,
+          "driveMin": 4,
+          "driveKm": 1.7
+        },
+        {
+          "name": "Instituto de Educación Secundaria Manuel de Góngora",
+          "lat": 37.0485707,
+          "lng": -2.3947791,
+          "km": 1.7,
+          "driveMin": 4,
+          "driveKm": 1.8
+        },
+        {
+          "name": "C.E.P Turrillas",
+          "lat": 37.0305164,
+          "lng": -2.2635613,
+          "km": 10.5,
+          "driveMin": 24,
+          "driveKm": 16.9
+        }
+      ],
+      "internationalSchool": [
+        {
+          "name": "Almería Colegio Internacional",
+          "lat": 36.8290948,
+          "lng": -2.4404979,
+          "km": 25.8,
+          "driveMin": 32,
+          "driveKm": 34
+        },
+        {
+          "name": "Saint's George’s British School of Almeria",
+          "lat": 36.7714381,
+          "lng": -2.6067376,
+          "km": 37.6,
+          "driveMin": 43,
+          "driveKm": 53.5
+        }
+      ]
+    }
   },
   "history": [
     {

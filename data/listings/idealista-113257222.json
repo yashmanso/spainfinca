@@ -89,15 +89,130 @@
   "addedAt": "2026-12-15T20:26:28.703Z",
   "updatedAt": "2026-12-15T21:19:10.902Z",
   "nearby": {
-    "computedAt": "2026-12-15T20:26:29.300Z",
+    "computedAt": "2026-12-15T21:19:00.855Z",
     "from": "exact",
     "places": {
-      "supermarket": [],
-      "kindergarten": [],
-      "school": [],
-      "internationalSchool": []
-    },
-    "error": "Unexpected token '<', \"<?xml vers\"... is not valid JSON"
+      "supermarket": [
+        {
+          "name": "(unnamed)",
+          "lat": 36.8659993,
+          "lng": -4.1427273,
+          "km": 5.1,
+          "driveMin": 27,
+          "driveKm": 8.8
+        },
+        {
+          "name": "Discor",
+          "lat": 36.8618776,
+          "lng": -4.0337312,
+          "km": 5.5,
+          "driveMin": 44,
+          "driveKm": 19.6
+        },
+        {
+          "name": "Covirán",
+          "lat": 36.782018,
+          "lng": -4.1053061,
+          "km": 7,
+          "driveMin": 30,
+          "driveKm": 12.4
+        }
+      ],
+      "kindergarten": [
+        {
+          "name": "Centro Privado de Educación Infantil Minene",
+          "lat": 36.7738668,
+          "lng": -4.1048381,
+          "km": 7.9,
+          "driveMin": 30,
+          "driveKm": 12.7
+        },
+        {
+          "name": "(unnamed)",
+          "lat": 36.7481685,
+          "lng": -4.0570363,
+          "km": 11.1,
+          "driveMin": 37,
+          "driveKm": 20.6
+        },
+        {
+          "name": "Parque de Solas- Cumple Le Fiesta",
+          "lat": 36.7439108,
+          "lng": -4.0954436,
+          "km": 11.1,
+          "driveMin": 34,
+          "driveKm": 16.5
+        }
+      ],
+      "school": [
+        {
+          "name": "Colegio Público Virgen de la Cabeza",
+          "lat": 36.8747067,
+          "lng": -4.0855159,
+          "km": 3.5,
+          "driveMin": 32,
+          "driveKm": 11.3
+        },
+        {
+          "name": "Colegio de Educación Infantil y Primaria Ramón María del Valle Inclán",
+          "lat": 36.8154076,
+          "lng": -4.0425147,
+          "km": 5.4,
+          "driveMin": 46,
+          "driveKm": 21.9
+        },
+        {
+          "name": "(unnamed)",
+          "lat": 36.8557138,
+          "lng": -4.0235702,
+          "km": 6.2,
+          "driveMin": 50,
+          "driveKm": 23.4
+        }
+      ],
+      "internationalSchool": [
+        {
+          "name": "The British School of Málaga",
+          "lat": 36.7387753,
+          "lng": -4.3814514,
+          "km": 28.3,
+          "driveMin": 57,
+          "driveKm": 42.7
+        },
+        {
+          "name": "Liceo Francés Internacional de Málaga",
+          "lat": 36.7296507,
+          "lng": -4.382672,
+          "km": 28.9,
+          "driveMin": 56,
+          "driveKm": 42.8
+        },
+        {
+          "name": "Kings English",
+          "lat": 36.615787,
+          "lng": -4.5105799,
+          "km": 45.1,
+          "driveMin": 75,
+          "driveKm": 66.9
+        },
+        {
+          "name": "Colegio Internacional de Granada",
+          "lat": 37.0567763,
+          "lng": -3.6445998,
+          "km": 46.2,
+          "driveMin": 101,
+          "driveKm": 112.8
+        },
+        {
+          "name": "Colegio Internacional Torrequebrada",
+          "lat": 36.5845813,
+          "lng": -4.5418447,
+          "km": 49.4,
+          "driveMin": 84,
+          "driveKm": 72.2
+        }
+      ]
+    }
   },
   "history": [
     {

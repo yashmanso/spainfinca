@@ -117,15 +117,114 @@
   "addedAt": "2026-12-15T20:18:26.720Z",
   "updatedAt": "2026-12-15T21:19:10.925Z",
   "nearby": {
-    "computedAt": "2026-12-15T20:22:02.532Z",
+    "computedAt": "2026-12-15T21:20:29.094Z",
     "from": "approximate",
     "places": {
-      "supermarket": [],
-      "kindergarten": [],
-      "school": [],
-      "internationalSchool": []
-    },
-    "error": "Unexpected token '<', \"<?xml vers\"... is not valid JSON"
+      "supermarket": [
+        {
+          "name": "Arkwrights",
+          "lat": 36.8900407,
+          "lng": -4.1460458,
+          "km": 0.7,
+          "driveMin": 2,
+          "driveKm": 1.2
+        },
+        {
+          "name": "(unnamed)",
+          "lat": 36.8659993,
+          "lng": -4.1427273,
+          "km": 2,
+          "driveMin": 4,
+          "driveKm": 2.4
+        },
+        {
+          "name": "(unnamed)",
+          "lat": 36.8694483,
+          "lng": -4.197359,
+          "km": 5.1,
+          "driveMin": 13,
+          "driveKm": 9.4
+        }
+      ],
+      "kindergarten": [
+        {
+          "name": "Centro Privado de Educación Infantil Minene",
+          "lat": 36.7738668,
+          "lng": -4.1048381,
+          "km": 12.7,
+          "driveMin": 19,
+          "driveKm": 14.8
+        }
+      ],
+      "school": [
+        {
+          "name": "(unnamed)",
+          "lat": 36.904162,
+          "lng": -4.112863,
+          "km": 3.4,
+          "driveMin": 8,
+          "driveKm": 4.5
+        },
+        {
+          "name": "(unnamed)",
+          "lat": 36.9037555,
+          "lng": -4.1129069,
+          "km": 3.4,
+          "driveMin": 8,
+          "driveKm": 4.5
+        },
+        {
+          "name": "Colegio Público Alejandro García Garrido",
+          "lat": 36.9039536,
+          "lng": -4.1127817,
+          "km": 3.4,
+          "driveMin": 8,
+          "driveKm": 4.5
+        }
+      ],
+      "internationalSchool": [
+        {
+          "name": "The British School of Málaga",
+          "lat": 36.7387753,
+          "lng": -4.3814514,
+          "km": 26.7,
+          "driveMin": 46,
+          "driveKm": 44.8
+        },
+        {
+          "name": "Liceo Francés Internacional de Málaga",
+          "lat": 36.7296507,
+          "lng": -4.382672,
+          "km": 27.4,
+          "driveMin": 45,
+          "driveKm": 44.9
+        },
+        {
+          "name": "Kings English",
+          "lat": 36.615787,
+          "lng": -4.5105799,
+          "km": 44.3,
+          "driveMin": 64,
+          "driveKm": 69
+        },
+        {
+          "name": "Colegio Internacional de Granada",
+          "lat": 37.0567763,
+          "lng": -3.6445998,
+          "km": 48.2,
+          "driveMin": 88,
+          "driveKm": 80.8
+        },
+        {
+          "name": "Colegio Internacional Torrequebrada",
+          "lat": 36.5845813,
+          "lng": -4.5418447,
+          "km": 48.7,
+          "driveMin": 73,
+          "driveKm": 74.3
+        }
+      ]
+    }
   },
   "history": [
     {
