@@ -100,7 +100,132 @@
   ],
   "addedAt": "2026-12-15T20:45:05.571Z",
   "updatedAt": "2026-12-15T20:45:05.571Z",
-  "nearby": null,
+  "nearby": {
+    "computedAt": "2026-12-15T20:45:06.150Z",
+    "from": "exact",
+    "places": {
+      "supermarket": [
+        {
+          "name": "Covirán",
+          "lat": 36.7113264,
+          "lng": -4.631505,
+          "km": 3.9,
+          "driveMin": 12,
+          "driveKm": 6.2
+        },
+        {
+          "name": "Lidl",
+          "lat": 36.7194261,
+          "lng": -4.6203127,
+          "km": 4.9,
+          "driveMin": 15,
+          "driveKm": 9.1
+        },
+        {
+          "name": "ALDI",
+          "lat": 36.7211559,
+          "lng": -4.6163051,
+          "km": 5.2,
+          "driveMin": 14,
+          "driveKm": 8.5
+        }
+      ],
+      "kindergarten": [
+        {
+          "name": "Guardería Municipal",
+          "lat": 36.6400566,
+          "lng": -4.6820999,
+          "km": 6,
+          "driveMin": 13,
+          "driveKm": 8.6
+        },
+        {
+          "name": "Centro de Educación Infantil Dulces",
+          "lat": 36.6371104,
+          "lng": -4.6931083,
+          "km": 7,
+          "driveMin": 14,
+          "driveKm": 9.7
+        },
+        {
+          "name": "Guardería Municipal",
+          "lat": 36.6624063,
+          "lng": -4.5529207,
+          "km": 7.3,
+          "driveMin": 15,
+          "driveKm": 10.3
+        }
+      ],
+      "school": [
+        {
+          "name": "Centro Público de Educación de Adultos",
+          "lat": 36.6879029,
+          "lng": -4.5986125,
+          "km": 3.3,
+          "driveMin": 9,
+          "driveKm": 5.1
+        },
+        {
+          "name": "Colegio de Educación Infantil y Primaria Torrijos",
+          "lat": 36.6899698,
+          "lng": -4.599613,
+          "km": 3.3,
+          "driveMin": 9,
+          "driveKm": 5.4
+        },
+        {
+          "name": "Colegio de Educación Infantil y Primaría La Mata",
+          "lat": 36.7077172,
+          "lng": -4.6388643,
+          "km": 3.5,
+          "driveMin": 11,
+          "driveKm": 5.7
+        }
+      ],
+      "internationalSchool": [
+        {
+          "name": "The British College",
+          "lat": 36.5800913,
+          "lng": -4.5664721,
+          "km": 12.2,
+          "driveMin": 37,
+          "driveKm": 32.9
+        },
+        {
+          "name": "Benalmádena International College",
+          "lat": 36.5840966,
+          "lng": -4.5561555,
+          "km": 12.3,
+          "driveMin": 36,
+          "driveKm": 27.7
+        },
+        {
+          "name": "Kings English",
+          "lat": 36.615787,
+          "lng": -4.5105799,
+          "km": 12.8,
+          "driveMin": 26,
+          "driveKm": 20.4
+        },
+        {
+          "name": "Colegio Finlandés",
+          "lat": 36.5611584,
+          "lng": -4.6183282,
+          "km": 12.9,
+          "driveMin": 34,
+          "driveKm": 33.9
+        },
+        {
+          "name": "Colegio Internacional Torrequebrada",
+          "lat": 36.5845813,
+          "lng": -4.5418447,
+          "km": 13,
+          "driveMin": 35,
+          "driveKm": 27
+        }
+      ]
+    }
+  },
   "history": [
     {
       "date": "2026-12-15T20:45:05.571Z",
