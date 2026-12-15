@@ -1,3 +1,4 @@
+import { READ_ONLY, readOnlyResponse } from "@/lib/read-only";
 import { deleteListing, getListing, validId, writeListing } from "@/lib/server/store";
 import type { Listing } from "@/lib/types";
 
@@ -12,6 +13,7 @@ export async function GET(_req: Request, ctx: RouteContext<"/api/listings/[id]">
 
 /** Your own fields (notes, verdict, rating) and manual corrections of facts and position. */
 export async function PATCH(req: Request, ctx: RouteContext<"/api/listings/[id]">) {
+  if (READ_ONLY) return readOnlyResponse();
   const { id } = await ctx.params;
   if (!validId(id)) return Response.json({ error: "Invalid id" }, { status: 400 });
   const l = await getListing(id);
@@ -37,6 +39,7 @@ export async function PATCH(req: Request, ctx: RouteContext<"/api/listings/[id]"
 }
 
 export async function DELETE(_req: Request, ctx: RouteContext<"/api/listings/[id]">) {
+  if (READ_ONLY) return readOnlyResponse();
   const { id } = await ctx.params;
   if (!validId(id)) return Response.json({ error: "Invalid id" }, { status: 400 });
   await deleteListing(id);

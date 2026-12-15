@@ -13,6 +13,7 @@ import { notifyDataChanged } from "@/components/layout/save-to-github";
 import type { Listing, Place, PlaceCategory, Verdict } from "@/lib/types";
 import { daysAgo, eur, land, m2, num, photoSrc, PRECISION_LABEL, pricePerM2, VERDICTS } from "@/lib/format";
 import { cn } from "@/lib/utils";
+import { READ_ONLY } from "@/lib/read-only";
 
 const ListingMap = dynamic(() => import("@/components/listings/listing-map"), { ssr: false });
 
@@ -89,7 +90,7 @@ export default function ListingPage({ params }: PageProps<"/listing/[id]">) {
 
   // Distances are looked up once, right after the first save or after the position changed.
   useEffect(() => {
-    if (l && !l.nearby && l.location.lat !== null && !autoRan.current) {
+    if (!READ_ONLY && l && !l.nearby && l.location.lat !== null && !autoRan.current) {
       autoRan.current = true;
       const t = setTimeout(() => void runNearby(), 0);
       return () => clearTimeout(t);
@@ -134,9 +135,11 @@ export default function ListingPage({ params }: PageProps<"/listing/[id]">) {
           <Button variant="outline" size="sm" nativeButton={false} render={<a href={l.url} target="_blank" rel="noreferrer" />}>
             <ExternalLink /> Open on {l.source}
           </Button>
-          <Button variant="outline" size="sm" onClick={remove}>
-            <Trash2 /> Delete
-          </Button>
+          {!READ_ONLY && (
+            <Button variant="outline" size="sm" onClick={remove}>
+              <Trash2 /> Delete
+            </Button>
+          )}
         </div>
       </div>
 
@@ -186,7 +189,7 @@ export default function ListingPage({ params }: PageProps<"/listing/[id]">) {
           <Card>
             <CardHeader>
               <CardTitle>Your assessment</CardTitle>
-              <CardDescription>Updates from the site never overwrite these.</CardDescription>
+              <CardDescription>{READ_ONLY ? "Edit these in the app on your computer." : "Updates from the site never overwrite these."}</CardDescription>
             </CardHeader>
             <CardContent className="space-y-3">
               <div className="flex flex-wrap gap-1.5">
@@ -194,6 +197,7 @@ export default function ListingPage({ params }: PageProps<"/listing/[id]">) {
                   <button
                     key={v.id}
                     onClick={() => patch({ verdict: v.id as Verdict })}
+                    disabled={READ_ONLY}
                     className={cn("rounded-full border px-3 py-1 text-xs", l.verdict === v.id ? "font-semibold text-black" : "text-muted-foreground")}
                     style={l.verdict === v.id ? { backgroundColor: v.color, borderColor: v.color } : undefined}
                   >
@@ -203,12 +207,12 @@ export default function ListingPage({ params }: PageProps<"/listing/[id]">) {
               </div>
               <div className="flex items-center gap-1" aria-label="Rating">
                 {[1, 2, 3, 4, 5].map((n) => (
-                  <button key={n} onClick={() => patch({ rating: l.rating === n ? null : n })} aria-label={`${n} stars`}>
+                  <button key={n} disabled={READ_ONLY} onClick={() => patch({ rating: l.rating === n ? null : n })} aria-label={`${n} stars`}>
                     <Star className={cn("size-5", (l.rating ?? 0) >= n ? "fill-amber-400 text-amber-400" : "text-muted-foreground")} />
                   </button>
                 ))}
               </div>
-              <Textarea rows={5} value={notes} onChange={(e) => setNotes(e.target.value)} onBlur={() => notes !== l.notes && patch({ notes })} placeholder="Your notes: questions for the agent, impressions from a visit, things to check..." />
+              <Textarea rows={5} readOnly={READ_ONLY} value={notes} onChange={(e) => setNotes(e.target.value)} onBlur={() => notes !== l.notes && patch({ notes })} placeholder="Your notes: questions for the agent, impressions from a visit, things to check..." />
             </CardContent>
           </Card>
 
@@ -264,9 +268,11 @@ export default function ListingPage({ params }: PageProps<"/listing/[id]">) {
                     {l.location.precision !== "exact" && " Measured from an approximate point, so expect a few km of error."}
                   </CardDescription>
                 </div>
-                <Button variant="outline" size="sm" onClick={runNearby} disabled={nearbyBusy || l.location.lat === null}>
-                  {nearbyBusy ? <Loader2 className="animate-spin" /> : <RefreshCw />} {l.nearby ? "Refresh" : "Look up"}
-                </Button>
+                {!READ_ONLY && (
+                  <Button variant="outline" size="sm" onClick={runNearby} disabled={nearbyBusy || l.location.lat === null}>
+                    {nearbyBusy ? <Loader2 className="animate-spin" /> : <RefreshCw />} {l.nearby ? "Refresh" : "Look up"}
+                  </Button>
+                )}
               </div>
             </CardHeader>
             <CardContent className="space-y-4">
@@ -293,7 +299,8 @@ export default function ListingPage({ params }: PageProps<"/listing/[id]">) {
             <CardHeader>
               <CardTitle>History</CardTitle>
               <CardDescription>
-                To check for changes, open the listing on {l.source} and click the “Send to Finca Finder” bookmark again.
+                To check for changes, open the listing on {l.source} and click the “Send to Finca Finder” bookmark again
+                {READ_ONLY ? " while the app runs on your computer." : "."}
               </CardDescription>
             </CardHeader>
             <CardContent>

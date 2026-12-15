@@ -11,6 +11,7 @@ import { Textarea } from "@/components/ui/textarea";
 import { ReviewForm } from "@/components/import/review-form";
 import type { Listing, ParsedListing } from "@/lib/types";
 import { bookmarkletCode } from "@/lib/bookmarklet";
+import { LOCAL_ORIGIN, READ_ONLY } from "@/lib/read-only";
 
 interface Draft {
   token: string;
@@ -22,7 +23,8 @@ function BookmarkletLink() {
   const ref = useRef<HTMLAnchorElement>(null);
   useEffect(() => {
     // React refuses javascript: addresses in JSX, so the address is set directly on the element.
-    ref.current?.setAttribute("href", bookmarkletCode(window.location.origin));
+    // The online copy cannot save, so a bookmark dragged from there sends to the app on your computer.
+    ref.current?.setAttribute("href", bookmarkletCode(READ_ONLY ? LOCAL_ORIGIN : window.location.origin));
   }, []);
   return (
     <a
@@ -32,6 +34,43 @@ function BookmarkletLink() {
     >
       <Bookmark className="size-4" /> Send to Finca Finder
     </a>
+  );
+}
+
+/** What the Add listing tab shows on the online copy (decision D014). */
+function ReadOnlyImport({ fromBookmark }: { fromBookmark: boolean }) {
+  return (
+    <div className="max-w-3xl space-y-4">
+      <h1 className="text-2xl font-semibold tracking-tight">Add or update a listing</h1>
+      {fromBookmark && (
+        <Alert variant="destructive">
+          <AlertTitle>Your bookmark points at the online copy, which cannot save</AlertTitle>
+          <AlertDescription>Replace it with the new bookmark below. It sends listings to the app on your computer.</AlertDescription>
+        </Alert>
+      )}
+      <Card>
+        <CardHeader>
+          <CardTitle>Houses are added on your computer</CardTitle>
+          <CardDescription>
+            This online copy is read-only. It shows the houses, the map and the guides from GitHub and updates after each Save to GitHub.
+          </CardDescription>
+        </CardHeader>
+        <CardContent className="space-y-3 text-sm">
+          <ol className="list-decimal space-y-1 pl-5">
+            <li>Delete the old “Send to Finca Finder” bookmark (right-click it, then Delete).</li>
+            <li>Drag this new button to your bookmarks bar. It always sends to {LOCAL_ORIGIN}.</li>
+          </ol>
+          <BookmarkletLink />
+          <ol start={3} className="list-decimal space-y-1 pl-5">
+            <li>
+              On your computer, open a terminal in the project folder and run <code className="rounded bg-muted px-1">npm run serve</code>.
+            </li>
+            <li>Open a listing on idealista and click the bookmark. The review form opens at {LOCAL_ORIGIN}.</li>
+            <li>After saving, press Save to GitHub. This online copy shows the house a minute or two later.</li>
+          </ol>
+        </CardContent>
+      </Card>
+    </div>
   );
 }
 
@@ -75,6 +114,7 @@ function ImportInner() {
     setBusy(false);
   }
 
+  if (READ_ONLY) return <ReadOnlyImport fromBookmark={search.get("bookmark") === "online"} />;
   if (draft) return <ReviewForm key={draft.token} {...draft} />;
   if (pending && !err) return <p className="text-sm text-muted-foreground">Loading the page you sent...</p>;
 

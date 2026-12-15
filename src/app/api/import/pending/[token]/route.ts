@@ -1,3 +1,4 @@
+import { READ_ONLY, readOnlyResponse } from "@/lib/read-only";
 import { dropPending, getListing, getPending } from "@/lib/server/store";
 import { saveImport, type SaveRequest } from "@/lib/server/service";
 
@@ -12,6 +13,7 @@ export async function GET(_req: Request, ctx: RouteContext<"/api/import/pending/
 
 /** Saves the reviewed import. The body carries your edits and photo choices. */
 export async function POST(req: Request, ctx: RouteContext<"/api/import/pending/[token]">) {
+  if (READ_ONLY) return readOnlyResponse();
   const { token } = await ctx.params;
   const p = await getPending(token);
   if (!p) return Response.json({ error: "This import has expired or was already saved." }, { status: 404 });
@@ -24,6 +26,7 @@ export async function POST(req: Request, ctx: RouteContext<"/api/import/pending/
 }
 
 export async function DELETE(_req: Request, ctx: RouteContext<"/api/import/pending/[token]">) {
+  if (READ_ONLY) return readOnlyResponse();
   await dropPending((await ctx.params).token);
   return Response.json({ ok: true });
 }

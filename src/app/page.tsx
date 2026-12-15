@@ -9,6 +9,7 @@ import { Label } from "@/components/ui/label";
 import { ListingCard } from "@/components/listings/listing-card";
 import { useListings } from "@/lib/use-listings";
 import { VERDICTS } from "@/lib/format";
+import { READ_ONLY } from "@/lib/read-only";
 import type { Listing, Verdict } from "@/lib/types";
 import { cn } from "@/lib/utils";
 
@@ -70,9 +71,11 @@ export default function HomePage() {
               <option value="ppm">Lowest €/m² first</option>
             </select>
           </div>
-          <Button size="sm" nativeButton={false} render={<Link href="/import" />}>
-            <Plus /> Add listing
-          </Button>
+          {!READ_ONLY && (
+            <Button size="sm" nativeButton={false} render={<Link href="/import" />}>
+              <Plus /> Add listing
+            </Button>
+          )}
         </div>
       </div>
       <div className="flex flex-wrap gap-1.5">

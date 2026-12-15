@@ -1,3 +1,4 @@
+import { READ_ONLY, readOnlyResponse } from "@/lib/read-only";
 import { parsePage } from "@/lib/parse";
 import { getListing, savePending } from "@/lib/server/store";
 
@@ -8,6 +9,7 @@ export const dynamic = "force-dynamic";
  * Idealista and other large portals block it with an anti-bot wall, and the answer then says to use the bookmarklet.
  */
 export async function POST(req: Request) {
+  if (READ_ONLY) return readOnlyResponse();
   const { url } = (await req.json()) as { url?: string };
   if (!url || !/^https?:\/\//.test(url)) return Response.json({ error: "Paste a full address starting with http." }, { status: 400 });
   let html: string;

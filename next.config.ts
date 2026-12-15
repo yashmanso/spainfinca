@@ -10,10 +10,18 @@ const commit = (() => {
   }
 })();
 
-// cacheComponents and partialPrefetching are left off on purpose (see docs/DECISIONS.md D013).
-// The app is a client-side calculator that keeps its state in the browser.
+// On Vercel (VERCEL=1) the app runs read-only, because Vercel's file system cannot be written (decision D014).
+// SPAINFINCA_READONLY=1 forces the same mode anywhere, for testing.
+const readOnly = process.env.VERCEL === "1" || process.env.SPAINFINCA_READONLY === "1";
+
 const nextConfig: NextConfig = {
+  // The listing files are found by reading a folder at run time, which Next.js cannot see when it packs the app.
+  // Naming them here makes Vercel ship them with the server code. Snapshots stay out (only needed locally).
+  outputFileTracingIncludes: {
+    "/*": ["./data/listings/**/*", "./data/photos/**/*", "./data/progress.json", "./docs/DECISIONS.md"],
+  },
   env: {
+    NEXT_PUBLIC_READ_ONLY: readOnly ? "1" : "",
     NEXT_PUBLIC_BUILD_COMMIT: commit,
     NEXT_PUBLIC_BUILD_TIME: new Date().toISOString().slice(0, 16).replace("T", " ") + " UTC",
   },

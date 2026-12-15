@@ -5,6 +5,7 @@ import { useTheme } from "next-themes";
 import { Moon, Sun } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { SaveToGithub } from "@/components/layout/save-to-github";
+import { READ_ONLY } from "@/lib/read-only";
 import { useMounted } from "@/lib/use-mounted";
 import { cn } from "@/lib/utils";
 
@@ -46,7 +47,13 @@ export function SiteHeader() {
           ))}
         </nav>
         <div className="ml-auto flex items-center gap-2">
-          <SaveToGithub />
+          {READ_ONLY ? (
+            <span className="rounded-md border border-amber-500/50 px-2 py-1 text-xs text-amber-500" title="Add and edit houses in the app on your computer">
+              Read-only online copy
+            </span>
+          ) : (
+            <SaveToGithub />
+          )}
           <Button variant="outline" size="icon" onClick={() => setTheme(dark ? "light" : "dark")} aria-label="Toggle dark mode">
             {dark ? <Sun className="size-4" /> : <Moon className="size-4" />}
           </Button>

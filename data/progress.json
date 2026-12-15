@@ -47,6 +47,11 @@
       "id": "P6",
       "name": "Checks, docs, run on 9999",
       "status": "done"
+    },
+    {
+      "id": "P7",
+      "name": "Read-only online copy on Vercel",
+      "status": "done"
     }
   ],
   "steps": [
@@ -161,6 +166,20 @@
       "tokens": 20000,
       "kind": "estimate",
       "decision": "D011"
+    },
+    {
+      "phase": "P7",
+      "action": "Diagnosed the bookmarklet 500 on Vercel (read-only file system) and asked how to host",
+      "tokens": 8000,
+      "kind": "estimate",
+      "decision": "D014"
+    },
+    {
+      "phase": "P7",
+      "action": "Added read-only mode, file tracing for listing data, bookmark redirect page; tested on port 9998",
+      "tokens": 25000,
+      "kind": "estimate",
+      "decision": "D014"
     }
   ]
 }

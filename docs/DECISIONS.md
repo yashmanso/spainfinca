@@ -87,3 +87,11 @@ Every consequential choice in this project. Each entry has the options, the choi
 - Chosen: The guide states that the 1976 Sweden–Spain tax treaty applies. I had first assumed Sweden ended it, but that happened with Portugal and Greece, and Spain's tax agency still applies the Swedish treaty to pensions. The 6-year limit for illegal works on rustic land is marked Confirm, because I could not read the exact article of LISTA.
 - Why: Showing what was checked and what was corrected makes the guide more trustworthy than presenting everything with equal confidence.
 - Lesson: Write down your assumptions before researching, then check each one. The ones you are most sure of are the ones you forget to check.
+
+## D014 - The online copy on Vercel is read-only (2026-12-15)
+- Asked: The bookmarklet failed with HTTP error 500 on spainfinca.vercel.app. You chose how the app should run.
+- Options: Local only. Make Vercel work fully (save through the GitHub API, behind a login). Local for adding and editing, Vercel read-only for browsing.
+- Chosen: Local + Vercel read-only. On Vercel (VERCEL=1) every write is refused with a clear message, the editing buttons are hidden, and the header says "Read-only online copy". An old bookmark that points at Vercel lands on a page that explains the fix and offers a new bookmark that always sends to http://localhost:9999.
+- Why: The 500 came from Vercel's read-only file system. The app saves each import as a file, which Vercel does not allow, and Save to GitHub needs git and a project folder that Vercel does not have. A read-only copy is safe on a public address, since nobody who finds the URL can change your data. It still lets you browse houses, the map and the guides from your phone. Vercel rebuilds it after each Save to GitHub.
+- Trade-off: You add houses only on your computer. The listing files and photos are shipped with the online copy through outputFileTracingIncludes in next.config.ts, because the app finds them by reading a folder at run time, which Next.js cannot see when it packs the app.
+- Lesson: Hosting platforms like Vercel run code on throwaway, read-only machines. An app that saves to its own disk works on your laptop and breaks there. Decide early where data lives (files, a database, an API), because that decides where the app can run.
