@@ -10,18 +10,20 @@
     "plotArea": 8368,
     "bedrooms": 3,
     "bathrooms": 1,
-    "propertyType": null,
+    "propertyType": "Cortijo",
     "condition": "Second hand/good condition",
     "energyCertificate": "G",
-    "yearBuilt": null
+    "yearBuilt": null,
+    "pricePerM2": 1588
   },
   "location": {
     "lat": 36.7606825,
     "lng": -4.2115755,
     "precision": "exact",
-    "address": "Costa del Sol Oriental - Axarquía, Malaga",
-    "municipality": "Costa del Sol Oriental - Axarquía, Malaga",
-    "province": null
+    "address": null,
+    "municipality": "Macharaviaya",
+    "province": "Malaga",
+    "district": "Costa del Sol Oriental - Axarquía"
   },
   "features": [
     "Cortijo",
@@ -82,7 +84,7 @@
     }
   ],
   "addedAt": "2026-12-15T20:13:40.675Z",
-  "updatedAt": "2026-12-15T20:13:40.675Z",
+  "updatedAt": "2026-12-15T21:19:11.040Z",
   "nearby": {
     "computedAt": "2026-12-15T20:13:42.079Z",
     "from": "exact",
@@ -99,6 +101,28 @@
       "date": "2026-12-15T20:13:40.675Z",
       "kind": "added",
       "changes": {}
+    },
+    {
+      "date": "2026-12-15T21:19:11.040Z",
+      "kind": "reparsed",
+      "changes": {
+        "pricePerM2": [
+          null,
+          1588
+        ],
+        "propertyType": [
+          null,
+          "Cortijo"
+        ],
+        "town": [
+          "Costa del Sol Oriental - Axarquía, Malaga",
+          "Macharaviaya"
+        ],
+        "province": [
+          null,
+          "Malaga"
+        ]
+      }
     }
   ],
   "notes": "",

@@ -10,18 +10,20 @@
     "plotArea": 3920,
     "bedrooms": 3,
     "bathrooms": 3,
-    "propertyType": null,
+    "propertyType": "Cortijo",
     "condition": "Second hand/good condition",
     "energyCertificate": "G",
-    "yearBuilt": null
+    "yearBuilt": null,
+    "pricePerM2": 1439
   },
   "location": {
     "lat": 37.0551535,
     "lng": -2.377354,
     "precision": "approximate",
-    "address": "Campo de Tabernas, Almeria",
-    "municipality": "Campo de Tabernas, Almeria",
-    "province": null
+    "address": null,
+    "municipality": "Tabernas",
+    "province": "Almeria",
+    "district": "Campo de Tabernas"
   },
   "features": [
     "Cortijo",
@@ -135,7 +137,7 @@
     }
   ],
   "addedAt": "2026-12-15T20:17:14.038Z",
-  "updatedAt": "2026-12-15T20:17:14.038Z",
+  "updatedAt": "2026-12-15T21:19:10.962Z",
   "nearby": {
     "computedAt": "2026-12-15T20:17:14.527Z",
     "from": "approximate",
@@ -152,6 +154,28 @@
       "date": "2026-12-15T20:17:14.038Z",
       "kind": "added",
       "changes": {}
+    },
+    {
+      "date": "2026-12-15T21:19:10.962Z",
+      "kind": "reparsed",
+      "changes": {
+        "pricePerM2": [
+          null,
+          1439
+        ],
+        "propertyType": [
+          null,
+          "Cortijo"
+        ],
+        "town": [
+          "Campo de Tabernas, Almeria",
+          "Tabernas"
+        ],
+        "province": [
+          null,
+          "Almeria"
+        ]
+      }
     }
   ],
   "notes": "",

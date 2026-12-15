@@ -10,10 +10,11 @@
     "plotArea": 700,
     "bedrooms": 3,
     "bathrooms": 3,
-    "propertyType": null,
+    "propertyType": "Detached house",
     "condition": "Second hand/good condition",
     "energyCertificate": "D",
-    "yearBuilt": null
+    "yearBuilt": null,
+    "pricePerM2": 2036
   },
   "location": {
     "lat": 36.909965,
@@ -21,7 +22,8 @@
     "precision": "exact",
     "address": "Pago Carrion",
     "municipality": "Alcaucín",
-    "province": "Costa del Sol Oriental - Axarquía, Malaga"
+    "province": "Malaga",
+    "district": "Costa del Sol Oriental - Axarquía"
   },
   "features": [
     "Detached house",
@@ -81,9 +83,9 @@
     }
   ],
   "addedAt": "2026-12-15T20:33:31.203Z",
-  "updatedAt": "2026-12-15T20:33:31.203Z",
+  "updatedAt": "2026-12-15T21:19:10.852Z",
   "nearby": {
-    "computedAt": "2026-12-15T20:33:31.789Z",
+    "computedAt": "2026-12-15T21:18:54.992Z",
     "from": "exact",
     "places": {
       "supermarket": [],
@@ -91,13 +93,31 @@
       "school": [],
       "internationalSchool": []
     },
-    "error": "Unexpected token '<', \"<?xml vers\"... is not valid JSON"
+    "error": "No map server could answer. overpass-api.de: HTTP 502. maps.mail.ru: busy (HTTP 504). overpass.kumi.systems: runtime error: open64: 2 No such file or directory /opt/osm/db//osm3s_osm_base Unix_Socket::7. overpass.private.coffee: runtime error: open64: 2 No such file or directory /opt/osm/db//osm3s_osm_base Unix_Socket::7. Try again in a few minutes."
   },
   "history": [
     {
       "date": "2026-12-15T20:33:31.203Z",
       "kind": "added",
       "changes": {}
+    },
+    {
+      "date": "2026-12-15T21:19:10.852Z",
+      "kind": "reparsed",
+      "changes": {
+        "pricePerM2": [
+          null,
+          2036
+        ],
+        "propertyType": [
+          null,
+          "Detached house"
+        ],
+        "province": [
+          "Costa del Sol Oriental - Axarquía, Malaga",
+          "Malaga"
+        ]
+      }
     }
   ],
   "notes": "",

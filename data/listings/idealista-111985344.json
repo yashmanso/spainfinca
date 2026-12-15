@@ -10,18 +10,20 @@
     "plotArea": 1207,
     "bedrooms": 3,
     "bathrooms": 2,
-    "propertyType": null,
+    "propertyType": "Estate",
     "condition": "Second hand/good condition",
     "energyCertificate": "E",
-    "yearBuilt": null
+    "yearBuilt": null,
+    "pricePerM2": 3298
   },
   "location": {
     "lat": 36.8320675,
     "lng": -3.973232,
     "precision": "exact",
-    "address": "Costa del Sol Oriental - Axarquía, Malaga",
-    "municipality": "Costa del Sol Oriental - Axarquía, Malaga",
-    "province": null
+    "address": null,
+    "municipality": "Competa",
+    "province": "Malaga",
+    "district": "Costa del Sol Oriental - Axarquía"
   },
   "features": [
     "Estate",
@@ -90,9 +92,9 @@
     }
   ],
   "addedAt": "2026-12-15T20:34:54.677Z",
-  "updatedAt": "2026-12-15T20:34:54.677Z",
+  "updatedAt": "2026-12-15T21:19:10.794Z",
   "nearby": {
-    "computedAt": "2026-12-15T20:41:35.120Z",
+    "computedAt": "2026-12-15T21:18:48.765Z",
     "from": "exact",
     "places": {
       "supermarket": [],
@@ -107,6 +109,28 @@
       "date": "2026-12-15T20:34:54.677Z",
       "kind": "added",
       "changes": {}
+    },
+    {
+      "date": "2026-12-15T21:19:10.794Z",
+      "kind": "reparsed",
+      "changes": {
+        "pricePerM2": [
+          null,
+          3298
+        ],
+        "propertyType": [
+          null,
+          "Estate"
+        ],
+        "town": [
+          "Costa del Sol Oriental - Axarquía, Malaga",
+          "Competa"
+        ],
+        "province": [
+          null,
+          "Malaga"
+        ]
+      }
     }
   ],
   "notes": "",

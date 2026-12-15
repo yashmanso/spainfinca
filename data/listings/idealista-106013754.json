@@ -10,18 +10,20 @@
     "plotArea": 3700,
     "bedrooms": 5,
     "bathrooms": 2,
-    "propertyType": null,
+    "propertyType": "Country house",
     "condition": "Second hand/good condition",
     "energyCertificate": "D",
-    "yearBuilt": null
+    "yearBuilt": null,
+    "pricePerM2": 2638
   },
   "location": {
     "lat": 36.8317485,
     "lng": -4.698845,
     "precision": "exact",
-    "address": "Valle de Guadalhorce, Malaga",
-    "municipality": "Valle de Guadalhorce, Malaga",
-    "province": null
+    "address": null,
+    "municipality": "Alora",
+    "province": "Malaga",
+    "district": "Valle de Guadalhorce"
   },
   "features": [
     "Country house",
@@ -113,7 +115,7 @@
     }
   ],
   "addedAt": "2026-12-15T20:32:34.639Z",
-  "updatedAt": "2026-12-15T20:32:34.639Z",
+  "updatedAt": "2026-12-15T21:19:10.874Z",
   "nearby": {
     "computedAt": "2026-12-15T21:02:54.213Z",
     "from": "exact",
@@ -220,6 +222,28 @@
       "date": "2026-12-15T20:32:34.639Z",
       "kind": "added",
       "changes": {}
+    },
+    {
+      "date": "2026-12-15T21:19:10.874Z",
+      "kind": "reparsed",
+      "changes": {
+        "pricePerM2": [
+          null,
+          2638
+        ],
+        "propertyType": [
+          null,
+          "Country house"
+        ],
+        "town": [
+          "Valle de Guadalhorce, Malaga",
+          "Alora"
+        ],
+        "province": [
+          null,
+          "Malaga"
+        ]
+      }
     }
   ],
   "notes": "",

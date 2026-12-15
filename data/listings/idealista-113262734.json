@@ -10,10 +10,11 @@
     "plotArea": 798,
     "bedrooms": 3,
     "bathrooms": 2,
-    "propertyType": null,
+    "propertyType": "Detached house",
     "condition": "Second hand/good condition",
     "energyCertificate": "F",
-    "yearBuilt": 2002
+    "yearBuilt": 2002,
+    "pricePerM2": 2483
   },
   "location": {
     "lat": 36.8842105,
@@ -21,7 +22,8 @@
     "precision": "approximate",
     "address": "Diseminado",
     "municipality": "Alcaucín",
-    "province": "Costa del Sol Oriental - Axarquía, Malaga"
+    "province": "Malaga",
+    "district": "Costa del Sol Oriental - Axarquía"
   },
   "features": [
     "Detached house",
@@ -113,7 +115,7 @@
     }
   ],
   "addedAt": "2026-12-15T20:18:26.720Z",
-  "updatedAt": "2026-12-15T20:21:58.386Z",
+  "updatedAt": "2026-12-15T21:19:10.925Z",
   "nearby": {
     "computedAt": "2026-12-15T20:22:02.532Z",
     "from": "approximate",
@@ -130,6 +132,24 @@
       "date": "2026-12-15T20:18:26.720Z",
       "kind": "added",
       "changes": {}
+    },
+    {
+      "date": "2026-12-15T21:19:10.925Z",
+      "kind": "reparsed",
+      "changes": {
+        "pricePerM2": [
+          null,
+          2483
+        ],
+        "propertyType": [
+          null,
+          "Detached house"
+        ],
+        "province": [
+          "Costa del Sol Oriental - Axarquía, Malaga",
+          "Malaga"
+        ]
+      }
     }
   ],
   "notes": "",

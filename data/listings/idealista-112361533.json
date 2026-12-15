@@ -10,10 +10,11 @@
     "plotArea": 1968,
     "bedrooms": 4,
     "bathrooms": 2,
-    "propertyType": null,
+    "propertyType": "Estate",
     "condition": "Second hand/good condition",
     "energyCertificate": "E",
-    "yearBuilt": 2004
+    "yearBuilt": 2004,
+    "pricePerM2": 1842
   },
   "location": {
     "lat": 36.715201,
@@ -21,7 +22,8 @@
     "precision": "exact",
     "address": "Diseminado Bco del Ingles P35",
     "municipality": "Los Tablones - La Garnatilla, Motril",
-    "province": "Costa Tropical, Granada"
+    "province": "Granada",
+    "district": "Costa Tropical"
   },
   "features": [
     "Estate",
@@ -131,23 +133,140 @@
     }
   ],
   "addedAt": "2026-12-15T20:35:43.556Z",
-  "updatedAt": "2026-12-15T20:35:43.556Z",
+  "updatedAt": "2026-12-15T21:19:10.752Z",
   "nearby": {
-    "computedAt": "2026-12-15T20:35:44.136Z",
+    "computedAt": "2026-12-15T21:18:39.509Z",
     "from": "exact",
     "places": {
-      "supermarket": [],
-      "kindergarten": [],
-      "school": [],
-      "internationalSchool": []
-    },
-    "error": "Unexpected token '<', \"<?xml vers\"... is not valid JSON"
+      "supermarket": [
+        {
+          "name": "Covirán",
+          "lat": 36.7015731,
+          "lng": -3.4401266,
+          "km": 2.5,
+          "driveMin": 19,
+          "driveKm": 6.1
+        },
+        {
+          "name": "Dia",
+          "lat": 36.7046443,
+          "lng": -3.4902233,
+          "km": 2.7,
+          "driveMin": 18,
+          "driveKm": 8.7
+        },
+        {
+          "name": "Covirán",
+          "lat": 36.7034318,
+          "lng": -3.4893047,
+          "km": 2.7,
+          "driveMin": 18,
+          "driveKm": 9.1
+        }
+      ],
+      "kindergarten": [
+        {
+          "name": "Centro de Educación Infantil La Cigüeña",
+          "lat": 36.7434697,
+          "lng": -3.5129753,
+          "km": 5.5,
+          "driveMin": 17,
+          "driveKm": 6.6
+        },
+        {
+          "name": "Centro de Educación Infantil Pompitas",
+          "lat": 36.7426029,
+          "lng": -3.5239491,
+          "km": 6.3,
+          "driveMin": 18,
+          "driveKm": 8.6
+        },
+        {
+          "name": "Centro Infantil Chupetes",
+          "lat": 36.7254826,
+          "lng": -3.5362693,
+          "km": 6.7,
+          "driveMin": 19,
+          "driveKm": 9.8
+        }
+      ],
+      "school": [
+        {
+          "name": "Colegio de Educación Infantil y Primaria Sacratif",
+          "lat": 36.7020621,
+          "lng": -3.4417195,
+          "km": 2.4,
+          "driveMin": 19,
+          "driveKm": 6
+        },
+        {
+          "name": "Colegio de Educación Infantil y Primaria Pío XII",
+          "lat": 36.7077337,
+          "lng": -3.4949736,
+          "km": 3,
+          "driveMin": 18,
+          "driveKm": 8.6
+        },
+        {
+          "name": "Colegio Luis Pastor",
+          "lat": 36.7389952,
+          "lng": -3.4991941,
+          "km": 4.2,
+          "driveMin": 15,
+          "driveKm": 5.2
+        }
+      ],
+      "internationalSchool": [
+        {
+          "name": "Colegio Internacional de Granada",
+          "lat": 37.0567763,
+          "lng": -3.6445998,
+          "km": 41.3,
+          "driveMin": 50,
+          "driveKm": 53
+        },
+        {
+          "name": "Colegio Diocesano Internacional Virgen de Gracia",
+          "lat": 37.1727916,
+          "lng": -3.6058059,
+          "km": 52.4,
+          "driveMin": 62,
+          "driveKm": 67.4
+        },
+        {
+          "name": "Agora Granada College International School",
+          "lat": 37.2882419,
+          "lng": -3.6788892,
+          "km": 66.6,
+          "driveMin": 75,
+          "driveKm": 85
+        }
+      ]
+    }
   },
   "history": [
     {
       "date": "2026-12-15T20:35:43.556Z",
       "kind": "added",
       "changes": {}
+    },
+    {
+      "date": "2026-12-15T21:19:10.752Z",
+      "kind": "reparsed",
+      "changes": {
+        "pricePerM2": [
+          null,
+          1842
+        ],
+        "propertyType": [
+          null,
+          "Estate"
+        ],
+        "province": [
+          "Costa Tropical, Granada",
+          "Granada"
+        ]
+      }
     }
   ],
   "notes": "",

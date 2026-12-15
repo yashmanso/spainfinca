@@ -10,10 +10,11 @@
     "plotArea": 21992,
     "bedrooms": 3,
     "bathrooms": 2,
-    "propertyType": null,
+    "propertyType": "Detached house",
     "condition": "Second hand/good condition",
     "energyCertificate": "D",
-    "yearBuilt": null
+    "yearBuilt": null,
+    "pricePerM2": 1630
   },
   "location": {
     "lat": 36.8440335,
@@ -21,7 +22,8 @@
     "precision": "exact",
     "address": "Diseminado Montes Negros",
     "municipality": "Canillas de Aceituno",
-    "province": "Costa del Sol Oriental - Axarquía, Malaga"
+    "province": "Malaga",
+    "district": "Costa del Sol Oriental - Axarquía"
   },
   "features": [
     "Detached house",
@@ -85,7 +87,7 @@
     }
   ],
   "addedAt": "2026-12-15T20:26:28.703Z",
-  "updatedAt": "2026-12-15T20:26:28.703Z",
+  "updatedAt": "2026-12-15T21:19:10.902Z",
   "nearby": {
     "computedAt": "2026-12-15T20:26:29.300Z",
     "from": "exact",
@@ -102,6 +104,24 @@
       "date": "2026-12-15T20:26:28.703Z",
       "kind": "added",
       "changes": {}
+    },
+    {
+      "date": "2026-12-15T21:19:10.902Z",
+      "kind": "reparsed",
+      "changes": {
+        "pricePerM2": [
+          null,
+          1630
+        ],
+        "propertyType": [
+          null,
+          "Detached house"
+        ],
+        "province": [
+          "Costa del Sol Oriental - Axarquía, Malaga",
+          "Malaga"
+        ]
+      }
     }
   ],
   "notes": "",
