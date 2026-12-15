@@ -300,6 +300,13 @@
       "tokens": 15000,
       "kind": "estimate",
       "decision": "D025"
+    },
+    {
+      "phase": "P10",
+      "action": "Fixed Save to GitHub failing on missing data/market folder; test in a fresh repository",
+      "tokens": 12000,
+      "kind": "estimate",
+      "decision": "D026"
     }
   ]
 }

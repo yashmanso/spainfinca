@@ -4,9 +4,24 @@
  */
 import { execFile } from "node:child_process";
 import { promisify } from "node:util";
+import { existsSync } from "node:fs";
+import path from "node:path";
 
 const run = promisify(execFile);
 const PATHS = ["data/listings", "data/photos", "data/snapshots", "data/market"];
+
+/**
+ * The data folders git can be asked about: those that exist on disk, or that git still tracks (so deleting a whole
+ * folder is saved too). git stops with "pathspec did not match any files" for a folder that is neither (decision D026).
+ */
+export async function stagePaths(cwd = process.cwd()): Promise<string[]> {
+  const out: string[] = [];
+  for (const p of PATHS) {
+    if (existsSync(path.join(cwd, p))) out.push(p);
+    else if ((await run("git", ["ls-files", "--", p], { cwd })).stdout.trim()) out.push(p);
+  }
+  return out;
+}
 
 async function git(args: string[], raw = false) {
   const { stdout, stderr } = await run("git", args, { cwd: process.cwd(), maxBuffer: 10 * 1024 * 1024 });
@@ -102,7 +117,7 @@ export async function saveToGithub(): Promise<{ ok: boolean; message: string }> 
   const total = s.added.length + s.changed.length + s.removed.length;
   try {
     if (total > 0) {
-      await git(["add", "-A", "--", ...PATHS]);
+      await git(["add", "-A", "--", ...(await stagePaths())]);
       const parts = [
         s.added.length && `add ${s.added.length}`,
         s.changed.length && `update ${s.changed.length}`,

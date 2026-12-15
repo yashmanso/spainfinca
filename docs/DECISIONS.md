@@ -171,3 +171,9 @@ Every consequential choice in this project. Each entry has the options, the choi
 - Chosen: On Vercel the Add listing tab and buttons are gone, /import and /fa/import answer "not found", and an old bookmark pointing at Vercel opens the map. On your computer Add listing stays as it is.
 - Why: Adding houses only works on your computer, so the tab was a dead end online.
 - Lesson: Show people only the doors that open. A visible feature that cannot work where you are reads as a fault.
+
+## D026 - Save to GitHub failed on a missing folder (2026-12-15)
+- Asked: Save to GitHub showed "fatal: pathspec 'data/market' did not match any files".
+- Chosen: Save to GitHub now names only data folders that exist on disk or that git still tracks, and an empty data/market folder (with a .gitkeep file) is part of the project.
+- Why: The Prices update (D020) added data/market for area snapshots. On a computer without any area snapshot that folder does not exist, and git refuses to add a path that matches nothing, so the whole save stopped before committing. My earlier tests ran on a machine where the folder already existed from testing area snapshots. A new test reproduces the error in a fresh repository.
+- Lesson: Test the empty case. A new feature often works with its data present and fails on the first run, before any data exists.
