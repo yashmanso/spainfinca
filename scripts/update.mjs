@@ -44,11 +44,21 @@ if (!run("git pull --rebase --autostash")) {
 const after = out("git rev-parse --short HEAD");
 console.log(before === after ? `Already at the latest version (${after}).` : `Updated from ${before} to ${after}.`);
 
+// Saved houses that never reached GitHub (for example after an upload error) are sent now.
+// The large buffer avoids "RPC failed; HTTP 400" on uploads with photos (decision D015).
+const unpushed = Number(out("git rev-list --count @{u}..HEAD")) || 0;
+if (unpushed > 0) {
+  console.log(`Sending ${unpushed} saved commit(s) to GitHub...`);
+  const ok =
+    run("git -c http.postBuffer=524288000 push") || run("git -c http.postBuffer=524288000 -c http.version=HTTP/1.1 push");
+  console.log(ok ? "Sent." : "Could not send them now. They are safe on this computer. Press Save to GitHub in the app later.");
+}
+
 step(3, "Installing packages");
 if (!run("npm install --no-audit --no-fund")) fail("npm install failed. See the message above.");
 
 step(4, "Building");
 if (!run("npm run build")) fail("The build failed. See the message above.");
 
-step(5, `Starting the server. Open http://localhost:${PORT} and check that the menu shows build ${after}.`);
+step(5, `Starting the server. Open http://localhost:${PORT}. The header should show "v ${after}".`);
 run(`npx next start -p ${PORT}`);

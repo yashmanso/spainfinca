@@ -220,6 +220,13 @@
       "tokens": 10000,
       "kind": "estimate",
       "decision": "D017"
+    },
+    {
+      "phase": "P8",
+      "action": "Traced repeated push error to old code still running; added version label and auto-push in npm run update",
+      "tokens": 12000,
+      "kind": "estimate",
+      "decision": "D018"
     }
   ]
 }

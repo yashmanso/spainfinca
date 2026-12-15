@@ -117,3 +117,9 @@ Every consequential choice in this project. Each entry has the options, the choi
 - Chosen: On Vercel the two tabs are hidden, their pages and /api/progress answer "not found", and the decision log and progress log are excluded from the files Vercel ships. On your computer both stay as they are.
 - Why: They document how the app was built, which only matters to you while developing. The online copy is for browsing houses, so it shows only the map, compare, listings and the laws guide.
 - Lesson: Separate what users of a tool need from what its builder needs. Build notes are useful, but they belong next to the code, not in the product.
+
+## D018 - Show the running version (2026-12-15)
+- Asked: Save to GitHub failed again with "RPC failed; HTTP 400" after the fix in D015.
+- Chosen: The header shows the running version (the short commit code, such as v 04a0409). npm run update prints the version it starts, and it also sends saved houses that never reached GitHub, with the large upload buffer.
+- Why: The error in the screenshot came from the old code. It read "git push" in the button, while the fixed code pushes with "git -c http.postBuffer=..." and shows failures in a separate panel. The fix was on GitHub but had not reached your computer, most likely because the old update script stopped when your computer had houses that were not on GitHub yet, which was the very case D015 fixed.
+- Lesson: When a fix "does not work", first check that the fixed version is the one running. A visible version number turns a long guessing game into one glance.

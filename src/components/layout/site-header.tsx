@@ -56,6 +56,10 @@ export function SiteHeader() {
           ) : (
             <SaveToGithub />
           )}
+          {/* The running version, so you can compare it with the latest commit on GitHub (decision D018). */}
+          <span className="hidden text-xs text-muted-foreground tabular-nums md:inline" title={`Built ${process.env.NEXT_PUBLIC_BUILD_TIME}`}>
+            v {process.env.NEXT_PUBLIC_BUILD_COMMIT}
+          </span>
           <Button variant="outline" size="icon" onClick={() => setTheme(dark ? "light" : "dark")} aria-label="Toggle dark mode">
             {dark ? <Sun className="size-4" /> : <Moon className="size-4" />}
           </Button>
