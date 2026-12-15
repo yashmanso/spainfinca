@@ -1,0 +1,27 @@
+{
+  "project": "Spain Finca Finder",
+  "updated": "2026-12-15",
+  "tokenNote": "Token figures are my own estimates (no exact meter is exposed to me). They count the whole conversation context processed per step, rounded.",
+  "budget": { "researchEstimate": [80000, 150000], "buildEstimate": [350000, 450000] },
+  "phases": [
+    { "id": "P0", "name": "Questions and setup", "status": "done" },
+    { "id": "P1", "name": "Scaffold (skattochsont stack, port 9999)", "status": "done" },
+    { "id": "P2", "name": "Parser, storage, GitHub save", "status": "done" },
+    { "id": "P3", "name": "Map, listing pages, compare", "status": "active" },
+    { "id": "P4", "name": "Nearby places (OSM)", "status": "active" },
+    { "id": "P5", "name": "Laws, regulations and taxes (research + tab)", "status": "pending" },
+    { "id": "P6", "name": "Checks, docs, run on 9999", "status": "pending" }
+  ],
+  "steps": [
+    { "phase": "P0", "action": "Inspected empty repo, cloned skattochsont to copy its stack", "tokens": 15000, "kind": "estimate", "decision": "D001" },
+    { "phase": "P0", "action": "Tested whether idealista can be fetched by a server (403 blocked)", "tokens": 3000, "kind": "estimate", "decision": "D002" },
+    { "phase": "P0", "action": "Asked 4 questions: import method, GitHub saving, tax situation, language", "tokens": 6000, "kind": "estimate", "decision": "D002-D005" },
+    { "phase": "P0", "action": "Asked 4 questions: branch, photos, distances, property type", "tokens": 4000, "kind": "estimate", "decision": "D005-D008" },
+    { "phase": "P1", "action": "Copied config, shadcn ui, theme CSS and progress components; installed packages", "tokens": 25000, "kind": "estimate", "decision": "D001" },
+    { "phase": "P2", "action": "Wrote layered parser (idealista, JSON-LD, meta, text) with 21 tests", "tokens": 30000, "kind": "estimate", "decision": "D010" },
+    { "phase": "P2", "action": "Wrote file storage, photo download, snapshots, git save and API routes", "tokens": 30000, "kind": "estimate", "decision": "D003" },
+    { "phase": "P3", "action": "Wrote map, home page, listing page, import page with bookmarklet, compare page", "tokens": 60000, "kind": "estimate", "decision": "D009" },
+    { "phase": "P4", "action": "Wrote OpenStreetMap lookup (Overpass + OSRM + Nominatim)", "tokens": 10000, "kind": "estimate", "decision": "D008" },
+    { "phase": "P1", "action": "Wrote decision log and Decisions tab", "tokens": 12000, "kind": "estimate", "decision": null }
+  ]
+}

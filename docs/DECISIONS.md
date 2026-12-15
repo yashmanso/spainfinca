@@ -1,0 +1,75 @@
+# Decision log
+
+Every consequential choice in this project. Each entry has the options, the choice, the reason, and a lesson you can reuse elsewhere. The Decisions tab in the app shows this file.
+
+## D001 - Technology stack (2026-12-15)
+- Asked: Use the same shadcn, Tailwind and Node.js choices as skattochsont.
+- Options: Copy skattochsont's stack exactly, or start from a fresh template with the latest versions.
+- Chosen: Copy exactly. Next.js 16 (App Router), TypeScript, Tailwind v4, shadcn/ui in the base-nova style on Base UI, next-themes, recharts, lucide icons and Vitest. The ui/ components, globals.css and the progress components were copied file for file.
+- Why: Same look, same commands and same habits across your projects. Copying files instead of regenerating them guarantees identical components.
+- Lesson: When you keep several small projects, consistency beats novelty. Every project you open then works the same way, and fixes in one can be copied to the others.
+
+## D002 - Getting idealista pages into the app (2026-12-15)
+- Asked: Paste a link and have the app read the listing.
+- Options: A bookmarklet that sends the page from your browser. Pasting the page text by hand. A headless browser on the server.
+- Chosen: Bookmarklet, with link-fetch and paste as fallbacks.
+- Why: A test request to idealista from a server got "403 Forbidden" from its anti-bot system, and its terms forbid scraping. A bookmarklet runs in your own browser, on a page you opened yourself, so it reads exactly what you see. It sends the page as an ordinary form submission, because sites restrict which servers a page may contact in the background but rarely block normal form posts.
+- Trade-off: You click a bookmark instead of pasting a link. Smaller agency sites can still be fetched from a pasted link.
+- Lesson: Before building on a website's data, test whether the site lets a program read it. Many large portals do not, and the workaround shapes the whole design.
+
+## D003 - Saving to GitHub (2026-12-15)
+- Asked: All information must be saved on GitHub, and you want to be able to remove things.
+- Options: Commit and push automatically after each change. A "Save to GitHub" button. Commit by hand.
+- Chosen: A "Save to GitHub" button in the header, plus a Delete button on every listing.
+- Why: You decide when a batch of changes becomes one commit, so the history stays readable ("Listings: add 2, update 1"). The button shows how many listings have unsaved changes. It commits only data/listings, data/photos and data/snapshots, so app code is never committed by accident. If GitHub has newer commits (for example app updates), it rebases your data on top and pushes again.
+- Lesson: Store user data as plain files in git (one file per item) when there is one user. You get backup, full history and undo for free, with no database to run.
+
+## D004 - Language (2026-12-15)
+- Asked: Which languages the interface uses.
+- Options: English only. English and Swedish. English and Spanish.
+- Chosen: English only. Spanish legal terms (ITP, IBI, plusvalía) stay in Spanish with an English explanation.
+- Why: Cheapest to build and maintain. You will meet the Spanish terms at the notary and the bank, so learning them as they are is useful.
+- Lesson: Every extra language doubles the text to maintain. Add one only when a real reader needs it.
+
+## D005 - Laws and taxes scope (2026-12-15)
+- Asked: Your buying situation, and what kind of property you mostly look at.
+- Options: Non-resident holiday home, moving to Spain, or both. Rural finca, village house, villa or apartment.
+- Chosen: Moving to Spain (becoming a Spanish tax resident), with most depth on rural fincas and village houses.
+- Why: Resident and non-resident tax rules differ a lot (income tax on worldwide income, wealth tax, the imputed income tax on second homes). Rustic land has strict building and legalisation rules that matter more than anything else when buying a finca.
+- Lesson: Narrowing the scope of a reference guide makes it more accurate. A guide that tries to cover every case usually becomes vague about all of them.
+
+## D006 - One branch (2026-12-15)
+- Asked: One main branch is fine.
+- Chosen: Every change is committed and pushed directly to main. No feature branches or pull requests.
+- Why: One person works on the project, so branches add steps without adding safety. git history still allows undoing any commit.
+- Lesson: Branches and pull requests are for review between people. Alone, a clean main branch with small commits is enough.
+
+## D007 - Photos (2026-12-15)
+- Asked: Whether to copy photos into the repository or only link to them.
+- Options: Download copies. Keep links only.
+- Chosen: Download the two chosen photos, resized to 1280 px wide JPEG (about 150 to 300 KB each).
+- Why: Listings disappear when a house is sold, and their photos go with them. Over two years of searching, a house you want to remember may be gone from the site. Two photos per house keep the repository small (about 50 MB for 100 houses).
+- Lesson: Anything you do not own can vanish. Keep a copy of what you need to remember, but only what you need.
+
+## D008 - Distances to shops and schools (2026-12-15)
+- Asked: Straight-line distance only, or also driving time.
+- Chosen: Straight-line km plus driving minutes, from free OpenStreetMap services (Overpass for places, OSRM for routing). No API key and no cost.
+- Why: In the Alpujarra or the Axarquía, 5 km in a straight line can be 20 minutes of mountain road. Driving time is what you will live with. International schools are found by name (International, British, American, Deutsche, Lycée, Scandinavian, ...) within 70 km.
+- Trade-off: OpenStreetMap can miss small shops or new schools. When the listing hides its exact position, distances are measured from the approximate point and carry a few km of error. The app says so on the page.
+- Lesson: Free open data is usually good enough for comparing options. Verify only the shortlist with local knowledge.
+
+## D009 - Map (2026-12-15)
+- Chosen: Leaflet with two base layers that need no key. A street map from OpenStreetMap (inverted with a CSS filter in dark mode) and satellite imagery from Esri World Imagery. Listings with a hidden address are drawn as a dashed circle, and town-only positions as a larger circle.
+- Why: Free, no API key, no billing account. Google Maps needs a key and a credit card. CARTO's dark tiles were the first choice, but a test showed they now answer "API key required". The satellite layer matters for fincas, because it shows trees, terraces, access tracks and neighbours that photos leave out. Drawing uncertainty as an area instead of a pin stops you from trusting a position that is only a guess.
+- Lesson: Show uncertainty in the visual itself. A precise-looking pin on an approximate location misleads more than no pin at all.
+
+## D010 - Review before saving, and keep the raw page (2026-12-15)
+- Chosen: Every import opens an editable review form before anything is saved. The raw page is stored compressed in data/snapshots.
+- Why: The idealista parser was written without access to a real idealista page (the server is blocked, see D002). It follows idealista's known layout and falls back on structured data and text patterns, but some fields may be missed. The review form lets you correct them, and the saved pages let the parser be improved later and run again over every house.
+- Lesson: When an input is unreliable, put a human check between parsing and saving, and keep the original input so you can reprocess it.
+
+## D011 - Port and running locally (2026-12-15)
+- Asked: Always run the server locally on port 9999.
+- Chosen: npm run serve builds and starts the production server on http://localhost:9999. npm run update pulls, installs, builds and restarts in one command.
+- Why: The production build is faster and matches what is tested. Port 9999 keeps it apart from skattochsont on 7777, so both can run at once.
+- Lesson: Give each local project its own fixed port, and keep a list of which port belongs to which project.
