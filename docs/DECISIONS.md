@@ -151,3 +151,17 @@ Every consequential choice in this project. Each entry has the options, the choi
 - Chosen: Not automated. The Notaries' portal (penotariado.com) has the right data (real sale prices per m² by town and postal code since 2007), but it offers no download, no API and no reuse licence, and it showed only a maintenance page during the check.
 - Why: Automating it would mean copying the private requests behind its map, which is fragile and not something the site permits. Official open data that may be downloaded (the Ministry's valuation statistics) covers only towns above 25,000 people, which leaves out the villages you look at.
 - Lesson: Check the licence before building on someone else's data. "Publicly visible" and "free to reuse" are different things.
+
+## D023 - Farsi version under /fa (2026-12-15)
+- Asked: A Farsi version, reached by adding /fa to the address instead of a language button. Recommended scope (interface and the Laws & taxes guide, usual digits, normal calendar) after a mock-up.
+- Options: A language button, or an address prefix. Scope: interface only, interface and guide, or everything.
+- Chosen: Every page also exists under /fa (spainfinca.vercel.app/fa, /fa/prices, /fa/guide, /fa/listing/...). A small proxy (src/proxy.ts) serves /fa addresses from the normal pages and tells the layout to switch to Farsi, right to left, with the Vazirmatn font bundled in the project. Links on Farsi pages keep /fa. Translated are the screens of the online copy (map, compare, prices, listing pages, the Add listing explanation) and the whole guide with all 124 texts. Screens that only exist on your computer (review form, Check all, Save to GitHub messages, Decisions, Progress) stay English. Idealista texts stay as idealista wrote them.
+- Why: You read Farsi on the online copy, so that is where translation pays off. An address prefix needs no button and can be bookmarked. Usual digits and the normal calendar match idealista, banks and notaries.
+- Trade-off: This reverses "English only" (D004). Every new visible text now needs a Farsi version, which adds about 20 to 30% to each change. A test fails if a guide text lacks Persian letters, and CLAUDE.md lists the rule. The Farsi is a machine translation and says so on the guide page.
+- Lesson: Translate where the reader actually reads. Translating screens nobody uses in that language only adds maintenance.
+
+## D024 - Pages wider than a phone screen (2026-12-15)
+- Asked: The online copy looked wrong on a phone. The page could be scrolled sideways and the left side was cut off.
+- Chosen: Every grid starts with one column that may shrink (grid-cols-1, which means minmax(0, 1fr)). The menu wraps onto two lines on a phone, and the read-only label is shorter there. The Laws & taxes tab bar wraps inside its background.
+- Why: A shortened title ("…") still reports its full width to the layout. A grid column without a size rule grows to the widest such title, so a long house name made the whole page 554 pixels wide on a 390-pixel phone. A test on a simulated iPhone measured this on the live site and showed every page at 390 after the fix, in English and Farsi.
+- Lesson: Test on the screen size people use. A page that looks fine on a laptop can break on a phone because of one long word.

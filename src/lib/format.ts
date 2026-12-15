@@ -1,4 +1,5 @@
 import type { Listing, Verdict } from "@/lib/types";
+import type { Lang } from "@/lib/i18n";
 
 const eurFmt = new Intl.NumberFormat("en-GB", { style: "currency", currency: "EUR", maximumFractionDigits: 0 });
 const numFmt = new Intl.NumberFormat("en-GB");
@@ -25,23 +26,24 @@ export const eurSmall = (n: number | null | undefined) =>
 
 export const photoSrc = (p: { file: string | null; sourceUrl: string }) => (p.file ? `/api/photos/${p.file}` : p.sourceUrl);
 
-export const VERDICTS: Array<{ id: Verdict; label: string; color: string }> = [
-  { id: "new", label: "New", color: "#60a5fa" },
-  { id: "interested", label: "Interested", color: "#f59e0b" },
-  { id: "visit", label: "Want to visit", color: "#a78bfa" },
-  { id: "favourite", label: "Favourite", color: "#22c55e" },
-  { id: "rejected", label: "Rejected", color: "#6b7280" },
+export const VERDICTS: Array<{ id: Verdict; label: { en: string; fa: string }; color: string }> = [
+  { id: "new", label: { en: "New", fa: "جدید" }, color: "#60a5fa" },
+  { id: "interested", label: { en: "Interested", fa: "علاقه‌مند" }, color: "#f59e0b" },
+  { id: "visit", label: { en: "Want to visit", fa: "برای بازدید" }, color: "#a78bfa" },
+  { id: "favourite", label: { en: "Favourite", fa: "مورد علاقه" }, color: "#22c55e" },
+  { id: "rejected", label: { en: "Rejected", fa: "رد شده" }, color: "#6b7280" },
 ];
 export const verdictOf = (v: Verdict) => VERDICTS.find((x) => x.id === v) ?? VERDICTS[0];
 
-export const PRECISION_LABEL: Record<string, string> = {
-  exact: "Exact position",
-  approximate: "Approximate area (site hides exact address)",
-  town: "Town centre only",
-  none: "No position",
+export const PRECISION_LABEL: Record<string, { en: string; fa: string }> = {
+  exact: { en: "Exact position", fa: "موقعیت دقیق" },
+  approximate: { en: "Approximate area (site hides exact address)", fa: "محدودهٔ تقریبی (سایت نشانی دقیق را پنهان کرده است)" },
+  town: { en: "Town centre only", fa: "فقط مرکز شهر یا روستا" },
+  none: { en: "No position", fa: "بدون موقعیت" },
 };
 
-export const daysAgo = (iso: string) => {
+export const daysAgo = (iso: string, lang: Lang = "en") => {
   const d = Math.floor((Date.now() - new Date(iso).getTime()) / 86_400_000);
+  if (lang === "fa") return d === 0 ? "امروز" : d === 1 ? "دیروز" : `${d} روز پیش`;
   return d === 0 ? "today" : d === 1 ? "yesterday" : `${d} days ago`;
 };

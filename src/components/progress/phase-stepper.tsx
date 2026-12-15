@@ -19,7 +19,7 @@ export function PhaseStepper({ phases }: { phases: ProgressPhase[] }) {
   const hasActive = phases.some((p) => p.status === "active");
   const firstPending = phases.findIndex((p) => p.status === "pending");
   return (
-    <ol className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+    <ol className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
       {phases.map((p, i) => {
         const status = !hasActive && i === firstPending && phases.some((x) => x.status === "done") ? "next" : p.status;
         const text = status === "next" ? { en: "Next", sv: "Nästa" } : STATUS_TEXT[p.status] ?? { en: p.status, sv: p.status };

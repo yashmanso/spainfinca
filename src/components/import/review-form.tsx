@@ -112,13 +112,13 @@ export function ReviewForm({ token, parsed, existing }: { token: string; parsed:
               </AlertDescription>
             </Alert>
           )}
-          <div className="grid gap-1">
+          <div className="grid grid-cols-1 gap-1">
             <Label htmlFor="title">Title</Label>
             <Input id="title" value={p.title} onChange={(e) => setP({ ...p, title: e.target.value })} />
           </div>
-          <div className="grid gap-3 sm:grid-cols-3">
+          <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
             {FACT_FIELDS.map((f) => (
-              <div key={f.key} className="grid gap-1">
+              <div key={f.key} className="grid grid-cols-1 gap-1">
                 <Label htmlFor={f.key} className="flex items-center gap-2">
                   {f.label}
                   {changed(f.key) && (
@@ -137,28 +137,28 @@ export function ReviewForm({ token, parsed, existing }: { token: string; parsed:
               </div>
             ))}
           </div>
-          <div className="grid gap-3 sm:grid-cols-3">
-            <div className="grid gap-1">
+          <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
+            <div className="grid grid-cols-1 gap-1">
               <Label htmlFor="mun">Town</Label>
               <Input id="mun" value={p.location.municipality ?? ""} onChange={(e) => setLoc("municipality", e.target.value)} />
             </div>
-            <div className="grid gap-1">
+            <div className="grid grid-cols-1 gap-1">
               <Label htmlFor="prov">Province</Label>
               <Input id="prov" value={p.location.province ?? ""} onChange={(e) => setLoc("province", e.target.value)} />
             </div>
-            <div className="grid gap-1">
+            <div className="grid grid-cols-1 gap-1">
               <Label htmlFor="addr">Address / area</Label>
               <Input id="addr" value={p.location.address ?? ""} onChange={(e) => setLoc("address", e.target.value)} />
             </div>
-            <div className="grid gap-1">
+            <div className="grid grid-cols-1 gap-1">
               <Label htmlFor="lat">Latitude</Label>
               <Input id="lat" value={p.location.lat ?? ""} onChange={(e) => setLoc("lat", e.target.value)} placeholder="looked up from the town if empty" />
             </div>
-            <div className="grid gap-1">
+            <div className="grid grid-cols-1 gap-1">
               <Label htmlFor="lng">Longitude</Label>
               <Input id="lng" value={p.location.lng ?? ""} onChange={(e) => setLoc("lng", e.target.value)} />
             </div>
-            <div className="grid gap-1">
+            <div className="grid grid-cols-1 gap-1">
               <Label htmlFor="prec">Position precision</Label>
               <select
                 id="prec"
@@ -173,7 +173,7 @@ export function ReviewForm({ token, parsed, existing }: { token: string; parsed:
               </select>
             </div>
           </div>
-          <div className="grid gap-1">
+          <div className="grid grid-cols-1 gap-1">
             <Label htmlFor="desc">Description</Label>
             <Textarea id="desc" rows={4} value={p.description ?? ""} onChange={(e) => setP({ ...p, description: e.target.value || null })} />
           </div>

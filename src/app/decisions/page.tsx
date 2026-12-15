@@ -36,7 +36,7 @@ export default function DecisionsPage() {
         onChange={(e) => setQ(e.target.value)}
       />
       {!decisions && <p className="text-sm text-muted-foreground">Loading...</p>}
-      <div className="grid gap-3 lg:grid-cols-2">
+      <div className="grid grid-cols-1 gap-3 lg:grid-cols-2">
         {shown.map((d) => {
           const rank = (k: string) => (ORDER.includes(k) ? ORDER.indexOf(k) : 99);
           const fields = [...d.fields].sort((a, b) => rank(a.key) - rank(b.key));

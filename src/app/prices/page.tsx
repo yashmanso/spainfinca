@@ -1,6 +1,7 @@
 "use client";
 import { Suspense, useEffect, useMemo, useState } from "react";
-import Link from "next/link";
+import { LLink as Link } from "@/components/layout/llink";
+import { useLang } from "@/lib/i18n";
 import { useSearchParams } from "next/navigation";
 import { CartesianGrid, Line, LineChart, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
 import { ListChecks, Trash2, TrendingDown, TrendingUp } from "lucide-react";
@@ -25,6 +26,7 @@ function Diff({ v }: { v: number | null }) {
 function PricesInner() {
   const search = useSearchParams();
   const { listings } = useListings();
+  const { t, lang } = useLang();
   const [market, setMarket] = useState<MarketSnapshot[] | null>(null);
   const loadMarket = async () => setMarket(await (await fetch("/api/market", { cache: "no-store" })).json());
   useEffect(() => {
@@ -57,10 +59,12 @@ function PricesInner() {
   return (
     <div className="space-y-4">
       <div>
-        <h1 className="text-2xl font-semibold tracking-tight">Prices</h1>
+        <h1 className="text-2xl font-semibold tracking-tight">{t({ en: "Prices", fa: "قیمت‌ها" })}</h1>
         <p className="max-w-3xl text-sm text-muted-foreground">
-          How the prices of your houses change, how each compares with your other houses, and what similar houses in the area ask. All prices are
-          asking prices from the listings, not sale prices.
+          {t({
+            en: "How the prices of your houses change, how each compares with your other houses, and what similar houses in the area ask. All prices are asking prices from the listings, not sale prices.",
+            fa: "قیمت خانه‌های شما چگونه تغییر می‌کند، هر خانه با خانه‌های دیگر شما چه تفاوتی دارد و خانه‌های مشابه در منطقه چه قیمتی دارند. همهٔ قیمت‌ها قیمت پیشنهادی آگهی‌هاست، نه قیمت فروش واقعی.",
+          })}
         </p>
       </div>
 
@@ -96,12 +100,12 @@ function PricesInner() {
 
       <Card>
         <CardHeader>
-          <CardTitle>Price changes of your houses</CardTitle>
-          <CardDescription>Includes cuts idealista showed before you saved a house. Cheapest change first.</CardDescription>
+          <CardTitle>{t({ en: "Price changes of your houses", fa: "تغییر قیمت خانه‌های شما" })}</CardTitle>
+          <CardDescription>{t({ en: "Includes cuts idealista showed before you saved a house. Cheapest change first.", fa: "کاهش قیمت‌هایی را هم که ایدئالیستا پیش از ذخیرهٔ خانه نشان داده بود در بر می‌گیرد. بیشترین کاهش اول." })}</CardDescription>
         </CardHeader>
         <CardContent>
           {changes.length === 0 ? (
-            <p className="text-sm text-muted-foreground">No price changes yet. Press “Re-read saved pages” on the map page once (it picks up cuts idealista already showed), then check your houses now and then.</p>
+            <p className="text-sm text-muted-foreground">{t({ en: "No price changes yet. Press “Re-read saved pages” on the map page once (it picks up cuts idealista already showed), then check your houses now and then.", fa: "هنوز تغییر قیمتی ثبت نشده است." })}</p>
           ) : (
             <ul className="space-y-1.5 text-sm">
               {changes.map(({ l, c }) => (
@@ -122,25 +126,27 @@ function PricesInner() {
 
       <Card>
         <CardHeader>
-          <CardTitle>Compared with your other houses</CardTitle>
+          <CardTitle>{t({ en: "Compared with your other houses", fa: "در مقایسه با خانه‌های دیگر شما" })}</CardTitle>
           <CardDescription>
-            Each house against the median of your other saved houses in the same district (or town or province). Green is cheaper than the median,
-            amber is dearer. Needs at least 2 other houses in the same place, and it is only as broad as what you have saved. Land €/m² swings widely between a village plot and a large finca, so read that column with the plot sizes in mind.
+            {t({
+              en: "Each house against the median of your other saved houses in the same district (or town or province). Green is cheaper than the median, amber is dearer. Needs at least 2 other houses in the same place, and it is only as broad as what you have saved. Land €/m² swings widely between a village plot and a large finca, so read that column with the plot sizes in mind.",
+              fa: "هر خانه در برابر میانهٔ خانه‌های ذخیره‌شدهٔ دیگر شما در همان منطقه (یا شهر یا استان). سبز یعنی ارزان‌تر از میانه و کهربایی یعنی گران‌تر. دست‌کم 2 خانهٔ دیگر در همان مکان لازم است و نتیجه فقط به اندازهٔ خانه‌هایی است که ذخیره کرده‌اید. قیمت هر متر مربع زمین بین یک قطعه در روستا و یک فینکای بزرگ بسیار فرق می‌کند، پس این ستون را با توجه به اندازهٔ زمین بخوانید.",
+            })}
           </CardDescription>
         </CardHeader>
         <CardContent className="overflow-x-auto">
           {own.length === 0 ? (
-            <p className="text-sm text-muted-foreground">Save more houses in the same district to see this.</p>
+            <p className="text-sm text-muted-foreground">{t({ en: "Save more houses in the same district to see this.", fa: "برای دیدن این بخش، خانه‌های بیشتری در همان منطقه ذخیره کنید." })}</p>
           ) : (
             <Table>
               <TableHeader>
                 <TableRow>
-                  <TableHead>House</TableHead>
-                  <TableHead>Compared with</TableHead>
-                  <TableHead>€/m² built</TableHead>
-                  <TableHead>vs median</TableHead>
-                  <TableHead>€/m² land</TableHead>
-                  <TableHead>vs median</TableHead>
+                  <TableHead>{t({ en: "House", fa: "خانه" })}</TableHead>
+                  <TableHead>{t({ en: "Compared with", fa: "مقایسه با" })}</TableHead>
+                  <TableHead>{t({ en: "€/m² built", fa: "€/m² زیربنا" })}</TableHead>
+                  <TableHead>{t({ en: "vs median", fa: "نسبت به میانه" })}</TableHead>
+                  <TableHead>{t({ en: "€/m² land", fa: "€/m² زمین" })}</TableHead>
+                  <TableHead>{t({ en: "vs median", fa: "نسبت به میانه" })}</TableHead>
                 </TableRow>
               </TableHeader>
               <TableBody>
@@ -152,7 +158,7 @@ function PricesInner() {
                       </Link>
                     </TableCell>
                     <TableCell className="text-muted-foreground">
-                      {cmp!.n} houses in {cmp!.place}
+                      {t({ en: `${cmp!.n} houses in ${cmp!.place}`, fa: `${cmp!.n} خانه در ${cmp!.place}` })}
                     </TableCell>
                     <TableCell className="tabular-nums">{eur(pricePerM2(l))}</TableCell>
                     <TableCell>
@@ -172,48 +178,53 @@ function PricesInner() {
 
       <Card>
         <CardHeader>
-          <CardTitle>Area markets</CardTitle>
+          <CardTitle>{t({ en: "Area markets", fa: "بازار منطقه‌ها" })}</CardTitle>
           <CardDescription>
-            Asking prices of all houses in a search, saved each time you send an idealista search results page with the bookmark. Do it once a month
-            for the same search to see the trend. The line shows the median asking price per built m².
+            {t({
+              en: "Asking prices of all houses in a search, saved each time you send an idealista search results page with the bookmark. Do it once a month for the same search to see the trend. The line shows the median asking price per built m².",
+              fa: "قیمت پیشنهادی همهٔ خانه‌های یک جست‌وجو، که هر بار صفحهٔ نتایج جست‌وجوی ایدئالیستا را با نشانک می‌فرستید ذخیره می‌شود. برای دیدن روند، هر ماه یک بار همان جست‌وجو را بفرستید. خط، میانهٔ قیمت پیشنهادی هر متر مربع زیربنا را نشان می‌دهد.",
+            })}
           </CardDescription>
         </CardHeader>
         <CardContent className="space-y-4">
           {!market ? (
-            <p className="text-sm text-muted-foreground">Loading...</p>
+            <p className="text-sm text-muted-foreground">{t({ en: "Loading...", fa: "در حال بارگذاری..." })}</p>
           ) : trends.length === 0 ? (
             <div className="space-y-1 text-sm text-muted-foreground">
-              <p>No area snapshots yet. To add one:</p>
+              <p>{t({ en: "No area snapshots yet. To add one:", fa: "هنوز تصویری از بازار منطقه‌ای ثبت نشده است. برای افزودن:" })}</p>
               <ol className="list-decimal pl-5">
-                <li>On idealista, search for the kind of house you want in an area (for example country houses in Axarquía).</li>
-                <li>On the results page, click the “Send to Finca Finder” bookmark.</li>
-                <li>Repeat for page 2 and 3 for more houses, and repeat the same search next month.</li>
+                <li>{t({ en: "On idealista, search for the kind of house you want in an area (for example country houses in Axarquía).", fa: "در ایدئالیستا نوع خانهٔ مورد نظرتان را در یک منطقه جست‌وجو کنید (مثلاً خانه‌های روستایی در آکسارکیا)." })}</li>
+                <li>{t({ en: "On the results page, click the “Send to Finca Finder” bookmark.", fa: "در صفحهٔ نتایج، روی نشانک «Send to Finca Finder» بزنید (برنامه باید روی رایانه‌تان اجرا شود)." })}</li>
+                <li>{t({ en: "Repeat for page 2 and 3 for more houses, and repeat the same search next month.", fa: "برای خانه‌های بیشتر صفحه‌های 2 و 3 را هم بفرستید و ماه بعد همان جست‌وجو را تکرار کنید." })}</li>
               </ol>
             </div>
           ) : (
-            trends.map((t) => {
-              const last = t.points[t.points.length - 1];
+            trends.map((tr) => {
+              const last = tr.points[tr.points.length - 1];
               return (
-                <div key={t.areaKey} className="rounded-lg border p-3">
+                <div key={tr.areaKey} className="rounded-lg border p-3">
                   <div className="flex flex-wrap items-start justify-between gap-2">
                     <div>
-                      <a href={t.url} target="_blank" rel="noreferrer" className="font-medium hover:underline">
-                        {t.areaName}
+                      <a href={tr.url} target="_blank" rel="noreferrer" className="font-medium hover:underline" dir="auto">
+                        {tr.areaName}
                       </a>
                       <p className="text-xs text-muted-foreground">
-                        Latest {last.date}: median {eur(last.median)}/m² from {last.n} houses, {last.drops} with a price cut. {t.points.length} snapshot(s).
+                        {t({
+                          en: `Latest ${last.date}: median ${eur(last.median)}/m² from ${last.n} houses, ${last.drops} with a price cut. ${tr.points.length} snapshot(s).`,
+                          fa: `آخرین: ${last.date}، میانه ${eur(last.median)}/m² از ${last.n} خانه، ${last.drops} خانه با کاهش قیمت. ${tr.points.length} تصویر.`,
+                        })}
                       </p>
                     </div>
                     {!READ_ONLY && (
-                      <Button variant="ghost" size="icon-sm" onClick={() => removeArea(t.areaKey, t.areaName)} aria-label="Delete area">
+                      <Button variant="ghost" size="icon-sm" onClick={() => removeArea(tr.areaKey, tr.areaName)} aria-label="Delete area">
                         <Trash2 />
                       </Button>
                     )}
                   </div>
-                  {t.points.length > 1 && (
-                    <div className="mt-2 h-40">
+                  {tr.points.length > 1 && (
+                    <div className="mt-2 h-40" dir="ltr">
                       <ResponsiveContainer>
-                        <LineChart data={t.points}>
+                        <LineChart data={tr.points}>
                           <CartesianGrid strokeOpacity={0.15} />
                           <XAxis dataKey="date" tick={{ fontSize: 11 }} />
                           <YAxis tick={{ fontSize: 11 }} width={50} domain={["auto", "auto"]} />
@@ -233,13 +244,13 @@ function PricesInner() {
       {stale.length > 0 && (
         <Card>
           <CardHeader>
-            <CardTitle>Not checked for over 30 days</CardTitle>
+            <CardTitle>{t({ en: "Not checked for over 30 days", fa: "بیش از 30 روز بررسی نشده" })}</CardTitle>
           </CardHeader>
           <CardContent className="flex flex-wrap gap-2">
             {stale.map((l) => (
               <Badge key={l.id} variant="outline">
                 <Link href={`/listing/${l.id}`}>
-                  {l.location.municipality ?? l.title} · {daysAgo(l.updatedAt)}
+                  {l.location.municipality ?? l.title} · {daysAgo(l.updatedAt, lang)}
                 </Link>
               </Badge>
             ))}

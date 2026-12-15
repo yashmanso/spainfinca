@@ -10,7 +10,8 @@ Read `AGENTS.md` first. This Next.js version differs from older ones, so read th
 5. Tell the user what changed and that they can run `npm run update` on their own machine.
 
 ## Conventions
-- English only in the interface. Spanish legal terms stay in Spanish with an English explanation.
+- English, plus Farsi under the /fa address prefix (decision D023). Every text the online copy shows is written as { en, fa } and read with t() from useLang(). Internal links use LLink or href() so /fa is kept. Local-only screens (review form, Check all, Decisions, Progress) may stay English. Spanish legal terms stay in Spanish with an explanation in English or Farsi.
+- Layout must work right to left: use start/end classes (ms-, me-, ps-, pe-, start-, end-, border-s) instead of left/right. Grids start with grid-cols-1 so long words cannot widen the page on a phone (decision D024).
 - Listing data lives in `data/listings/<id>.json`, photos in `data/photos/<id>/`, raw pages in `data/snapshots/<id>/`. Never commit test listings: delete them before committing.
 - The "Save to GitHub" button commits only those three folders.
 - Every number in the laws and taxes guide (`src/data/guide.ts`) carries a source and a checked date. Code never hard-codes a rate elsewhere.

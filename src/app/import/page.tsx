@@ -12,6 +12,7 @@ import { ReviewForm } from "@/components/import/review-form";
 import type { Listing, ParsedListing } from "@/lib/types";
 import { bookmarkletCode } from "@/lib/bookmarklet";
 import { LOCAL_ORIGIN, READ_ONLY } from "@/lib/read-only";
+import { useLang } from "@/lib/i18n";
 
 interface Draft {
   token: string;
@@ -32,41 +33,48 @@ function BookmarkletLink() {
       onClick={(e) => e.preventDefault()}
       className="inline-flex cursor-grab items-center gap-2 rounded-lg border-2 border-dashed border-primary px-4 py-2 font-medium"
     >
-      <Bookmark className="size-4" /> Send to Finca Finder
+      <Bookmark className="size-4" /> <span dir="ltr">Send to Finca Finder</span>
     </a>
   );
 }
 
-/** What the Add listing tab shows on the online copy (decision D014). */
+/** What the Add listing tab shows on the online copy (decision D014). Translated for /fa (decision D023). */
 function ReadOnlyImport({ fromBookmark }: { fromBookmark: boolean }) {
+  const { t } = useLang();
   return (
     <div className="max-w-3xl space-y-4">
-      <h1 className="text-2xl font-semibold tracking-tight">Add or update a listing</h1>
+      <h1 className="text-2xl font-semibold tracking-tight">{t({ en: "Add or update a listing", fa: "افزودن یا به‌روزرسانی آگهی" })}</h1>
       {fromBookmark && (
         <Alert variant="destructive">
-          <AlertTitle>Your bookmark points at the online copy, which cannot save</AlertTitle>
-          <AlertDescription>Replace it with the new bookmark below. It sends listings to the app on your computer.</AlertDescription>
+          <AlertTitle>{t({ en: "Your bookmark points at the online copy, which cannot save", fa: "نشانک شما به نسخهٔ آنلاین اشاره می‌کند که نمی‌تواند ذخیره کند" })}</AlertTitle>
+          <AlertDescription>
+            {t({ en: "Replace it with the new bookmark below. It sends listings to the app on your computer.", fa: "آن را با نشانک تازهٔ زیر عوض کنید. این نشانک آگهی‌ها را به برنامهٔ روی رایانه‌تان می‌فرستد." })}
+          </AlertDescription>
         </Alert>
       )}
       <Card>
         <CardHeader>
-          <CardTitle>Houses are added on your computer</CardTitle>
+          <CardTitle>{t({ en: "Houses are added on your computer", fa: "خانه‌ها روی رایانهٔ شما اضافه می‌شوند" })}</CardTitle>
           <CardDescription>
-            This online copy is read-only. It shows the houses, the map and the guides from GitHub and updates after each Save to GitHub.
+            {t({
+              en: "This online copy is read-only. It shows the houses, the map and the guides from GitHub and updates after each Save to GitHub.",
+              fa: "این نسخهٔ آنلاین فقط‌خواندنی است. خانه‌ها، نقشه و راهنماها را از گیت‌هاب نشان می‌دهد و پس از هر «ذخیره در گیت‌هاب» به‌روز می‌شود.",
+            })}
           </CardDescription>
         </CardHeader>
         <CardContent className="space-y-3 text-sm">
-          <ol className="list-decimal space-y-1 pl-5">
-            <li>Delete the old “Send to Finca Finder” bookmark (right-click it, then Delete).</li>
-            <li>Drag this new button to your bookmarks bar. It always sends to {LOCAL_ORIGIN}.</li>
+          <ol className="list-decimal space-y-1 ps-5">
+            <li>{t({ en: "Delete the old “Send to Finca Finder” bookmark (right-click it, then Delete).", fa: "نشانک قدیمی «Send to Finca Finder» را پاک کنید (کلیک راست، سپس Delete)." })}</li>
+            <li>{t({ en: `Drag this new button to your bookmarks bar. It always sends to ${LOCAL_ORIGIN}.`, fa: `این دکمهٔ تازه را به نوار نشانک‌ها بکشید. همیشه به ${LOCAL_ORIGIN} می‌فرستد.` })}</li>
           </ol>
           <BookmarkletLink />
-          <ol start={3} className="list-decimal space-y-1 pl-5">
+          <ol start={3} className="list-decimal space-y-1 ps-5">
             <li>
-              On your computer, open a terminal in the project folder and run <code className="rounded bg-muted px-1">npm run serve</code>.
+              {t({ en: "On your computer, open a terminal in the project folder and run", fa: "روی رایانه‌تان، ترمینال را در پوشهٔ پروژه باز کنید و این را اجرا کنید:" })}{" "}
+              <code className="rounded bg-muted px-1" dir="ltr">npm run serve</code>
             </li>
-            <li>Open a listing on idealista and click the bookmark. The review form opens at {LOCAL_ORIGIN}.</li>
-            <li>After saving, press Save to GitHub. This online copy shows the house a minute or two later.</li>
+            <li>{t({ en: `Open a listing on idealista and click the bookmark. The review form opens at ${LOCAL_ORIGIN}.`, fa: `یک آگهی را در ایدئالیستا باز کنید و روی نشانک بزنید. فرم بررسی در ${LOCAL_ORIGIN} باز می‌شود.` })}</li>
+            <li>{t({ en: "After saving, press Save to GitHub. This online copy shows the house a minute or two later.", fa: "پس از ذخیره، «Save to GitHub» را بزنید. این نسخهٔ آنلاین یکی دو دقیقه بعد خانه را نشان می‌دهد." })}</li>
           </ol>
         </CardContent>
       </Card>
@@ -184,11 +192,11 @@ function ImportInner() {
           </CardDescription>
         </CardHeader>
         <CardContent className="space-y-2">
-          <div className="grid gap-1">
+          <div className="grid grid-cols-1 gap-1">
             <Label htmlFor="purl">Listing link</Label>
             <Input id="purl" value={pasteUrl} onChange={(e) => setPasteUrl(e.target.value)} placeholder="https://www.idealista.com/en/inmueble/..." />
           </div>
-          <div className="grid gap-1">
+          <div className="grid grid-cols-1 gap-1">
             <Label htmlFor="ptext">Page text or HTML</Label>
             <Textarea id="ptext" rows={6} value={paste} onChange={(e) => setPaste(e.target.value)} />
           </div>

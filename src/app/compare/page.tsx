@@ -1,6 +1,7 @@
 "use client";
 import { useMemo, useState } from "react";
-import Link from "next/link";
+import { LLink as Link } from "@/components/layout/llink";
+import { useLang } from "@/lib/i18n";
 import { CartesianGrid, Cell, ResponsiveContainer, Scatter, ScatterChart, Tooltip, XAxis, YAxis, ZAxis } from "recharts";
 import { ArrowUpDown } from "lucide-react";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
@@ -11,29 +12,30 @@ import type { Listing, PlaceCategory } from "@/lib/types";
 
 const nearest = (l: Listing, c: PlaceCategory) => l.nearby?.places[c]?.[0] ?? null;
 
-type Col = { id: string; label: string; value: (l: Listing) => number | null; show: (l: Listing) => React.ReactNode };
+type Col = { id: string; label: { en: string; fa: string }; value: (l: Listing) => number | null; show: (l: Listing) => React.ReactNode };
 
 const near = (c: PlaceCategory) => (l: Listing) => {
   const p = nearest(l, c);
-  return p ? `${p.km} km${p.driveMin !== null ? ` / ${p.driveMin}′` : ""}` : l.nearby ? "none" : "–";
+  return p ? `${p.km} km${p.driveMin !== null ? ` / ${p.driveMin}′` : ""}` : l.nearby ? "✕" : "–";
 };
 
 const COLS: Col[] = [
-  { id: "price", label: "Price", value: (l) => l.facts.price, show: (l) => eur(l.facts.price) },
-  { id: "built", label: "Built", value: (l) => l.facts.builtArea, show: (l) => m2(l.facts.builtArea) },
-  { id: "land", label: "Land", value: (l) => l.facts.plotArea, show: (l) => land(l.facts.plotArea) },
-  { id: "ppm", label: "€/m² built", value: pricePerM2, show: (l) => eur(pricePerM2(l)) },
-  { id: "ppl", label: "€/m² land", value: pricePerLandM2, show: (l) => eurSmall(pricePerLandM2(l)) },
-  { id: "beds", label: "Beds", value: (l) => l.facts.bedrooms, show: (l) => l.facts.bedrooms ?? "–" },
-  { id: "super", label: "Supermarket", value: (l) => nearest(l, "supermarket")?.km ?? null, show: near("supermarket") },
-  { id: "kinder", label: "Kindergarten", value: (l) => nearest(l, "kindergarten")?.km ?? null, show: near("kindergarten") },
-  { id: "school", label: "School", value: (l) => nearest(l, "school")?.km ?? null, show: near("school") },
-  { id: "intl", label: "Intl school", value: (l) => nearest(l, "internationalSchool")?.km ?? null, show: near("internationalSchool") },
-  { id: "rating", label: "Rating", value: (l) => l.rating, show: (l) => (l.rating ? "★".repeat(l.rating) : "–") },
+  { id: "price", label: { en: "Price", fa: "قیمت" }, value: (l) => l.facts.price, show: (l) => eur(l.facts.price) },
+  { id: "built", label: { en: "Built", fa: "زیربنا" }, value: (l) => l.facts.builtArea, show: (l) => m2(l.facts.builtArea) },
+  { id: "land", label: { en: "Land", fa: "زمین" }, value: (l) => l.facts.plotArea, show: (l) => land(l.facts.plotArea) },
+  { id: "ppm", label: { en: "€/m² built", fa: "€/m² زیربنا" }, value: pricePerM2, show: (l) => eur(pricePerM2(l)) },
+  { id: "ppl", label: { en: "€/m² land", fa: "€/m² زمین" }, value: pricePerLandM2, show: (l) => eurSmall(pricePerLandM2(l)) },
+  { id: "beds", label: { en: "Beds", fa: "خواب" }, value: (l) => l.facts.bedrooms, show: (l) => l.facts.bedrooms ?? "–" },
+  { id: "super", label: { en: "Supermarket", fa: "سوپرمارکت" }, value: (l) => nearest(l, "supermarket")?.km ?? null, show: near("supermarket") },
+  { id: "kinder", label: { en: "Kindergarten", fa: "مهدکودک" }, value: (l) => nearest(l, "kindergarten")?.km ?? null, show: near("kindergarten") },
+  { id: "school", label: { en: "School", fa: "مدرسه" }, value: (l) => nearest(l, "school")?.km ?? null, show: near("school") },
+  { id: "intl", label: { en: "Intl school", fa: "مدرسهٔ بین‌المللی" }, value: (l) => nearest(l, "internationalSchool")?.km ?? null, show: near("internationalSchool") },
+  { id: "rating", label: { en: "Rating", fa: "امتیاز" }, value: (l) => l.rating, show: (l) => (l.rating ? "★".repeat(l.rating) : "–") },
 ];
 
 export default function ComparePage() {
   const { listings } = useListings();
+  const { t } = useLang();
   const [sort, setSort] = useState<{ id: string; dir: 1 | -1 }>({ id: "price", dir: 1 });
   const [showRejected, setShowRejected] = useState(false);
 
@@ -57,21 +59,21 @@ export default function ComparePage() {
   return (
     <div className="space-y-4">
       <div>
-        <h1 className="text-2xl font-semibold tracking-tight">Compare</h1>
-        <p className="text-sm text-muted-foreground">Click a column to sort. Distances show straight-line km / driving minutes to the nearest place.</p>
+        <h1 className="text-2xl font-semibold tracking-tight">{t({ en: "Compare", fa: "مقایسه" })}</h1>
+        <p className="text-sm text-muted-foreground">{t({ en: "Click a column to sort. Distances show straight-line km / driving minutes to the nearest place.", fa: "برای مرتب‌سازی روی یک ستون بزنید. فاصله‌ها کیلومتر مستقیم / دقیقهٔ رانندگی تا نزدیک‌ترین مکان است." })}</p>
       </div>
 
       <Card>
         <CardHeader>
-          <CardTitle>Price against land</CardTitle>
-          <CardDescription>Each dot is a house, coloured by your verdict and sized by built area. Lower right means more land for less money.</CardDescription>
+          <CardTitle>{t({ en: "Price against land", fa: "قیمت در برابر زمین" })}</CardTitle>
+          <CardDescription>{t({ en: "Each dot is a house, coloured by your verdict and sized by built area. Lower right means more land for less money.", fa: "هر نقطه یک خانه است، رنگ آن بر اساس نظر شما و اندازه‌اش بر اساس زیربناست. پایین و راست یعنی زمین بیشتر با پول کمتر." })}</CardDescription>
         </CardHeader>
-        <CardContent className="h-72">
+        <CardContent className="h-72" dir="ltr">
           {points.length ? (
             <ResponsiveContainer>
               <ScatterChart margin={{ top: 10, right: 20, bottom: 20, left: 10 }}>
                 <CartesianGrid strokeOpacity={0.15} />
-                <XAxis type="number" dataKey="x" name="Land" unit=" ha" tick={{ fontSize: 12 }} label={{ value: "Land (ha)", position: "insideBottom", offset: -10, fontSize: 12 }} />
+                <XAxis type="number" dataKey="x" name="Land" unit=" ha" tick={{ fontSize: 12 }} label={{ value: t({ en: "Land (ha)", fa: "زمین (هکتار)" }), position: "insideBottom", offset: -10, fontSize: 12 }} />
                 <YAxis type="number" dataKey="y" name="Price" unit="k€" tick={{ fontSize: 12 }} />
                 <ZAxis type="number" dataKey="z" range={[40, 400]} />
                 <Tooltip
@@ -91,24 +93,24 @@ export default function ComparePage() {
               </ScatterChart>
             </ResponsiveContainer>
           ) : (
-            <p className="text-sm text-muted-foreground">Needs listings with both a price and a land size.</p>
+            <p className="text-sm text-muted-foreground">{t({ en: "Needs listings with both a price and a land size.", fa: "به آگهی‌هایی با قیمت و اندازهٔ زمین نیاز دارد." })}</p>
           )}
         </CardContent>
       </Card>
 
       <label className="flex items-center gap-2 text-sm">
-        <input type="checkbox" checked={showRejected} onChange={(e) => setShowRejected(e.target.checked)} /> Show rejected houses
+        <input type="checkbox" checked={showRejected} onChange={(e) => setShowRejected(e.target.checked)} /> {t({ en: "Show rejected houses", fa: "نمایش خانه‌های رد شده" })}
       </label>
 
       <div className="overflow-x-auto rounded-lg border">
         <Table>
           <TableHeader>
             <TableRow>
-              <TableHead>House</TableHead>
+              <TableHead>{t({ en: "House", fa: "خانه" })}</TableHead>
               {COLS.map((c) => (
                 <TableHead key={c.id}>
                   <button className="inline-flex items-center gap-1" onClick={() => setSort((s) => ({ id: c.id, dir: s.id === c.id ? (s.dir === 1 ? -1 : 1) : 1 }))}>
-                    {c.label} <ArrowUpDown className="size-3 opacity-50" />
+                    {t(c.label)} <ArrowUpDown className="size-3 opacity-50" />
                   </button>
                 </TableHead>
               ))}
@@ -126,7 +128,7 @@ export default function ComparePage() {
                         <img src={photoSrc(p)} alt="" className="h-10 w-14 rounded object-cover" />
                       )}
                       <span className="max-w-48 truncate">
-                        <span className="mr-1 inline-block size-2 rounded-full" style={{ backgroundColor: verdictOf(l.verdict).color }} />
+                        <span className="me-1 inline-block size-2 rounded-full" style={{ backgroundColor: verdictOf(l.verdict).color }} />
                         {l.location.municipality ?? l.title}
                       </span>
                     </Link>

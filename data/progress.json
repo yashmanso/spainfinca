@@ -62,6 +62,11 @@
       "id": "P9",
       "name": "Prices: history, own comparison, area market, check all",
       "status": "done"
+    },
+    {
+      "id": "P10",
+      "name": "Farsi under /fa and phone layout",
+      "status": "done"
     }
   ],
   "steps": [
@@ -267,6 +272,27 @@
       "tokens": 30000,
       "kind": "estimate",
       "decision": "D021"
+    },
+    {
+      "phase": "P10",
+      "action": "Explained Farsi option and costs; built a stand-alone mock-up",
+      "tokens": 25000,
+      "kind": "estimate",
+      "decision": "D023"
+    },
+    {
+      "phase": "P10",
+      "action": "Built /fa proxy, right-to-left layout, bundled Vazirmatn font, translated online screens and 124 guide texts, completeness test",
+      "tokens": 110000,
+      "kind": "estimate",
+      "decision": "D023"
+    },
+    {
+      "phase": "P10",
+      "action": "Fixed pages wider than a phone (grid columns, menu wrap); measured on simulated iPhone, live site 554px vs 390px after",
+      "tokens": 20000,
+      "kind": "estimate",
+      "decision": "D024"
     }
   ]
 }

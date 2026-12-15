@@ -6,8 +6,13 @@ import type { Listing, MarketSnapshot } from "@/lib/types";
 import { eur, eurSmall, pricePerM2 } from "@/lib/format";
 import { areasForListing, areaTrends, compareWithOwn, pctDiff, priceChange, priceSeries } from "@/lib/prices";
 import { cn } from "@/lib/utils";
+import { useLang } from "@/lib/i18n";
 
-const SCOPE = { town: "town", district: "district", province: "province" } as const;
+const SCOPE = {
+  town: { en: "town", fa: "شهر یا روستای" },
+  district: { en: "district", fa: "منطقهٔ" },
+  province: { en: "province", fa: "استان" },
+} as const;
 
 function Pct({ v }: { v: number | null }) {
   if (v === null) return <>–</>;
@@ -16,6 +21,7 @@ function Pct({ v }: { v: number | null }) {
 
 /** Price history, comparison with your other houses (B1) and with area snapshots (B2). Decision D020. */
 export function PriceCard({ l }: { l: Listing }) {
+  const { t } = useLang();
   const [all, setAll] = useState<Listing[]>([]);
   const [market, setMarket] = useState<MarketSnapshot[]>([]);
   useEffect(() => {
@@ -26,7 +32,7 @@ export function PriceCard({ l }: { l: Listing }) {
     })();
   }, []);
 
-  const series = priceSeries(l).map((p, i) => ({ ...p, x: p.date ? new Date(p.date).toLocaleDateString("en-GB") : "earlier", i }));
+  const series = priceSeries(l).map((p, i) => ({ ...p, x: p.date ? new Date(p.date).toLocaleDateString("en-GB") : "–", i }));
   const change = priceChange(l);
   const own = compareWithOwn(l, all);
   const areas = areasForListing(l, areaTrends(market));
@@ -35,20 +41,20 @@ export function PriceCard({ l }: { l: Listing }) {
   return (
     <Card>
       <CardHeader>
-        <CardTitle>Price</CardTitle>
+        <CardTitle>{t({ en: "Price", fa: "قیمت" })}</CardTitle>
         <CardDescription>
           {change ? (
             <>
               {eur(change.from)} → {eur(change.to)} <Pct v={change.pct} />
             </>
           ) : (
-            "No price change recorded yet."
+            t({ en: "No price change recorded yet.", fa: "هنوز تغییر قیمتی ثبت نشده است." })
           )}
         </CardDescription>
       </CardHeader>
       <CardContent className="space-y-4 text-sm">
         {series.length > 1 && (
-          <div className="h-32">
+          <div className="h-32" dir="ltr">
             <ResponsiveContainer>
               <LineChart data={series}>
                 <XAxis dataKey="x" tick={{ fontSize: 11 }} />
@@ -60,18 +66,18 @@ export function PriceCard({ l }: { l: Listing }) {
           </div>
         )}
         <div>
-          <p className="mb-1 font-medium">Compared with your other houses</p>
+          <p className="mb-1 font-medium">{t({ en: "Compared with your other houses", fa: "در مقایسه با خانه‌های دیگر شما" })}</p>
           {own.length === 0 ? (
-            <p className="text-muted-foreground">You need at least 2 other saved houses in the same town, district or province.</p>
+            <p className="text-muted-foreground">{t({ en: "You need at least 2 other saved houses in the same town, district or province.", fa: "دست‌کم 2 خانهٔ ذخیره‌شدهٔ دیگر در همان شهر، منطقه یا استان لازم است." })}</p>
           ) : (
             <ul className="space-y-0.5">
               {own.map((c) => (
                 <li key={c.scope} className="flex flex-wrap justify-between gap-2">
                   <span className="text-muted-foreground">
-                    {c.n} in {SCOPE[c.scope]} {c.place}
+                    {t({ en: `${c.n} in ${SCOPE[c.scope].en} ${c.place}`, fa: `${c.n} خانه در ${SCOPE[c.scope].fa} ${c.place}` })}
                   </span>
                   <span>
-                    built <Pct v={c.diffBuilt} /> (median {eur(c.medianBuilt)}) · land <Pct v={c.diffLand} /> (median {eurSmall(c.medianLand)})
+                    {t({ en: "built", fa: "زیربنا" })} <Pct v={c.diffBuilt} /> ({t({ en: "median", fa: "میانه" })} {eur(c.medianBuilt)}) · {t({ en: "land", fa: "زمین" })} <Pct v={c.diffLand} /> ({t({ en: "median", fa: "میانه" })} {eurSmall(c.medianLand)})
                   </span>
                 </li>
               ))}
@@ -79,20 +85,25 @@ export function PriceCard({ l }: { l: Listing }) {
           )}
         </div>
         <div>
-          <p className="mb-1 font-medium">Compared with the area market</p>
+          <p className="mb-1 font-medium">{t({ en: "Compared with the area market", fa: "در مقایسه با بازار منطقه" })}</p>
           {areas.length === 0 ? (
-            <p className="text-muted-foreground">No area snapshot for {l.location.municipality ?? l.location.district ?? "this place"} yet. Send an idealista search page of the area with the bookmark (see the Prices tab).</p>
+            <p className="text-muted-foreground">
+              {t({
+                en: `No area snapshot for ${l.location.municipality ?? l.location.district ?? "this place"} yet. Send an idealista search page of the area with the bookmark (see the Prices tab).`,
+                fa: `هنوز تصویری از بازار ${l.location.municipality ?? l.location.district ?? "این منطقه"} ثبت نشده است (به زبانهٔ قیمت‌ها نگاه کنید).`,
+              })}
+            </p>
           ) : (
             <ul className="space-y-0.5">
-              {areas.map((t) => {
-                const last = t.points[t.points.length - 1];
+              {areas.map((tr) => {
+                const last = tr.points[tr.points.length - 1];
                 return (
-                  <li key={t.areaKey} className="flex flex-wrap justify-between gap-2">
+                  <li key={tr.areaKey} className="flex flex-wrap justify-between gap-2">
                     <span className="text-muted-foreground">
-                      {t.areaName} ({last.n} houses, {last.date})
+                      <span dir="auto">{tr.areaName}</span> ({last.n} {t({ en: "houses", fa: "خانه" })}, {last.date})
                     </span>
                     <span>
-                      median {eur(last.median)}/m² · this house <Pct v={ppm !== null && last.median ? pctDiff(ppm, last.median) : null} />
+                      {t({ en: "median", fa: "میانه" })} {eur(last.median)}/m² · {t({ en: "this house", fa: "این خانه" })} <Pct v={ppm !== null && last.median ? pctDiff(ppm, last.median) : null} />
                     </span>
                   </li>
                 );

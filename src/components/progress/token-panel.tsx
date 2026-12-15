@@ -1,6 +1,6 @@
 "use client";
 import { Bar, BarChart, CartesianGrid, Legend, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
-import { useLang } from "@/lib/i18n";
+import { useLang, type Lang } from "@/lib/i18n";
 import { budgetCeiling, budgetFloor, sumTokens, tokensByPhase } from "@/app/api/progress/parse";
 import type { ProgressData } from "@/app/api/progress/parse";
 import { fmtTokens, nf } from "./format";
@@ -18,7 +18,7 @@ function Stat({ label, value, sub }: { label: string; value: string; sub?: strin
   );
 }
 
-const range = (lang: "en", r: [number, number] | null) => (r ? `${nf(lang).format(r[0])} to ${nf(lang).format(r[1])}` : "-");
+const range = (lang: Lang, r: [number, number] | null) => (r ? `${nf(lang).format(r[0])} to ${nf(lang).format(r[1])}` : "-");
 
 export function TokenPanel({ data }: { data: ProgressData }) {
   const { lang, t } = useLang();
@@ -32,7 +32,7 @@ export function TokenPanel({ data }: { data: ProgressData }) {
 
   return (
     <div className="space-y-5">
-      <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+      <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
         <Stat label={t({ en: "Total used", sv: "Totalt förbrukat" })} value={fmtTokens(lang, totals.total)} sub={t({ en: "tokens", sv: "tokens" })} />
         <Stat label={t({ en: "Actual (sub-agents)", sv: "Faktiskt (underagenter)" })} value={fmtTokens(lang, totals.actual)} sub={t({ en: "measured by the harness", sv: "uppmätt av körmiljön" })} />
         <Stat label={t({ en: "Estimate (main session)", sv: "Uppskattat (huvudsession)" })} value={fmtTokens(lang, totals.estimate, true)} sub={t({ en: "includes steps with mixed figures", sv: "inkluderar steg med blandade siffror" })} />
@@ -43,7 +43,7 @@ export function TokenPanel({ data }: { data: ProgressData }) {
         />
       </div>
 
-      <dl className="grid gap-x-6 gap-y-1 text-sm sm:grid-cols-2">
+      <dl className="grid grid-cols-1 gap-x-6 gap-y-1 text-sm sm:grid-cols-2">
         <div className="flex justify-between gap-3 border-b py-1">
           <dt className="text-muted-foreground">{t({ en: "Research estimate", sv: "Researchuppskattning" })}</dt>
           <dd className="tabular-nums">{range(lang, data.budget.researchEstimate)}</dd>

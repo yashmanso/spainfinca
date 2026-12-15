@@ -2,7 +2,8 @@
 import { Fragment, useEffect } from "react";
 import { Circle, CircleMarker, LayersControl, MapContainer, Popup, TileLayer, useMap } from "react-leaflet";
 import { useTheme } from "next-themes";
-import Link from "next/link";
+import { LLink as Link } from "@/components/layout/llink";
+import { useLang } from "@/lib/i18n";
 import type { Listing } from "@/lib/types";
 import { eur, land, m2, photoSrc, PRECISION_LABEL, verdictOf } from "@/lib/format";
 
@@ -33,6 +34,7 @@ export default function ListingMap({
   onSelect?: (id: string) => void;
 }) {
   const { resolvedTheme } = useTheme();
+  const { t, fa } = useLang();
   const dark = resolvedTheme !== "light";
   const placed = listings.filter((l) => l.location.lat !== null && l.location.lng !== null);
   const points = placed.map((l) => [l.location.lat!, l.location.lng!] as [number, number]);
@@ -41,7 +43,7 @@ export default function ListingMap({
     <MapContainer center={ANDALUSIA} zoom={7} scrollWheelZoom style={{ height, width: "100%" }} className="rounded-lg border">
       {/* No API key needed for either layer (decision D009). In dark mode the street map is inverted with CSS (.map-dark in globals.css). */}
       <LayersControl position="topright">
-        <LayersControl.BaseLayer checked name="Map">
+        <LayersControl.BaseLayer checked name={t({ en: "Map", fa: "نقشه" })}>
           <TileLayer
             className={dark ? "map-dark" : undefined}
             attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
@@ -49,7 +51,7 @@ export default function ListingMap({
             maxZoom={19}
           />
         </LayersControl.BaseLayer>
-        <LayersControl.BaseLayer name="Satellite">
+        <LayersControl.BaseLayer name={t({ en: "Satellite", fa: "ماهواره" })}>
           <TileLayer
             attribution="Imagery &copy; Esri, Maxar, Earthstar Geographics"
             url="https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}"
@@ -64,19 +66,19 @@ export default function ListingMap({
         const house = l.photos.find((p) => p.role === "house") ?? l.photos[0];
         const popup = (
           <Popup>
-            <div className="w-56 space-y-1 text-xs">
+            <div className="w-56 space-y-1 text-xs" dir={fa ? "rtl" : "ltr"}>
               {house && (
                 // eslint-disable-next-line @next/next/no-img-element
                 <img src={photoSrc(house)} alt="" className="h-28 w-full rounded object-cover" />
               )}
               <div className="font-semibold">{eur(l.facts.price)}</div>
-              <div>{l.title}</div>
+              <div dir="auto">{l.title}</div>
               <div>
-                {m2(l.facts.builtArea)} built · {land(l.facts.plotArea)} land
+                {m2(l.facts.builtArea)} {t({ en: "built", fa: "زیربنا" })} · {land(l.facts.plotArea)} {t({ en: "land", fa: "زمین" })}
               </div>
-              <div className="opacity-70">{PRECISION_LABEL[l.location.precision]}</div>
+              <div className="opacity-70">{t(PRECISION_LABEL[l.location.precision])}</div>
               <Link href={`/listing/${l.id}`} className="font-medium underline">
-                Open details
+                {t({ en: "Open details", fa: "مشاهدهٔ جزئیات" })}
               </Link>
             </div>
           </Popup>

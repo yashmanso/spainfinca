@@ -31,6 +31,10 @@ npm run update
 
 Sending a listing you already saved updates it, and every change (for example a price drop) goes into its history. The bookmarklet is needed because idealista blocks automatic downloads (see the Decisions tab, D002). For smaller agency sites you can also paste the link.
 
+## Farsi
+
+Add `/fa` to any address for the Farsi version, for example https://spainfinca.vercel.app/fa or http://localhost:9999/fa/guide. It runs right to left. Links keep you in Farsi. Remove `/fa` to go back to English.
+
 ## Tabs
 
 - **Map**: all houses on a street or satellite map, with filters. Dashed circles mean the site hides the exact address.
