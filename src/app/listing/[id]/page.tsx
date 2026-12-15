@@ -12,7 +12,7 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 import { Textarea } from "@/components/ui/textarea";
 import { notifyDataChanged } from "@/components/layout/save-to-github";
 import type { Listing, Place, PlaceCategory, Verdict } from "@/lib/types";
-import { daysAgo, eur, eurSmall, land, m2, num, photoSrc, PRECISION_LABEL, pricePerLandM2, pricePerM2, VERDICTS } from "@/lib/format";
+import { daysAgo, verdictOf, eur, eurSmall, land, m2, num, photoSrc, PRECISION_LABEL, pricePerLandM2, pricePerM2, VERDICTS } from "@/lib/format";
 import { cn } from "@/lib/utils";
 import { READ_ONLY } from "@/lib/read-only";
 import { PriceCard } from "@/components/listings/price-card";
@@ -243,31 +243,59 @@ export default function ListingPage({ params }: PageProps<"/listing/[id]">) {
           <Card>
             <CardHeader>
               <CardTitle>{t({ en: "Your assessment", fa: "ارزیابی شما" })}</CardTitle>
-              <CardDescription>{READ_ONLY ? t({ en: "Edit these in the app on your computer.", fa: "این‌ها را در برنامهٔ روی رایانه‌تان ویرایش کنید." }) : "Updates from the site never overwrite these."}</CardDescription>
+              {!READ_ONLY && <CardDescription>Updates from the site never overwrite these.</CardDescription>}
             </CardHeader>
-            <CardContent className="space-y-3">
-              <div className="flex flex-wrap gap-1.5">
-                {VERDICTS.map((v) => (
-                  <button
-                    key={v.id}
-                    onClick={() => patch({ verdict: v.id as Verdict })}
-                    disabled={READ_ONLY}
-                    className={cn("rounded-full border px-3 py-1 text-xs", l.verdict === v.id ? "font-semibold text-black" : "text-muted-foreground")}
-                    style={l.verdict === v.id ? { backgroundColor: v.color, borderColor: v.color } : undefined}
-                  >
-                    {t(v.label)}
-                  </button>
-                ))}
-              </div>
-              <div className="flex items-center gap-1" aria-label="Rating">
-                {[1, 2, 3, 4, 5].map((n) => (
-                  <button key={n} disabled={READ_ONLY} onClick={() => patch({ rating: l.rating === n ? null : n })} aria-label={`${n} stars`}>
-                    <Star className={cn("size-5", (l.rating ?? 0) >= n ? "fill-amber-400 text-amber-400" : "text-muted-foreground")} />
-                  </button>
-                ))}
-              </div>
-              <Textarea rows={5} readOnly={READ_ONLY} value={notes} onChange={(e) => setNotes(e.target.value)} onBlur={() => notes !== l.notes && patch({ notes })} placeholder={t({ en: "Your notes: questions for the agent, impressions from a visit, things to check...", fa: "یادداشت‌های شما" })} />
-            </CardContent>
+            {READ_ONLY ? (
+              // The online copy shows the assessment as plain text, not as disabled controls (decision D025).
+              <CardContent className="space-y-3">
+                <div className="flex flex-wrap items-center gap-3">
+                  <span className="rounded-full px-3 py-1 text-xs font-semibold text-black" style={{ backgroundColor: verdictOf(l.verdict).color }}>
+                    {t(verdictOf(l.verdict).label)}
+                  </span>
+                  {l.rating ? (
+                    <span className="flex items-center gap-0.5" aria-label={`${l.rating} / 5`}>
+                      {[1, 2, 3, 4, 5].map((n) => (
+                        <Star key={n} className={cn("size-4", l.rating! >= n ? "fill-amber-400 text-amber-400" : "text-muted-foreground/40")} />
+                      ))}
+                    </span>
+                  ) : null}
+                </div>
+                {l.notes.trim() && (
+                  <p className="text-sm whitespace-pre-line" dir="auto">
+                    {l.notes}
+                  </p>
+                )}
+              </CardContent>
+            ) : (
+              <CardContent className="space-y-3">
+                <div className="flex flex-wrap gap-1.5">
+                  {VERDICTS.map((v) => (
+                    <button
+                      key={v.id}
+                      onClick={() => patch({ verdict: v.id as Verdict })}
+                      className={cn("rounded-full border px-3 py-1 text-xs", l.verdict === v.id ? "font-semibold text-black" : "text-muted-foreground")}
+                      style={l.verdict === v.id ? { backgroundColor: v.color, borderColor: v.color } : undefined}
+                    >
+                      {t(v.label)}
+                    </button>
+                  ))}
+                </div>
+                <div className="flex items-center gap-1" aria-label="Rating">
+                  {[1, 2, 3, 4, 5].map((n) => (
+                    <button key={n} onClick={() => patch({ rating: l.rating === n ? null : n })} aria-label={`${n} stars`}>
+                      <Star className={cn("size-5", (l.rating ?? 0) >= n ? "fill-amber-400 text-amber-400" : "text-muted-foreground")} />
+                    </button>
+                  ))}
+                </div>
+                <Textarea
+                  rows={5}
+                  value={notes}
+                  onChange={(e) => setNotes(e.target.value)}
+                  onBlur={() => notes !== l.notes && patch({ notes })}
+                  placeholder="Your notes: questions for the agent, impressions from a visit, things to check..."
+                />
+              </CardContent>
+            )}
           </Card>
 
           {l.features.length > 0 && (

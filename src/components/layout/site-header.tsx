@@ -14,12 +14,12 @@ const ALL_TABS = [
   { href: "/", label: { en: "Map", fa: "نقشه" } },
   { href: "/compare", label: { en: "Compare", fa: "مقایسه" } },
   { href: "/prices", label: { en: "Prices", fa: "قیمت‌ها" } },
-  { href: "/import", label: { en: "Add listing", fa: "افزودن آگهی" } },
+  { href: "/import", label: { en: "Add listing" }, localOnly: true },
   { href: "/guide", label: { en: "Laws & taxes", fa: "قوانین و مالیات" } },
   { href: "/decisions", label: { en: "Decisions" }, localOnly: true },
   { href: "/progress", label: { en: "Progress" }, localOnly: true },
 ];
-// Decisions and Progress are about building the app, so the online copy leaves them out (decision D017).
+// Add listing, Decisions and Progress only work or matter on your computer, so the online copy leaves them out (decisions D017, D025).
 const TABS = ALL_TABS.filter((t) => !(READ_ONLY && t.localOnly));
 
 export function SiteHeader() {

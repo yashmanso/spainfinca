@@ -88,7 +88,7 @@ export default function HomePage() {
           </div>
           {!READ_ONLY && (
             <Button size="sm" nativeButton={false} render={<LLink href="/import" />}>
-              <Plus /> {t({ en: "Add listing", fa: "افزودن آگهی" })}
+              <Plus /> Add listing
             </Button>
           )}
         </div>
@@ -110,10 +110,14 @@ export default function HomePage() {
       {listings && listings.length === 0 ? (
         <div className="rounded-lg border border-dashed p-10 text-center">
           <p className="font-medium">{t({ en: "No houses yet.", fa: "هنوز خانه‌ای ذخیره نشده است." })}</p>
-          <p className="mt-1 text-sm text-muted-foreground">{t({ en: "Add your first listing from idealista or any other site.", fa: "اولین آگهی را از ایدئالیستا یا هر سایت دیگری اضافه کنید." })}</p>
-          <Button className="mt-4" nativeButton={false} render={<LLink href="/import" />}>
-            <Plus /> {t({ en: "Add listing", fa: "افزودن آگهی" })}
-          </Button>
+          {!READ_ONLY && (
+            <>
+              <p className="mt-1 text-sm text-muted-foreground">Add your first listing from idealista or any other site.</p>
+              <Button className="mt-4" nativeButton={false} render={<LLink href="/import" />}>
+                <Plus /> Add listing
+              </Button>
+            </>
+          )}
         </div>
       ) : (
         <div className="grid grid-cols-1 gap-4 lg:grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)]">

@@ -293,6 +293,13 @@
       "tokens": 20000,
       "kind": "estimate",
       "decision": "D024"
+    },
+    {
+      "phase": "P10",
+      "action": "Removed Add listing from the online copy; assessment shown as text online",
+      "tokens": 15000,
+      "kind": "estimate",
+      "decision": "D025"
     }
   ]
 }

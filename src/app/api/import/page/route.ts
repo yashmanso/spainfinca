@@ -15,8 +15,8 @@ export const dynamic = "force-dynamic";
 export async function POST(req: Request) {
   const type = req.headers.get("content-type") ?? "";
   if (READ_ONLY) {
-    // An old bookmark that points at the online copy lands on a page that explains what to do.
-    return type.includes("form") ? Response.redirect(new URL("/import?bookmark=online", req.url), 303) : readOnlyResponse();
+    // An old bookmark that points at the online copy opens the map (decision D025).
+    return type.includes("form") ? Response.redirect(new URL("/", req.url), 303) : readOnlyResponse();
   }
   let url = "";
   let html = "";
