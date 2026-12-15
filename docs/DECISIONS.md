@@ -166,8 +166,8 @@ Every consequential choice in this project. Each entry has the options, the choi
 - Why: A shortened title ("…") still reports its full width to the layout. A grid column without a size rule grows to the widest such title, so a long house name made the whole page 554 pixels wide on a 390-pixel phone. A test on a simulated iPhone measured this on the live site and showed every page at 390 after the fix, in English and Farsi.
 - Lesson: Test on the screen size people use. A page that looks fine on a laptop can break on a phone because of one long word.
 
-## D025 - No Add listing on the online copy, plain assessment (2026-12-15)
-- Asked: Remove the Add listing section from the Vercel version, in English and Farsi. The screenshot also showed the Your assessment card online with red outlines.
-- Chosen: On Vercel the Add listing tab and buttons are gone, /import and /fa/import answer "not found", and an old bookmark pointing at Vercel opens the map. The assessment card on the online copy shows the verdict as one coloured label, the stars as plain stars and the notes as text (nothing when there are no notes), instead of disabled buttons and a read-only text box.
-- Why: Adding houses only works on your computer, so the tab was a dead end online. The red outlines came from your browser's styling of disabled and read-only form fields (in Chromium the same card has neutral borders). Showing text instead of controls removes both the red and the false impression that something can be clicked.
-- Lesson: When something cannot be changed, show it as information, not as a disabled control. Disabled controls invite clicks and look broken.
+## D025 - No Add listing on the online copy (2026-12-15)
+- Asked: Remove the Add listing section from the Vercel version, in English and Farsi.
+- Chosen: On Vercel the Add listing tab and buttons are gone, /import and /fa/import answer "not found", and an old bookmark pointing at Vercel opens the map. On your computer Add listing stays as it is.
+- Why: Adding houses only works on your computer, so the tab was a dead end online.
+- Lesson: Show people only the doors that open. A visible feature that cannot work where you are reads as a fault.
