@@ -115,15 +115,105 @@
   "addedAt": "2026-12-15T20:32:34.639Z",
   "updatedAt": "2026-12-15T20:32:34.639Z",
   "nearby": {
-    "computedAt": "2026-12-15T20:32:35.339Z",
+    "computedAt": "2026-12-15T21:02:54.213Z",
     "from": "exact",
     "places": {
-      "supermarket": [],
+      "supermarket": [
+        {
+          "name": "Mercadona",
+          "lat": 36.8312032,
+          "lng": -4.7051175,
+          "km": 0.6,
+          "driveMin": 5,
+          "driveKm": 1.7
+        },
+        {
+          "name": "Dia",
+          "lat": 36.825169,
+          "lng": -4.7053622,
+          "km": 0.9,
+          "driveMin": 5,
+          "driveKm": 1.5
+        },
+        {
+          "name": "Comestibles Gloria",
+          "lat": 36.8784977,
+          "lng": -4.731721,
+          "km": 6,
+          "driveMin": 14,
+          "driveKm": 7.7
+        }
+      ],
       "kindergarten": [],
-      "school": [],
-      "internationalSchool": []
-    },
-    "error": "Unexpected token '<', \"<?xml vers\"... is not valid JSON"
+      "school": [
+        {
+          "name": "(unnamed)",
+          "lat": 36.8334112,
+          "lng": -4.7025493,
+          "km": 0.4,
+          "driveMin": 4,
+          "driveKm": 1
+        },
+        {
+          "name": "Instituto de Educación Secundaria Valle del Sol",
+          "lat": 36.835355,
+          "lng": -4.7038601,
+          "km": 0.6,
+          "driveMin": 4,
+          "driveKm": 1
+        },
+        {
+          "name": "Instituto de Educación Secundaria Las Flores",
+          "lat": 36.8261988,
+          "lng": -4.7026093,
+          "km": 0.7,
+          "driveMin": 4,
+          "driveKm": 1.1
+        }
+      ],
+      "internationalSchool": [
+        {
+          "name": "Kings English",
+          "lat": 36.615787,
+          "lng": -4.5105799,
+          "km": 29.3,
+          "driveMin": 45,
+          "driveKm": 45.2
+        },
+        {
+          "name": "The British School of Málaga",
+          "lat": 36.7387753,
+          "lng": -4.3814514,
+          "km": 30.1,
+          "driveMin": 52,
+          "driveKm": 52
+        },
+        {
+          "name": "Benalmádena International College",
+          "lat": 36.5840966,
+          "lng": -4.5561555,
+          "km": 30.3,
+          "driveMin": 55,
+          "driveKm": 52.5
+        },
+        {
+          "name": "Liceo Francés Internacional de Málaga",
+          "lat": 36.7296507,
+          "lng": -4.382672,
+          "km": 30.4,
+          "driveMin": 52,
+          "driveKm": 52.1
+        },
+        {
+          "name": "The British College",
+          "lat": 36.5800913,
+          "lng": -4.5664721,
+          "km": 30.4,
+          "driveMin": 56,
+          "driveKm": 57.8
+        }
+      ]
+    }
   },
   "history": [
     {

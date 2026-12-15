@@ -10,10 +10,11 @@
     "plotArea": 2611,
     "bedrooms": 2,
     "bathrooms": 1,
-    "propertyType": null,
+    "propertyType": "Country house",
     "condition": "Second hand/good condition",
     "energyCertificate": "F",
-    "yearBuilt": null
+    "yearBuilt": null,
+    "pricePerM2": 6077
   },
   "location": {
     "lat": 36.76858,
@@ -21,7 +22,8 @@
     "precision": "approximate",
     "address": "Diseminado Diseminados",
     "municipality": "Frigiliana",
-    "province": "Costa del Sol Oriental - Axarquía, Malaga"
+    "province": "Malaga",
+    "district": "Costa del Sol Oriental - Axarquía"
   },
   "features": [
     "Country house",
@@ -78,23 +80,156 @@
     }
   ],
   "addedAt": "2026-12-15T20:14:32.412Z",
-  "updatedAt": "2026-12-15T20:14:32.412Z",
+  "updatedAt": "2026-12-15T20:57:03.796Z",
   "nearby": {
-    "computedAt": "2026-12-15T20:14:32.965Z",
+    "computedAt": "2026-12-15T20:57:02.525Z",
     "from": "approximate",
     "places": {
-      "supermarket": [],
-      "kindergarten": [],
-      "school": [],
-      "internationalSchool": []
-    },
-    "error": "Unexpected token '<', \"<?xml vers\"... is not valid JSON"
+      "supermarket": [
+        {
+          "name": "Covirán",
+          "lat": 36.7630193,
+          "lng": -3.8716661,
+          "km": 0.8,
+          "driveMin": 3,
+          "driveKm": 1.1
+        },
+        {
+          "name": "Lidón",
+          "lat": 36.7658816,
+          "lng": -3.867724,
+          "km": 0.9,
+          "driveMin": 4,
+          "driveKm": 1.5
+        },
+        {
+          "name": "Covirán",
+          "lat": 36.7598822,
+          "lng": -3.8741757,
+          "km": 1,
+          "driveMin": 4,
+          "driveKm": 1.3
+        }
+      ],
+      "kindergarten": [
+        {
+          "name": "Estudio de Pintura Infantil",
+          "lat": 36.7491435,
+          "lng": -3.8786339,
+          "km": 2.2,
+          "driveMin": 7,
+          "driveKm": 3.1
+        },
+        {
+          "name": "Pequenecos II",
+          "lat": 36.7446847,
+          "lng": -3.8849561,
+          "km": 2.7,
+          "driveMin": 9,
+          "driveKm": 4.4
+        },
+        {
+          "name": "Escuela Infantil",
+          "lat": 36.7881182,
+          "lng": -3.8943473,
+          "km": 2.7,
+          "driveMin": 14,
+          "driveKm": 5.4
+        }
+      ],
+      "school": [
+        {
+          "name": "Colegio El Badén",
+          "lat": 36.7619545,
+          "lng": -3.8713059,
+          "km": 0.9,
+          "driveMin": 4,
+          "driveKm": 1.3
+        },
+        {
+          "name": "Instituto de Educación Secundaria Sierra Almijara",
+          "lat": 36.7544355,
+          "lng": -3.8755841,
+          "km": 1.6,
+          "driveMin": 6,
+          "driveKm": 2.5
+        },
+        {
+          "name": "Colegio Narixa",
+          "lat": 36.7534852,
+          "lng": -3.8740118,
+          "km": 1.7,
+          "driveMin": 6,
+          "driveKm": 2.6
+        }
+      ],
+      "internationalSchool": [
+        {
+          "name": "Colegio Internacional de Granada",
+          "lat": 37.0567763,
+          "lng": -3.6445998,
+          "km": 38.1,
+          "driveMin": 62,
+          "driveKm": 79.5
+        },
+        {
+          "name": "The British School of Málaga",
+          "lat": 36.7387753,
+          "lng": -4.3814514,
+          "km": 45.1,
+          "driveMin": 46,
+          "driveKm": 51.2
+        },
+        {
+          "name": "Liceo Francés Internacional de Málaga",
+          "lat": 36.7296507,
+          "lng": -4.382672,
+          "km": 45.3,
+          "driveMin": 46,
+          "driveKm": 51.3
+        },
+        {
+          "name": "Colegio Diocesano Internacional Virgen de Gracia",
+          "lat": 37.1727916,
+          "lng": -3.6058059,
+          "km": 51,
+          "driveMin": 74,
+          "driveKm": 93.9
+        },
+        {
+          "name": "Kings English",
+          "lat": 36.615787,
+          "lng": -4.5105799,
+          "km": 59,
+          "driveMin": 64,
+          "driveKm": 75.4
+        }
+      ]
+    }
   },
   "history": [
     {
       "date": "2026-12-15T20:14:32.412Z",
       "kind": "added",
       "changes": {}
+    },
+    {
+      "date": "2026-12-15T20:57:03.796Z",
+      "kind": "reparsed",
+      "changes": {
+        "pricePerM2": [
+          null,
+          6077
+        ],
+        "propertyType": [
+          null,
+          "Country house"
+        ],
+        "province": [
+          "Costa del Sol Oriental - Axarquía, Malaga",
+          "Malaga"
+        ]
+      }
     }
   ],
   "notes": "",
