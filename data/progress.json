@@ -180,6 +180,13 @@
       "tokens": 25000,
       "kind": "estimate",
       "decision": "D014"
+    },
+    {
+      "phase": "P7",
+      "action": "Fixed Save to GitHub upload failure (HTTP 400): bigger buffer, HTTP/1.1 retry, readable error, rebase on update",
+      "tokens": 20000,
+      "kind": "estimate",
+      "decision": "D015"
     }
   ]
 }

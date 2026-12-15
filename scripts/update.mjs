@@ -32,7 +32,8 @@ if (process.platform === "win32") {
 
 step(2, "Fetching the latest version from GitHub");
 const before = out("git rev-parse --short HEAD");
-if (!run("git pull --ff-only")) {
+// --rebase keeps your listing commits that are not on GitHub yet and puts them after the app updates.
+if (!run("git pull --rebase --autostash")) {
   const untracked = out("git status --porcelain");
   fail(
     "git could not pull. The message above says why. The usual cause is a file in this folder that blocks the update, " +

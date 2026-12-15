@@ -1,6 +1,6 @@
 "use client";
 import { useCallback, useEffect, useState } from "react";
-import { Check, CloudUpload, Loader2 } from "lucide-react";
+import { Check, CloudUpload, Loader2, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
 
@@ -24,6 +24,8 @@ export function SaveToGithub() {
   const [s, setS] = useState<Status | null>(null);
   const [busy, setBusy] = useState(false);
   const [msg, setMsg] = useState<string | null>(null);
+  /** The full git message of a failed save, shown in a panel because it is too long for the button. */
+  const [failure, setFailure] = useState<string | null>(null);
 
   const load = useCallback(async () => {
     try {
@@ -52,9 +54,10 @@ export function SaveToGithub() {
     setMsg(null);
     try {
       const r = (await (await fetch("/api/git", { method: "POST" })).json()) as { ok: boolean; message: string };
-      setMsg(r.message);
+      if (r.ok) setMsg(r.message);
+      else setFailure(r.message);
     } catch (e) {
-      setMsg((e as Error).message);
+      setFailure((e as Error).message);
     }
     setBusy(false);
     void load();
@@ -72,16 +75,32 @@ export function SaveToGithub() {
     : "Checking...";
 
   return (
-    <Tooltip>
-      <TooltipTrigger
-        render={
-          <Button variant={dirty ? "default" : "outline"} size="sm" onClick={save} disabled={busy || !dirty} aria-label="Save to GitHub" />
-        }
-      >
-        {busy ? <Loader2 className="animate-spin" /> : dirty ? <CloudUpload /> : <Check />}
-        <span className="hidden sm:inline">{msg ?? (dirty ? `Save to GitHub${pending ? ` (${pending})` : ""}` : "Saved")}</span>
-      </TooltipTrigger>
-      <TooltipContent>{msg ?? detail}</TooltipContent>
-    </Tooltip>
+    <>
+      <Tooltip>
+        <TooltipTrigger
+          render={
+            <Button variant={dirty ? "default" : "outline"} size="sm" onClick={save} disabled={busy || !dirty} aria-label="Save to GitHub" />
+          }
+        >
+          {busy ? <Loader2 className="animate-spin" /> : dirty ? <CloudUpload /> : <Check />}
+          <span className="hidden sm:inline">{msg ?? (dirty ? `Save to GitHub${pending ? ` (${pending})` : ""}` : "Saved")}</span>
+        </TooltipTrigger>
+        <TooltipContent>{msg ?? detail}</TooltipContent>
+      </Tooltip>
+      {failure && (
+        <div role="alert" className="fixed top-16 right-4 z-[1200] w-[min(36rem,calc(100vw-2rem))] rounded-lg border border-destructive/60 bg-background p-3 shadow-lg">
+          <div className="flex items-start justify-between gap-2">
+            <p className="font-medium text-destructive">Save to GitHub failed</p>
+            <button onClick={() => setFailure(null)} aria-label="Close">
+              <X className="size-4" />
+            </button>
+          </div>
+          <p className="mt-1 text-sm text-muted-foreground">
+            Your changes are safe on this computer{s && s.ahead > 0 ? " and already committed" : ""}. Press the button again to retry. If it keeps failing, send this message to Claude.
+          </p>
+          <pre className="mt-2 max-h-48 overflow-auto rounded bg-muted p-2 text-xs whitespace-pre-wrap">{failure}</pre>
+        </div>
+      )}
+    </>
   );
 }

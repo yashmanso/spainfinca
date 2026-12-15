@@ -57,6 +57,43 @@ export async function status(): Promise<GitStatus> {
   }
 }
 
+/** Pushes are often larger than git's 1 MB default upload buffer (photos + page snapshots). */
+const BIG_BUFFER = ["-c", "http.postBuffer=524288000"];
+
+export type PushProblem = "behind" | "transport" | "other";
+
+/** Sorts a failed push by its cause, so the right repair is tried. Pure, tested in tests/git.test.ts. */
+export function classifyPushError(message: string): PushProblem {
+  if (/non-fast-forward|fetch first|\[rejected\]|updates were rejected/i.test(message)) return "behind";
+  if (/RPC failed|HTTP [45]\d\d|unexpected disconnect|remote end hung up|early EOF|sideband|curl \d+/i.test(message)) return "transport";
+  return "other";
+}
+
+/**
+ * Push with a large upload buffer (only for this command, your git settings stay unchanged).
+ * If GitHub has newer commits, rebase on top and push again.
+ * If the upload itself fails ("RPC failed; HTTP 400"), retry over HTTP/1.1 (decision D015).
+ */
+async function pushWithRetries(): Promise<void> {
+  const push = (extra: string[] = []) => git([...BIG_BUFFER, ...extra, "push"]);
+  try {
+    await push();
+    return;
+  } catch (e) {
+    const problem = classifyPushError((e as Error).message);
+    if (problem === "behind") {
+      await git(["pull", "--rebase", "--autostash"]);
+      await push();
+      return;
+    }
+    if (problem === "transport") {
+      await push(["-c", "http.version=HTTP/1.1"]);
+      return;
+    }
+    throw e;
+  }
+}
+
 export async function saveToGithub(): Promise<{ ok: boolean; message: string }> {
   const s = await status();
   if (s.error) return { ok: false, message: s.error };
@@ -72,13 +109,7 @@ export async function saveToGithub(): Promise<{ ok: boolean; message: string }> 
       const body = [...s.added.map((i) => `added ${i}`), ...s.changed.map((i) => `updated ${i}`), ...s.removed.map((i) => `removed ${i}`)].join("\n");
       await git(["commit", "-m", `Listings: ${parts.join(", ")}`, "-m", body]);
     }
-    try {
-      await git(["push"]);
-    } catch {
-      // The remote has newer commits (for example app updates). Rebase the data commit on top and push again.
-      await git(["pull", "--rebase", "--autostash"]);
-      await git(["push"]);
-    }
+    await pushWithRetries();
     return { ok: true, message: total ? `Saved ${total} listing change(s) to GitHub.` : "Nothing new to commit. Pushed any earlier commits." };
   } catch (e) {
     return { ok: false, message: (e as Error).message };
