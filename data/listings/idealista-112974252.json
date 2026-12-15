@@ -142,7 +142,132 @@
   ],
   "addedAt": "2026-12-15T20:45:46.942Z",
   "updatedAt": "2026-12-15T20:45:46.942Z",
-  "nearby": null,
+  "nearby": {
+    "computedAt": "2026-12-15T20:45:47.609Z",
+    "from": "approximate",
+    "places": {
+      "supermarket": [
+        {
+          "name": "Coviran",
+          "lat": 36.5635189,
+          "lng": -4.8545824,
+          "km": 7.6,
+          "driveMin": 15,
+          "driveKm": 10.5
+        },
+        {
+          "name": "Dia",
+          "lat": 36.6625006,
+          "lng": -4.7515687,
+          "km": 8,
+          "driveMin": 14,
+          "driveKm": 10.1
+        },
+        {
+          "name": "Lidl",
+          "lat": 36.6629352,
+          "lng": -4.7499111,
+          "km": 8.2,
+          "driveMin": 14,
+          "driveKm": 10.1
+        }
+      ],
+      "kindergarten": [
+        {
+          "name": "(unnamed)",
+          "lat": 36.5613251,
+          "lng": -4.8543782,
+          "km": 7.9,
+          "driveMin": 15,
+          "driveKm": 10.8
+        },
+        {
+          "name": "Centro de Educación Infantil Dulces",
+          "lat": 36.6371104,
+          "lng": -4.6931083,
+          "km": 12.4,
+          "driveMin": 21,
+          "driveKm": 15.8
+        },
+        {
+          "name": "Guardería Municipal",
+          "lat": 36.6400566,
+          "lng": -4.6820999,
+          "km": 13.4,
+          "driveMin": 21,
+          "driveKm": 18.1
+        }
+      ],
+      "school": [
+        {
+          "name": "CEIP Remedios Rojo",
+          "lat": 36.62979,
+          "lng": -4.8348004,
+          "km": 0.3,
+          "driveMin": 2,
+          "driveKm": 0.7
+        },
+        {
+          "name": "CEIP Remedios Rojo",
+          "lat": 36.6320981,
+          "lng": -4.8290465,
+          "km": 0.4,
+          "driveMin": 1,
+          "driveKm": 0.5
+        },
+        {
+          "name": "Colegio de Educación Infantil y Primaria Los Almendros",
+          "lat": 36.6585742,
+          "lng": -4.8364988,
+          "km": 3.2,
+          "driveMin": 7,
+          "driveKm": 4.6
+        }
+      ],
+      "internationalSchool": [
+        {
+          "name": "Colegio Alemán Juan Hoffmann",
+          "lat": 36.529759,
+          "lng": -4.7538791,
+          "km": 13.1,
+          "driveMin": 39,
+          "driveKm": 33
+        },
+        {
+          "name": "English International College",
+          "lat": 36.5005719,
+          "lng": -4.7971517,
+          "km": 14.7,
+          "driveMin": 33,
+          "driveKm": 28.5
+        },
+        {
+          "name": "British International School",
+          "lat": 36.5135415,
+          "lng": -4.9126736,
+          "km": 14.8,
+          "driveMin": 24,
+          "driveKm": 19.8
+        },
+        {
+          "name": "Colegio Finlandés",
+          "lat": 36.5611584,
+          "lng": -4.6183282,
+          "km": 20.5,
+          "driveMin": 42,
+          "driveKm": 34.3
+        },
+        {
+          "name": "Creators International School",
+          "lat": 36.5266763,
+          "lng": -5.0438592,
+          "km": 22.1,
+          "driveMin": 42,
+          "driveKm": 38.5
+        }
+      ]
+    }
+  },
   "history": [
     {
       "date": "2026-12-15T20:45:46.942Z",
