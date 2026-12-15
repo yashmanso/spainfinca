@@ -52,6 +52,12 @@ export default function HomePage() {
           <h1 className="text-2xl font-semibold tracking-tight">Your houses</h1>
           <p className="text-sm text-muted-foreground">
             {listings ? `${shown.length} shown of ${listings.length} saved.` : "Loading..."} Dashed circles mean the site hides the exact address.
+            {READ_ONLY && (
+              <>
+                {" "}
+                Online copy built {process.env.NEXT_PUBLIC_BUILD_TIME}. New saves appear about a minute after Save to GitHub (reload the page).
+              </>
+            )}
           </p>
         </div>
         <div className="ml-auto flex flex-wrap items-end gap-2">

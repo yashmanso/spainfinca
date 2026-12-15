@@ -3,6 +3,8 @@ import { execSync } from "node:child_process";
 
 // Stamped into the app so the user can see which version the browser is showing.
 const commit = (() => {
+  // Vercel may build without the git history, but it passes the commit in VERCEL_GIT_COMMIT_SHA.
+  if (process.env.VERCEL_GIT_COMMIT_SHA) return process.env.VERCEL_GIT_COMMIT_SHA.slice(0, 7);
   try {
     return execSync("git rev-parse --short HEAD", { stdio: ["ignore", "pipe", "ignore"] }).toString().trim();
   } catch {

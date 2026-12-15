@@ -227,6 +227,13 @@
       "tokens": 12000,
       "kind": "estimate",
       "decision": "D018"
+    },
+    {
+      "phase": "P8",
+      "action": "Traced 8 vs 12 listings: GitHub had 12, Vercel builds succeeded, live copy showed 12 (timing). Added build time note and Vercel version label",
+      "tokens": 15000,
+      "kind": "estimate",
+      "decision": "D019"
     }
   ]
 }

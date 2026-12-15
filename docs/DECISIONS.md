@@ -123,3 +123,9 @@ Every consequential choice in this project. Each entry has the options, the choi
 - Chosen: The header shows the running version (the short commit code, such as v 04a0409). npm run update prints the version it starts, and it also sends saved houses that never reached GitHub, with the large upload buffer.
 - Why: The error in the screenshot came from the old code. It read "git push" in the button, while the fixed code pushes with "git -c http.postBuffer=..." and shows failures in a separate panel. The fix was on GitHub but had not reached your computer, most likely because the old update script stopped when your computer had houses that were not on GitHub yet, which was the very case D015 fixed.
 - Lesson: When a fix "does not work", first check that the fixed version is the one running. A visible version number turns a long guessing game into one glance.
+
+## D019 - When the online copy shows new houses (2026-12-15)
+- Asked: Vercel showed 8 houses while the computer had 12.
+- Chosen: No change in how data travels. The online map page now says when the copy was built, and the version label uses the commit Vercel reports.
+- Why: GitHub had all 12 houses and Vercel's build reports on GitHub showed every push built successfully. The newest one finished about 50 seconds after the save. A check of the online copy right after showed all 12. The gap is the build time, and an open browser tab also keeps the old list until it is reloaded.
+- Lesson: When two copies disagree, check each step of the path in order (computer, GitHub, build, live site) before changing code. Here every step worked, and the cause was timing.
