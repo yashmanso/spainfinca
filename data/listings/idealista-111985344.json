@@ -14,7 +14,8 @@
     "condition": "Second hand/good condition",
     "energyCertificate": "E",
     "yearBuilt": null,
-    "pricePerM2": 3298
+    "pricePerM2": 3298,
+    "previousPrice": 410000
   },
   "location": {
     "lat": 36.8320675,
@@ -92,7 +93,7 @@
     }
   ],
   "addedAt": "2026-12-15T20:34:54.677Z",
-  "updatedAt": "2026-12-15T21:19:10.794Z",
+  "updatedAt": "2026-12-16T19:45:02.282Z",
   "nearby": {
     "computedAt": "2026-12-15T21:20:10.356Z",
     "from": "exact",

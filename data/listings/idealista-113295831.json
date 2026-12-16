@@ -80,8 +80,108 @@
     }
   ],
   "addedAt": "2026-12-16T19:43:34.851Z",
-  "updatedAt": "2026-12-16T19:43:34.851Z",
-  "nearby": null,
+  "updatedAt": "2026-12-16T19:45:01.863Z",
+  "nearby": {
+    "computedAt": "2026-12-16T19:43:35.618Z",
+    "from": "exact",
+    "places": {
+      "supermarket": [
+        {
+          "name": "Dia",
+          "lat": 36.7879113,
+          "lng": -3.1999888,
+          "km": 0.5,
+          "driveMin": 2,
+          "driveKm": 0.6
+        },
+        {
+          "name": "Covirán",
+          "lat": 36.7720571,
+          "lng": -3.1866655,
+          "km": 2.6,
+          "driveMin": 8,
+          "driveKm": 3.5
+        },
+        {
+          "name": "Supermercado Covirán Moreno",
+          "lat": 36.8265222,
+          "lng": -3.2112081,
+          "km": 3.9,
+          "driveMin": 13,
+          "driveKm": 10.3
+        }
+      ],
+      "kindergarten": [],
+      "school": [
+        {
+          "name": "Instituto de Educación Secundaria La Contraviesa",
+          "lat": 36.7896518,
+          "lng": -3.2004873,
+          "km": 0.3,
+          "driveMin": 2,
+          "driveKm": 0.6
+        },
+        {
+          "name": "Colegio de Educación Infantil y Primaria Natalio Rivas",
+          "lat": 36.7918115,
+          "lng": -3.2066195,
+          "km": 0.4,
+          "driveMin": 1,
+          "driveKm": 0.5
+        },
+        {
+          "name": "Escuela Infantil la Alpujarra",
+          "lat": 36.7947022,
+          "lng": -3.2097837,
+          "km": 0.7,
+          "driveMin": 3,
+          "driveKm": 1.4
+        }
+      ],
+      "internationalSchool": [
+        {
+          "name": "Colegio Internacional de Granada",
+          "lat": 37.0567763,
+          "lng": -3.6445998,
+          "km": 49.1,
+          "driveMin": 69,
+          "driveKm": 88
+        },
+        {
+          "name": "Saint's George’s British School of Almeria",
+          "lat": 36.7714381,
+          "lng": -2.6067376,
+          "km": 53.1,
+          "driveMin": 51,
+          "driveKm": 62.9
+        },
+        {
+          "name": "Colegio Diocesano Internacional Virgen de Gracia",
+          "lat": 37.1727916,
+          "lng": -3.6058059,
+          "km": 55.5,
+          "driveMin": 81,
+          "driveKm": 102.4
+        },
+        {
+          "name": "Almería Colegio Internacional",
+          "lat": 36.8290948,
+          "lng": -2.4404979,
+          "km": 68,
+          "driveMin": 60,
+          "driveKm": 78.3
+        },
+        {
+          "name": "Agora Granada College International School",
+          "lat": 37.2882419,
+          "lng": -3.6788892,
+          "km": 69.5,
+          "driveMin": 95,
+          "driveKm": 120
+        }
+      ]
+    }
+  },
   "history": [
     {
       "date": "2026-12-16T19:43:34.851Z",
