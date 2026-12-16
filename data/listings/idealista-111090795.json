@@ -85,15 +85,105 @@
   "addedAt": "2026-12-15T20:33:31.203Z",
   "updatedAt": "2026-12-15T21:19:10.852Z",
   "nearby": {
-    "computedAt": "2026-12-15T21:20:23.358Z",
+    "computedAt": "2026-12-15T21:53:47.725Z",
     "from": "exact",
     "places": {
-      "supermarket": [],
+      "supermarket": [
+        {
+          "name": "Arkwrights",
+          "lat": 36.8900407,
+          "lng": -4.1460458,
+          "km": 3.8,
+          "driveMin": 10,
+          "driveKm": 5.7
+        },
+        {
+          "name": "Covirán",
+          "lat": 36.9559013,
+          "lng": -4.121892,
+          "km": 5.2,
+          "driveMin": 19,
+          "driveKm": 12.3
+        },
+        {
+          "name": "(unnamed)",
+          "lat": 36.8659993,
+          "lng": -4.1427273,
+          "km": 5.6,
+          "driveMin": 12,
+          "driveKm": 7.3
+        }
+      ],
       "kindergarten": [],
-      "school": [],
-      "internationalSchool": []
-    },
-    "error": "No map server could answer. overpass-api.de: HTTP 502. maps.mail.ru: busy (HTTP 504). overpass.kumi.systems: runtime error: open64: 2 No such file or directory /opt/osm/db//osm3s_osm_base Unix_Socket::7. overpass.private.coffee: runtime error: open64: 2 No such file or directory /opt/osm/db//osm3s_osm_base Unix_Socket::7. Try again in a few minutes."
+      "school": [
+        {
+          "name": "(unnamed)",
+          "lat": 36.904162,
+          "lng": -4.112863,
+          "km": 0.7,
+          "driveMin": 2,
+          "driveKm": 0.9
+        },
+        {
+          "name": "(unnamed)",
+          "lat": 36.9037555,
+          "lng": -4.1129069,
+          "km": 0.7,
+          "driveMin": 2,
+          "driveKm": 0.9
+        },
+        {
+          "name": "Colegio Público Alejandro García Garrido",
+          "lat": 36.9039536,
+          "lng": -4.1127817,
+          "km": 0.7,
+          "driveMin": 2,
+          "driveKm": 0.9
+        }
+      ],
+      "internationalSchool": [
+        {
+          "name": "The British School of Málaga",
+          "lat": 36.7387753,
+          "lng": -4.3814514,
+          "km": 30.6,
+          "driveMin": 54,
+          "driveKm": 51.2
+        },
+        {
+          "name": "Liceo Francés Internacional de Málaga",
+          "lat": 36.7296507,
+          "lng": -4.382672,
+          "km": 31.4,
+          "driveMin": 53,
+          "driveKm": 51.3
+        },
+        {
+          "name": "Colegio Internacional de Granada",
+          "lat": 37.0567763,
+          "lng": -3.6445998,
+          "km": 44.6,
+          "driveMin": 93,
+          "driveKm": 80.4
+        },
+        {
+          "name": "Kings English",
+          "lat": 36.615787,
+          "lng": -4.5105799,
+          "km": 48.3,
+          "driveMin": 72,
+          "driveKm": 75.4
+        },
+        {
+          "name": "Colegio Internacional Torrequebrada",
+          "lat": 36.5845813,
+          "lng": -4.5418447,
+          "km": 52.7,
+          "driveMin": 81,
+          "driveKm": 80.6
+        }
+      ]
+    }
   },
   "history": [
     {

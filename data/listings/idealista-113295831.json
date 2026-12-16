@@ -1,0 +1,95 @@
+{
+  "id": "idealista-113295831",
+  "source": "idealista.com",
+  "url": "https://www.idealista.com/en/inmueble/113295831/",
+  "title": "Country house for sale in Calle los castillas, 84",
+  "activeOnSite": true,
+  "facts": {
+    "price": 298000,
+    "builtArea": 203,
+    "plotArea": 4000,
+    "bedrooms": 3,
+    "bathrooms": 2,
+    "propertyType": "Country house",
+    "condition": "Second hand/good condition",
+    "energyCertificate": "E",
+    "yearBuilt": null,
+    "pricePerM2": 1468,
+    "previousPrice": null
+  },
+  "location": {
+    "lat": 36.7921634,
+    "lng": -3.2024477,
+    "precision": "exact",
+    "address": "Calle los castillas, 84",
+    "municipality": "Albuñol",
+    "province": "Granada",
+    "district": "Costa Tropical"
+  },
+  "features": [
+    "Country house",
+    "1 floor",
+    "203 m² built",
+    "3 bedrooms",
+    "2 bathrooms",
+    "Land plot of 4,000 m²",
+    "Terrace and balcony",
+    "Second hand/good condition",
+    "Storage room",
+    "Individual heating",
+    "Air conditioning",
+    "Swimming pool",
+    "Garden",
+    "Consumption:",
+    "Emissions:"
+  ],
+  "description": "Studio 35 m2 with separate entrance on the 1st floor, fully furnished with built-in kitchen, bathroom, and separate toilet. Ideal as a holiday home for 2 people with a separate roof terrace with sea and mountain views.",
+  "images": [
+    "https://img4.idealista.com/blur/WEB_DETAIL_TOP-XL-L/0/id.pro.es.image.master/ff/5c/47/1500202000.jpg",
+    "https://img4.idealista.com/blur/WEB_DETAIL_TOP-XL-L/0/id.pro.es.image.master/6d/71/fd/1500202090.jpg",
+    "https://img4.idealista.com/blur/WEB_DETAIL_TOP-XL-L/0/id.pro.es.image.master/72/dc/cd/1500202091.jpg",
+    "https://img4.idealista.com/blur/WEB_DETAIL_TOP-XL-L/0/id.pro.es.image.master/41/98/b0/1500202095.jpg",
+    "https://img4.idealista.com/blur/WEB_DETAIL_TOP-XL-L/0/id.pro.es.image.master/ca/2d/e7/1500202133.jpg",
+    "https://img4.idealista.com/blur/WEB_DETAIL_TOP-XL-L/0/id.pro.es.image.master/4d/e7/cc/1500202477.jpg",
+    "https://img4.idealista.com/blur/WEB_DETAIL_TOP-XL-L/0/id.pro.es.image.master/5e/60/a4/1500202521.jpg",
+    "https://img4.idealista.com/blur/WEB_DETAIL_TOP-XL-L/0/id.pro.es.image.master/f7/61/71/1500202798.jpg",
+    "https://img4.idealista.com/blur/WEB_DETAIL_TOP-XL-L/0/id.pro.es.image.master/17/75/60/1500202805.jpg",
+    "https://img4.idealista.com/blur/WEB_DETAIL_TOP-XL-L/0/id.pro.es.image.master/15/e9/f9/1500202848.jpg",
+    "https://img4.idealista.com/blur/WEB_DETAIL_TOP-XL-L/0/id.pro.es.image.master/f3/e1/1c/1500647480.jpg",
+    "https://img4.idealista.com/blur/WEB_DETAIL_TOP-XL-L/0/id.pro.es.image.master/81/f7/5c/1500647694.jpg",
+    "https://img4.idealista.com/blur/WEB_DETAIL_TOP-XL-L/0/id.pro.es.image.master/7b/ee/9b/1500648296.jpg",
+    "https://img4.idealista.com/blur/WEB_DETAIL_TOP-XL-L/0/id.pro.es.image.master/ce/59/7d/1500648937.jpg",
+    "https://img4.idealista.com/blur/WEB_DETAIL_TOP-XL-L/0/id.pro.es.image.master/c3/45/a6/1500649707.jpg",
+    "https://img4.idealista.com/blur/WEB_DETAIL_TOP-XL-L/0/id.pro.es.image.master/76/1b/0d/1500650342.jpg",
+    "https://img4.idealista.com/blur/WEB_DETAIL_TOP-XL-L/0/id.pro.es.image.master/e9/33/76/1500650500.jpg",
+    "https://img4.idealista.com/blur/WEB_DETAIL_TOP-XL-L/0/id.pro.es.image.master/12/82/ab/1500651226.jpg",
+    "https://img4.idealista.com/blur/WEB_DETAIL_TOP-XL-L/0/id.pro.es.image.master/be/a3/9a/1500651844.jpg",
+    "https://img4.idealista.com/blur/WEB_DETAIL_TOP-XL-L/0/id.pro.es.image.master/29/dd/63/1500653014.jpg",
+    "https://img4.idealista.com/blur/WEB_DETAIL_TOP-XL-L/0/id.pro.es.image.master/39/35/e4/1500653601.jpg"
+  ],
+  "photos": [
+    {
+      "role": "view",
+      "sourceUrl": "https://img4.idealista.com/blur/WEB_DETAIL_TOP-XL-L/0/id.pro.es.image.master/15/e9/f9/1500202848.jpg",
+      "file": "idealista-113295831/view.jpg"
+    },
+    {
+      "role": "house",
+      "sourceUrl": "https://img4.idealista.com/blur/WEB_DETAIL_TOP-XL-L/0/id.pro.es.image.master/ff/5c/47/1500202000.jpg",
+      "file": "idealista-113295831/house.jpg"
+    }
+  ],
+  "addedAt": "2026-12-16T19:43:34.851Z",
+  "updatedAt": "2026-12-16T19:43:34.851Z",
+  "nearby": null,
+  "history": [
+    {
+      "date": "2026-12-16T19:43:34.851Z",
+      "kind": "added",
+      "changes": {}
+    }
+  ],
+  "notes": "",
+  "verdict": "new",
+  "rating": null
+}
