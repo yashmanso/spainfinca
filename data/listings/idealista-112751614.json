@@ -253,5 +253,121 @@
   ],
   "notes": "",
   "verdict": "new",
-  "rating": null
+  "rating": null,
+  "travel": {
+    "computedAt": "2026-12-19T16:57:41.579Z",
+    "items": [
+      {
+        "id": "agp",
+        "label": {
+          "en": "Málaga airport",
+          "fa": "فرودگاه مالاگا"
+        },
+        "name": "Málaga airport",
+        "km": 11.3,
+        "driveMin": 31
+      },
+      {
+        "id": "grx",
+        "label": {
+          "en": "Granada airport",
+          "fa": "فرودگاه گرانادا"
+        },
+        "name": "Granada airport",
+        "km": 95.2,
+        "driveMin": 94
+      },
+      {
+        "id": "lei",
+        "label": {
+          "en": "Almería airport",
+          "fa": "فرودگاه آلمریا"
+        },
+        "name": "Almería airport",
+        "km": 201.9,
+        "driveMin": 186
+      }
+    ],
+    "error": "No map server could answer. overpass-api.de: HTTP 503. maps.mail.ru: busy (HTTP 504). overpass.kumi.systems: runtime error: open64: 2 No such file or directory /opt/osm/db//osm3s_osm_base Unix_Socket::7. overpass.private.coffee: runtime error: open64: 2 No such file or directory /opt/osm/db//osm3s_osm_base Unix_Socket::7. Try again in a few minutes."
+  },
+  "terrain": {
+    "computedAt": "2026-12-19T16:56:33.756Z",
+    "elevation": 181,
+    "slopePct": 17.9,
+    "aspect": "NE",
+    "from": "exact"
+  },
+  "climate": {
+    "computedAt": "2026-12-19T16:56:34.419Z",
+    "period": "2023–2025",
+    "source": "Open-Meteo historical forecasts",
+    "julyMax": 33.2,
+    "januaryMin": 7,
+    "hotDays": 14,
+    "frostDays": 0,
+    "rainMm": 445,
+    "sunHours": 3764,
+    "monthly": [
+      {
+        "max": 16.3,
+        "min": 7,
+        "rain": 15
+      },
+      {
+        "max": 16.8,
+        "min": 7.6,
+        "rain": 40
+      },
+      {
+        "max": 19,
+        "min": 9.5,
+        "rain": 132
+      },
+      {
+        "max": 22.4,
+        "min": 11.3,
+        "rain": 19
+      },
+      {
+        "max": 24.9,
+        "min": 13.5,
+        "rain": 24
+      },
+      {
+        "max": 29.5,
+        "min": 17.5,
+        "rain": 6
+      },
+      {
+        "max": 33.2,
+        "min": 20.7,
+        "rain": 0
+      },
+      {
+        "max": 32.7,
+        "min": 20.7,
+        "rain": 2
+      },
+      {
+        "max": 27.9,
+        "min": 17.7,
+        "rain": 12
+      },
+      {
+        "max": 24.6,
+        "min": 15.3,
+        "rain": 70
+      },
+      {
+        "max": 20,
+        "min": 11.1,
+        "rain": 51
+      },
+      {
+        "max": 16.1,
+        "min": 7.3,
+        "rain": 77
+      }
+    ]
+  }
 }

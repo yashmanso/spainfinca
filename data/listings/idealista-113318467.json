@@ -268,5 +268,140 @@
   ],
   "notes": "",
   "verdict": "favourite",
-  "rating": 5
+  "rating": 5,
+  "travel": {
+    "computedAt": "2026-12-19T16:50:56.329Z",
+    "items": [
+      {
+        "id": "hospital",
+        "label": {
+          "en": "Hospital",
+          "fa": "بیمارستان"
+        },
+        "name": "Hospital",
+        "km": 27.1,
+        "driveMin": 68
+      },
+      {
+        "id": "beach",
+        "label": {
+          "en": "Beach",
+          "fa": "ساحل"
+        },
+        "name": "Beach",
+        "km": 13,
+        "driveMin": 57
+      },
+      {
+        "id": "agp",
+        "label": {
+          "en": "Málaga airport",
+          "fa": "فرودگاه مالاگا"
+        },
+        "name": "Málaga airport",
+        "km": 38.9,
+        "driveMin": 67
+      },
+      {
+        "id": "grx",
+        "label": {
+          "en": "Granada airport",
+          "fa": "فرودگاه گرانادا"
+        },
+        "name": "Granada airport",
+        "km": 114,
+        "driveMin": 127
+      },
+      {
+        "id": "lei",
+        "label": {
+          "en": "Almería airport",
+          "fa": "فرودگاه آلمریا"
+        },
+        "name": "Almería airport",
+        "km": 228.1,
+        "driveMin": 218
+      }
+    ]
+  },
+  "terrain": {
+    "computedAt": "2026-12-19T16:50:21.056Z",
+    "elevation": 751,
+    "slopePct": 20.1,
+    "aspect": "NE",
+    "from": "approximate"
+  },
+  "climate": {
+    "computedAt": "2026-12-19T16:50:22.881Z",
+    "period": "2023–2025",
+    "source": "Open-Meteo historical forecasts",
+    "julyMax": 32.3,
+    "januaryMin": 7.5,
+    "hotDays": 10,
+    "frostDays": 0,
+    "rainMm": 621,
+    "sunHours": 3767,
+    "monthly": [
+      {
+        "max": 13.6,
+        "min": 7.5,
+        "rain": 26
+      },
+      {
+        "max": 13.7,
+        "min": 7.6,
+        "rain": 71
+      },
+      {
+        "max": 15.9,
+        "min": 9.2,
+        "rain": 207
+      },
+      {
+        "max": 19.8,
+        "min": 11.6,
+        "rain": 27
+      },
+      {
+        "max": 22.3,
+        "min": 13.3,
+        "rain": 41
+      },
+      {
+        "max": 27.6,
+        "min": 17.8,
+        "rain": 11
+      },
+      {
+        "max": 32.3,
+        "min": 21.3,
+        "rain": 0
+      },
+      {
+        "max": 32.1,
+        "min": 21.8,
+        "rain": 1
+      },
+      {
+        "max": 25.9,
+        "min": 17,
+        "rain": 8
+      },
+      {
+        "max": 21.9,
+        "min": 14.7,
+        "rain": 111
+      },
+      {
+        "max": 17,
+        "min": 11,
+        "rain": 53
+      },
+      {
+        "max": 13.2,
+        "min": 7.5,
+        "rain": 64
+      }
+    ]
+  }
 }
