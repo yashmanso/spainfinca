@@ -106,9 +106,9 @@
     }
   ],
   "addedAt": "2026-12-19T16:05:35.152Z",
-  "updatedAt": "2026-12-19T16:05:39.115Z",
+  "updatedAt": "2026-12-19T16:20:01.214Z",
   "nearby": {
-    "computedAt": "2026-12-19T16:05:35.727Z",
+    "computedAt": "2026-12-19T16:20:01.220Z",
     "from": "exact",
     "places": {
       "supermarket": [

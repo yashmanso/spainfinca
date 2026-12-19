@@ -112,17 +112,107 @@
     }
   ],
   "addedAt": "2026-12-15T20:16:09.576Z",
-  "updatedAt": "2026-12-16T19:45:02.470Z",
+  "updatedAt": "2026-12-19T16:33:33.916Z",
   "nearby": {
-    "computedAt": "2026-12-15T21:54:35.770Z",
+    "computedAt": "2026-12-19T16:33:33.919Z",
     "from": "approximate",
     "places": {
-      "supermarket": [],
+      "supermarket": [
+        {
+          "name": "Maria Lucia",
+          "lat": 36.915285,
+          "lng": -4.2931552,
+          "km": 3.4,
+          "driveMin": 26,
+          "driveKm": 10.9
+        },
+        {
+          "name": "Dia",
+          "lat": 36.9189983,
+          "lng": -4.2932833,
+          "km": 3.8,
+          "driveMin": 27,
+          "driveKm": 14.6
+        },
+        {
+          "name": "Covirán",
+          "lat": 36.9039226,
+          "lng": -4.3395016,
+          "km": 3.9,
+          "driveMin": 14,
+          "driveKm": 5.1
+        }
+      ],
       "kindergarten": [],
-      "school": [],
-      "internationalSchool": []
-    },
-    "error": "No map server could answer. overpass-api.de: HTTP 502. maps.mail.ru: busy (HTTP 504). overpass.kumi.systems: runtime error: open64: 2 No such file or directory /opt/osm/db//osm3s_osm_base Unix_Socket::7. overpass.private.coffee: runtime error: open64: 2 No such file or directory /opt/osm/db//osm3s_osm_base Unix_Socket::7. Try again in a few minutes."
+      "school": [
+        {
+          "name": "(unnamed)",
+          "lat": 36.9062718,
+          "lng": -4.339651,
+          "km": 4.1,
+          "driveMin": 13,
+          "driveKm": 5
+        },
+        {
+          "name": "(unnamed)",
+          "lat": 36.9328098,
+          "lng": -4.1925848,
+          "km": 11.1,
+          "driveMin": 47,
+          "driveKm": 28
+        },
+        {
+          "name": "Colegio de Educación Infantil y Primaria La Cañada",
+          "lat": 36.7720352,
+          "lng": -4.3192666,
+          "km": 12.7,
+          "driveMin": 41,
+          "driveKm": 26.3
+        }
+      ],
+      "internationalSchool": [
+        {
+          "name": "The British School of Málaga",
+          "lat": 36.7387753,
+          "lng": -4.3814514,
+          "km": 17.8,
+          "driveMin": 51,
+          "driveKm": 40.1
+        },
+        {
+          "name": "Liceo Francés Internacional de Málaga",
+          "lat": 36.7296507,
+          "lng": -4.382672,
+          "km": 18.7,
+          "driveMin": 51,
+          "driveKm": 40.2
+        },
+        {
+          "name": "Kings English",
+          "lat": 36.615787,
+          "lng": -4.5105799,
+          "km": 35.3,
+          "driveMin": 57,
+          "driveKm": 53.3
+        },
+        {
+          "name": "Colegio Internacional Torrequebrada",
+          "lat": 36.5845813,
+          "lng": -4.5418447,
+          "km": 39.7,
+          "driveMin": 66,
+          "driveKm": 59.9
+        },
+        {
+          "name": "Benalmádena International College",
+          "lat": 36.5840966,
+          "lng": -4.5561555,
+          "km": 40.4,
+          "driveMin": 67,
+          "driveKm": 60.6
+        }
+      ]
+    }
   },
   "history": [
     {

@@ -155,9 +155,9 @@
     }
   ],
   "addedAt": "2026-12-15T20:47:20.191Z",
-  "updatedAt": "2026-12-16T19:45:02.034Z",
+  "updatedAt": "2026-12-19T16:25:09.436Z",
   "nearby": {
-    "computedAt": "2026-12-15T20:47:20.852Z",
+    "computedAt": "2026-12-19T16:25:09.438Z",
     "from": "exact",
     "places": {
       "supermarket": [
@@ -188,12 +188,28 @@
       ],
       "kindergarten": [
         {
-          "name": "(unnamed)",
-          "lat": 37.352507,
-          "lng": -2.1898818,
-          "km": 14.1,
-          "driveMin": 32,
-          "driveKm": 27.6
+          "name": "Escuela Infantil La Tortuga Feliz",
+          "lat": 37.3489077,
+          "lng": -2.0727455,
+          "km": 5,
+          "driveMin": 19,
+          "driveKm": 11.7
+        },
+        {
+          "name": "Los Ruiseñores",
+          "lat": 37.3944337,
+          "lng": -1.9455709,
+          "km": 8,
+          "driveMin": 23,
+          "driveKm": 16.6
+        },
+        {
+          "name": "Escuela Infantil Virgen del Saliente",
+          "lat": 37.3888618,
+          "lng": -2.1388517,
+          "km": 9.2,
+          "driveMin": 25,
+          "driveKm": 17.7
         }
       ],
       "school": [

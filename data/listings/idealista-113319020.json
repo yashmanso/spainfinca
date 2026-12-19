@@ -88,9 +88,9 @@
     }
   ],
   "addedAt": "2026-12-19T16:06:47.252Z",
-  "updatedAt": "2026-12-19T16:07:01.083Z",
+  "updatedAt": "2026-12-19T16:19:43.241Z",
   "nearby": {
-    "computedAt": "2026-12-19T16:06:47.864Z",
+    "computedAt": "2026-12-19T16:19:43.247Z",
     "from": "exact",
     "places": {
       "supermarket": [
@@ -137,12 +137,12 @@
           "driveKm": 6.4
         },
         {
-          "name": "E.E.I. Mijas Pueblo",
-          "lat": 36.5956404,
-          "lng": -4.6368664,
-          "km": 10.4,
-          "driveMin": 21,
-          "driveKm": 15.9
+          "name": "Escuela Infantil Los Pitufos II",
+          "lat": 36.7440384,
+          "lng": -4.7230126,
+          "km": 9.4,
+          "driveMin": 17,
+          "driveKm": 14.8
         }
       ],
       "school": [

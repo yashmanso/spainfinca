@@ -117,9 +117,9 @@
     }
   ],
   "addedAt": "2026-12-15T20:44:29.491Z",
-  "updatedAt": "2026-12-16T19:45:02.132Z",
+  "updatedAt": "2026-12-19T16:27:39.709Z",
   "nearby": {
-    "computedAt": "2026-12-15T20:44:29.999Z",
+    "computedAt": "2026-12-19T16:28:02.300Z",
     "from": "exact",
     "places": {
       "supermarket": [
@@ -150,6 +150,14 @@
       ],
       "kindergarten": [
         {
+          "name": "Escuela Infantil Bilingüe Novainfancia",
+          "lat": 36.644121,
+          "lng": -4.5762439,
+          "km": 5,
+          "driveMin": 15,
+          "driveKm": 8.5
+        },
+        {
           "name": "Guardería Municipal",
           "lat": 36.6400566,
           "lng": -4.6820999,
@@ -164,14 +172,6 @@
           "km": 6.5,
           "driveMin": 16,
           "driveKm": 9.7
-        },
-        {
-          "name": "Centro de Educación Infantil Dulces",
-          "lat": 36.6371104,
-          "lng": -4.6931083,
-          "km": 6.8,
-          "driveMin": 13,
-          "driveKm": 8.2
         }
       ],
       "school": [

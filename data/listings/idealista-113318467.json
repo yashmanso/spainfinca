@@ -148,9 +148,9 @@
     }
   ],
   "addedAt": "2026-12-19T16:08:36.862Z",
-  "updatedAt": "2026-12-19T16:09:21.899Z",
+  "updatedAt": "2026-12-19T16:19:25.198Z",
   "nearby": {
-    "computedAt": "2026-12-19T16:09:16.216Z",
+    "computedAt": "2026-12-19T16:19:25.206Z",
     "from": "approximate",
     "places": {
       "supermarket": [
@@ -179,7 +179,16 @@
           "driveKm": 10.2
         }
       ],
-      "kindergarten": [],
+      "kindergarten": [
+        {
+          "name": "Escuela Infantil de Monda",
+          "lat": 36.6306771,
+          "lng": -4.8273149,
+          "km": 14.9,
+          "driveMin": 41,
+          "driveKm": 31.6
+        }
+      ],
       "school": [
         {
           "name": "(unnamed)",

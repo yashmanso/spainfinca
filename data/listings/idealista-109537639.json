@@ -129,9 +129,9 @@
     }
   ],
   "addedAt": "2026-12-15T20:48:18.961Z",
-  "updatedAt": "2026-12-16T19:45:01.963Z",
+  "updatedAt": "2026-12-19T16:23:53.564Z",
   "nearby": {
-    "computedAt": "2026-12-15T20:48:19.526Z",
+    "computedAt": "2026-12-19T16:23:53.568Z",
     "from": "exact",
     "places": {
       "supermarket": [
@@ -170,20 +170,20 @@
           "driveKm": 1.8
         },
         {
-          "name": "Centro de Educación Infantil Pío Pío",
-          "lat": 37.1568628,
-          "lng": -3.6097874,
-          "km": 7.6,
-          "driveMin": 17,
-          "driveKm": 10.9
+          "name": "Guardería",
+          "lat": 37.1436534,
+          "lng": -3.6383745,
+          "km": 5.4,
+          "driveMin": 14,
+          "driveKm": 6.5
         },
         {
-          "name": "Escuela Infantil Los Mondragones",
-          "lat": 37.1895685,
-          "lng": -3.6112735,
-          "km": 8.1,
-          "driveMin": 19,
-          "driveKm": 12.3
+          "name": "Escuela Infantil Duendes",
+          "lat": 37.2209563,
+          "lng": -3.6900943,
+          "km": 6.6,
+          "driveMin": 14,
+          "driveKm": 11.1
         }
       ],
       "school": [

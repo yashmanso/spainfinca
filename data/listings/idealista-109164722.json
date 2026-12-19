@@ -121,9 +121,9 @@
     }
   ],
   "addedAt": "2026-12-15T20:44:00.340Z",
-  "updatedAt": "2026-12-16T19:45:02.170Z",
+  "updatedAt": "2026-12-19T16:28:37.471Z",
   "nearby": {
-    "computedAt": "2026-12-15T20:49:35.443Z",
+    "computedAt": "2026-12-19T16:28:59.317Z",
     "from": "approximate",
     "places": {
       "supermarket": [
@@ -144,15 +144,31 @@
           "driveKm": 10.4
         },
         {
-          "name": "Lidl",
-          "lat": 36.735801,
-          "lng": -3.6870176,
+          "name": "Mercadona",
+          "lat": 36.7353525,
+          "lng": -3.6864548,
           "km": 3.8,
-          "driveMin": 12,
-          "driveKm": 7.5
+          "driveMin": 11,
+          "driveKm": 7.4
         }
       ],
       "kindergarten": [
+        {
+          "name": "Guardería Municipal",
+          "lat": 36.8167959,
+          "lng": -3.6771063,
+          "km": 6.5,
+          "driveMin": 32,
+          "driveKm": 19.8
+        },
+        {
+          "name": "BioVega",
+          "lat": 36.720556,
+          "lng": -3.5450904,
+          "km": 10.9,
+          "driveMin": 18,
+          "driveKm": 17.5
+        },
         {
           "name": "Centro Infantil Chupetes",
           "lat": 36.7254826,
@@ -160,22 +176,6 @@
           "km": 11.5,
           "driveMin": 16,
           "driveKm": 16.7
-        },
-        {
-          "name": "Centro de Educación Infantil Pompitas",
-          "lat": 36.7426029,
-          "lng": -3.5239491,
-          "km": 12,
-          "driveMin": 19,
-          "driveKm": 17.1
-        },
-        {
-          "name": "Centro de Educación Infantil La Cigüeña",
-          "lat": 36.7434697,
-          "lng": -3.5129753,
-          "km": 13,
-          "driveMin": 20,
-          "driveKm": 18.8
         }
       ],
       "school": [

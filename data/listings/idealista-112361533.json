@@ -133,9 +133,9 @@
     }
   ],
   "addedAt": "2026-12-15T20:35:43.556Z",
-  "updatedAt": "2026-12-16T19:45:02.250Z",
+  "updatedAt": "2026-12-19T16:29:35.911Z",
   "nearby": {
-    "computedAt": "2026-12-15T21:18:39.509Z",
+    "computedAt": "2026-12-19T16:30:23.497Z",
     "from": "exact",
     "places": {
       "supermarket": [
@@ -174,20 +174,20 @@
           "driveKm": 6.6
         },
         {
-          "name": "Centro de Educación Infantil Pompitas",
-          "lat": 36.7426029,
-          "lng": -3.5239491,
-          "km": 6.3,
-          "driveMin": 18,
-          "driveKm": 8.6
+          "name": "Guardería Infantil La Madraza",
+          "lat": 36.7500831,
+          "lng": -3.5092955,
+          "km": 5.7,
+          "driveMin": 17,
+          "driveKm": 7
         },
         {
-          "name": "Centro Infantil Chupetes",
-          "lat": 36.7254826,
-          "lng": -3.5362693,
-          "km": 6.7,
-          "driveMin": 19,
-          "driveKm": 9.8
+          "name": "Espacio infantil Peter Pan",
+          "lat": 36.7412675,
+          "lng": -3.5199627,
+          "km": 5.9,
+          "driveMin": 18,
+          "driveKm": 8.3
         }
       ],
       "school": [

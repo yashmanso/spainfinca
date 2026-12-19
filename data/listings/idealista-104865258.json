@@ -84,9 +84,9 @@
     }
   ],
   "addedAt": "2026-12-15T20:13:40.675Z",
-  "updatedAt": "2026-12-16T19:45:02.527Z",
+  "updatedAt": "2026-12-19T16:34:09.607Z",
   "nearby": {
-    "computedAt": "2026-12-15T21:22:13.169Z",
+    "computedAt": "2026-12-19T16:36:02.697Z",
     "from": "exact",
     "places": {
       "supermarket": [
@@ -185,14 +185,6 @@
           "driveKm": 22.4
         },
         {
-          "name": "Kings English",
-          "lat": 36.615787,
-          "lng": -4.5105799,
-          "km": 31.2,
-          "driveMin": 50,
-          "driveKm": 46.5
-        },
-        {
           "name": "Colegio Internacional Torrequebrada",
           "lat": 36.5845813,
           "lng": -4.5418447,
@@ -201,12 +193,20 @@
           "driveKm": 51.8
         },
         {
-          "name": "Benalmádena International College",
-          "lat": 36.5840966,
-          "lng": -4.5561555,
-          "km": 36.5,
-          "driveMin": 60,
-          "driveKm": 54
+          "name": "The British College",
+          "lat": 36.5795348,
+          "lng": -4.5668233,
+          "km": 37.5,
+          "driveMin": 61,
+          "driveKm": 59.1
+        },
+        {
+          "name": "Colegio Finlandés",
+          "lat": 36.5611584,
+          "lng": -4.6183282,
+          "km": 42.5,
+          "driveMin": 58,
+          "driveKm": 60.2
         }
       ]
     }

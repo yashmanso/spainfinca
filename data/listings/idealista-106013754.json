@@ -115,9 +115,9 @@
     }
   ],
   "addedAt": "2026-12-15T20:32:34.639Z",
-  "updatedAt": "2026-12-16T19:45:02.359Z",
+  "updatedAt": "2026-12-19T16:31:59.849Z",
   "nearby": {
-    "computedAt": "2026-12-15T21:02:54.213Z",
+    "computedAt": "2026-12-19T16:31:59.855Z",
     "from": "exact",
     "places": {
       "supermarket": [
@@ -146,7 +146,24 @@
           "driveKm": 7.7
         }
       ],
-      "kindergarten": [],
+      "kindergarten": [
+        {
+          "name": "Escuela Infantil Los Pitufos III",
+          "lat": 36.7679719,
+          "lng": -4.7475819,
+          "km": 8.3,
+          "driveMin": 17,
+          "driveKm": 12.5
+        },
+        {
+          "name": "Escuela Infantil Los Pitufos II",
+          "lat": 36.7440384,
+          "lng": -4.7230126,
+          "km": 10,
+          "driveMin": 20,
+          "driveKm": 13.6
+        }
+      ],
       "school": [
         {
           "name": "(unnamed)",
