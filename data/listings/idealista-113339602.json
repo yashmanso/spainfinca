@@ -109,7 +109,116 @@
   ],
   "addedAt": "2026-12-19T16:45:08.203Z",
   "updatedAt": "2026-12-19T16:45:08.203Z",
-  "nearby": null,
+  "nearby": {
+    "computedAt": "2026-12-19T16:45:08.728Z",
+    "from": "approximate",
+    "places": {
+      "supermarket": [
+        {
+          "name": "Suma",
+          "lat": 36.7226925,
+          "lng": -3.359947,
+          "km": 1.3,
+          "driveMin": 5,
+          "driveKm": 1.9
+        },
+        {
+          "name": "Dia",
+          "lat": 36.7223592,
+          "lng": -3.3633031,
+          "km": 1.6,
+          "driveMin": 4,
+          "driveKm": 3
+        },
+        {
+          "name": "(unnamed)",
+          "lat": 36.7437211,
+          "lng": -3.3895269,
+          "km": 3.8,
+          "driveMin": 13,
+          "driveKm": 8.6
+        }
+      ],
+      "kindergarten": [
+        {
+          "name": "(unnamed)",
+          "lat": 36.7264595,
+          "lng": -3.3536712,
+          "km": 0.6,
+          "driveMin": 3,
+          "driveKm": 1.1
+        },
+        {
+          "name": "Centro de Educación Infantil La Cigüeña",
+          "lat": 36.7434697,
+          "lng": -3.5129753,
+          "km": 14.6,
+          "driveMin": 20,
+          "driveKm": 22.4
+        }
+      ],
+      "school": [
+        {
+          "name": "Instituto de Educación Secundaria Sayena",
+          "lat": 36.7240859,
+          "lng": -3.3676157,
+          "km": 1.8,
+          "driveMin": 5,
+          "driveKm": 3.1
+        },
+        {
+          "name": "Colegio de Educación Infantil y Primaria Virgen del Carmen",
+          "lat": 36.7239406,
+          "lng": -3.3680012,
+          "km": 1.8,
+          "driveMin": 5,
+          "driveKm": 3.1
+        },
+        {
+          "name": "Aulatorio Infantil C.E.I.P. Virgen del Carmen",
+          "lat": 36.724488,
+          "lng": -3.3689124,
+          "km": 1.8,
+          "driveMin": 5,
+          "driveKm": 3.2
+        }
+      ],
+      "internationalSchool": [
+        {
+          "name": "Colegio Internacional de Granada",
+          "lat": 37.0567763,
+          "lng": -3.6445998,
+          "km": 44.7,
+          "driveMin": 50,
+          "driveKm": 66.6
+        },
+        {
+          "name": "Colegio Diocesano Internacional Virgen de Gracia",
+          "lat": 37.1727916,
+          "lng": -3.6058059,
+          "km": 54.1,
+          "driveMin": 62,
+          "driveKm": 81
+        },
+        {
+          "name": "Saint's George’s British School of Almeria",
+          "lat": 36.7714381,
+          "lng": -2.6067376,
+          "km": 66.4,
+          "driveMin": 60,
+          "driveKm": 76.1
+        },
+        {
+          "name": "Agora Granada College International School",
+          "lat": 37.2882419,
+          "lng": -3.6788892,
+          "km": 68.5,
+          "driveMin": 75,
+          "driveKm": 98.7
+        }
+      ]
+    }
+  },
   "history": [
     {
       "date": "2026-12-19T16:45:08.203Z",
