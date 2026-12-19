@@ -1,5 +1,5 @@
 "use client";
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { Bar, BarChart, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
 import { AlertTriangle, CheckCircle2, CircleAlert, ExternalLink, OctagonAlert } from "lucide-react";
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
@@ -169,6 +169,15 @@ const CALENDAR = [
 
 export default function GuidePage() {
   const { t, lang } = useLang();
+  // Links such as /guide?tab=rural (from the due-diligence checklist) open that tab.
+  const [tab, setTab] = useState("costs");
+  useEffect(() => {
+    const want = new URLSearchParams(window.location.search).get("tab");
+    if (want && ["costs", "process", "rural", "taxes", "moving", "renting"].includes(want)) {
+      const id = setTimeout(() => setTab(want), 0);
+      return () => clearTimeout(id);
+    }
+  }, []);
   return (
     <div className="space-y-4">
       <div>
@@ -198,7 +207,7 @@ export default function GuidePage() {
         ))}
       </div>
 
-      <Tabs defaultValue="costs">
+      <Tabs value={tab} onValueChange={(v) => setTab(String(v))}>
         <TabsList className="flex !h-auto w-full flex-wrap justify-start sm:w-fit">
           <TabsTrigger value="costs">{t({ en: "Buying costs", fa: "هزینه‌های خرید" })}</TabsTrigger>
           <TabsTrigger value="process">{t({ en: "Buying process", fa: "مراحل خرید" })}</TabsTrigger>

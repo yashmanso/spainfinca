@@ -5,7 +5,7 @@
 import type { Listing, Nearby, Place, PlaceCategory } from "@/lib/types";
 import { haversineKm } from "@/lib/parse/util";
 
-const UA = "spainfinca-personal-house-search/0.1";
+export const UA = "spainfinca-personal-house-search/0.1";
 /**
  * Public Overpass servers, tried in order (decision D016). overpass-api.de is the main one.
  * maps.mail.ru is a full worldwide mirror. The last two were returning "database missing" errors in December 2026
@@ -102,7 +102,7 @@ export function readOverpassAnswer(body: string): OsmElement[] {
 const hostOf = (u: string) => new URL(u).hostname;
 const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
 
-async function overpass(q: string): Promise<OsmElement[]> {
+export async function overpass(q: string): Promise<OsmElement[]> {
   const problems: string[] = [];
   for (const url of OVERPASS) {
     // The main server limits how often one computer may ask. On "busy" (429/504) it is worth one more try after a pause.

@@ -4,7 +4,7 @@ import dynamic from "next/dynamic";
 import { LLink as Link } from "@/components/layout/llink";
 import { useLang } from "@/lib/i18n";
 import { useRouter, useSearchParams } from "next/navigation";
-import { ArrowLeft, Baby, DownloadCloud, ExternalLink, GraduationCap, Globe2, Loader2, RefreshCw, ShoppingCart, Star, Trash2 } from "lucide-react";
+import { ArrowLeft, Baby, DownloadCloud, ExternalLink, Printer, GraduationCap, Globe2, Loader2, RefreshCw, ShoppingCart, Star, Trash2 } from "lucide-react";
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -16,6 +16,10 @@ import { daysAgo, eur, eurSmall, land, m2, num, photoSrc, PRECISION_LABEL, price
 import { cn } from "@/lib/utils";
 import { READ_ONLY } from "@/lib/read-only";
 import { PriceCard } from "@/components/listings/price-card";
+import { DueDiligence } from "@/components/listings/due-diligence";
+import { TrueCost } from "@/components/listings/true-cost";
+import { PlaceAndClimate } from "@/components/listings/place-and-climate";
+import { Visits } from "@/components/listings/visits";
 import { useVerdictColor } from "@/lib/use-verdict-color";
 
 const ListingMap = dynamic(() => import("@/components/listings/listing-map"), { ssr: false });
@@ -106,6 +110,15 @@ export default function ListingPage({ params }: PageProps<"/listing/[id]">) {
     }
   }, [l, runNearby]);
 
+  // Travel, terrain and climate are looked up once, the first time you open a house that has none (decision D028).
+  const extrasRan = useRef(false);
+  useEffect(() => {
+    if (!READ_ONLY && l && !l.travel && !l.climate && l.location.lat !== null && !extrasRan.current) {
+      extrasRan.current = true;
+      void fetch(`/api/listings/${l.id}/extras`, { method: "POST" }).then(() => load().then(() => notifyDataChanged()));
+    }
+  }, [l, load]);
+
   /** The Update button: live page if the site allows it, otherwise the saved copy read again (decision D016). */
   async function update() {
     setUpdating(true);
@@ -165,6 +178,9 @@ export default function ListingPage({ params }: PageProps<"/listing/[id]">) {
         <div className="flex flex-wrap gap-2">
           <Button variant="outline" size="sm" nativeButton={false} render={<a href={l.url} target="_blank" rel="noreferrer" />}>
             <ExternalLink /> {t({ en: "Open on", fa: "باز کردن در" })} {l.source}
+          </Button>
+          <Button variant="outline" size="sm" nativeButton={false} render={<Link href={`/listing/${l.id}/print`} />}>
+            <Printer /> {t({ en: "Print / PDF", fa: "چاپ / PDF" })}
           </Button>
           {!READ_ONLY && (
             <Button size="sm" onClick={update} disabled={updating}>
@@ -242,6 +258,7 @@ export default function ListingPage({ params }: PageProps<"/listing/[id]">) {
             </CardContent>
           </Card>
 
+
           <Card>
             <CardHeader>
               <CardTitle>{t({ en: "Your assessment", fa: "ارزیابی شما" })}</CardTitle>
@@ -272,6 +289,9 @@ export default function ListingPage({ params }: PageProps<"/listing/[id]">) {
             </CardContent>
           </Card>
 
+          <TrueCost l={l} patch={patch} />
+          <DueDiligence l={l} patch={patch} />
+
           {l.features.length > 0 && (
             <Card>
               <CardHeader>
@@ -299,6 +319,8 @@ export default function ListingPage({ params }: PageProps<"/listing/[id]">) {
 
         <div className="space-y-4">
           <PriceCard l={l} />
+          <PlaceAndClimate l={l} reload={load} />
+          <Visits l={l} patch={patch} />
           <Card>
             <CardHeader>
               <CardTitle>{t({ en: "Location", fa: "موقعیت" })}</CardTitle>

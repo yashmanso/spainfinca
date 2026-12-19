@@ -4,6 +4,7 @@
  */
 import type { Listing, PlaceCategory } from "@/lib/types";
 import { eur, eurSmall, land, m2, pricePerLandM2, pricePerM2 } from "@/lib/format";
+import { trueCost } from "@/lib/costs";
 
 export type L = { en: string; fa: string };
 
@@ -21,6 +22,14 @@ export const nearest = (l: Listing, c: PlaceCategory) => l.nearby?.places[c]?.[0
 const drive = (c: PlaceCategory) => (l: Listing) => nearest(l, c)?.driveMin ?? null;
 const minutes = (n: number) => `${n} min`;
 
+/** Driving minutes to a travel item (hospital, beach) or to the nearest of the airports (decision D028). */
+export const travelMin = (l: Listing, which: "hospital" | "beach" | "airport") => {
+  const items = l.travel?.items ?? [];
+  if (which !== "airport") return items.find((i) => i.id === which)?.driveMin ?? null;
+  const air = items.filter((i) => !["hospital", "beach"].includes(i.id) && i.driveMin !== null).map((i) => i.driveMin!);
+  return air.length ? Math.min(...air) : null;
+};
+
 export const MEASURES: Measure[] = [
   { id: "price", label: { en: "Price", fa: "قیمت" }, value: (l) => l.facts.price, format: (n) => eur(n), better: "lower" },
   { id: "ppm", label: { en: "€/m² built", fa: "€/m² زیربنا" }, value: pricePerM2, format: (n) => eur(n), better: "lower" },
@@ -31,6 +40,10 @@ export const MEASURES: Measure[] = [
   { id: "kinder", label: { en: "Kindergarten (drive)", fa: "مهدکودک (رانندگی)" }, value: drive("kindergarten"), format: minutes, better: "lower" },
   { id: "school", label: { en: "School (drive)", fa: "مدرسه (رانندگی)" }, value: drive("school"), format: minutes, better: "lower" },
   { id: "intl", label: { en: "International school (drive)", fa: "مدرسهٔ بین‌المللی (رانندگی)" }, value: drive("internationalSchool"), format: minutes, better: "lower" },
+  { id: "hospital", label: { en: "Hospital (drive)", fa: "بیمارستان (رانندگی)" }, value: (l) => travelMin(l, "hospital"), format: minutes, better: "lower" },
+  { id: "airport", label: { en: "Nearest airport (drive)", fa: "نزدیک‌ترین فرودگاه (رانندگی)" }, value: (l) => travelMin(l, "airport"), format: minutes, better: "lower" },
+  { id: "beach", label: { en: "Beach (drive)", fa: "ساحل (رانندگی)" }, value: (l) => travelMin(l, "beach"), format: minutes, better: "lower" },
+  { id: "cost10", label: { en: "10-year cost", fa: "هزینهٔ 10 ساله" }, value: (l) => trueCost(l)?.tenYears ?? null, format: (n) => eur(n), better: "lower" },
 ];
 
 /** Houses ranked best first for a measure. Houses without a value go last. */

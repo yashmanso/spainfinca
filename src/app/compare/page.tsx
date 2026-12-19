@@ -6,7 +6,9 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { ValueMap } from "@/components/compare/value-map";
 import { Ranking } from "@/components/compare/ranking";
-import { nearest } from "@/components/compare/measures";
+import { nearest, travelMin } from "@/components/compare/measures";
+import { trueCost } from "@/lib/costs";
+import { summarise } from "@/data/checklist";
 import { useListings } from "@/lib/use-listings";
 import { useLang } from "@/lib/i18n";
 import { useVerdictColor } from "@/lib/use-verdict-color";
@@ -16,6 +18,8 @@ import { cn } from "@/lib/utils";
 
 type L = { en: string; fa: string };
 type Col = { id: string; label: L; value: (l: Listing) => number | null; show: (l: Listing) => React.ReactNode };
+
+const mins = (m: number | null) => (m === null ? "–" : `${m}′`);
 
 /** Driving minutes when known (what you will live with), else straight-line km. */
 const near = (c: PlaceCategory) => (l: Listing) => {
@@ -39,6 +43,27 @@ const COLS: Col[] = [
   { id: "kinder", label: { en: "Kindergarten", fa: "مهدکودک" }, value: nearValue("kindergarten"), show: near("kindergarten") },
   { id: "school", label: { en: "School", fa: "مدرسه" }, value: nearValue("school"), show: near("school") },
   { id: "intl", label: { en: "Intl school", fa: "مدرسهٔ بین‌المللی" }, value: nearValue("internationalSchool"), show: near("internationalSchool") },
+  { id: "hospital", label: { en: "Hospital", fa: "بیمارستان" }, value: (l) => travelMin(l, "hospital"), show: (l) => mins(travelMin(l, "hospital")) },
+  { id: "airport", label: { en: "Airport", fa: "فرودگاه" }, value: (l) => travelMin(l, "airport"), show: (l) => mins(travelMin(l, "airport")) },
+  { id: "cost10", label: { en: "10-year cost", fa: "هزینهٔ 10 ساله" }, value: (l) => trueCost(l)?.tenYears ?? null, show: (l) => eur(trueCost(l)?.tenYears ?? null) },
+  {
+    id: "checks",
+    label: { en: "Checks", fa: "بررسی‌ها" },
+    // Problems sort first (they matter most), then how much is still unchecked.
+    value: (l) => {
+      const s = summarise(l);
+      return -(s.problems * 100 + s.done);
+    },
+    show: (l) => {
+      const s = summarise(l);
+      return (
+        <span>
+          {s.done}/{s.total}
+          {s.problems > 0 && <span className="ms-1 font-medium text-red-500">⚠ {s.problems}</span>}
+        </span>
+      );
+    },
+  },
   { id: "rating", label: { en: "Rating", fa: "امتیاز" }, value: (l) => l.rating, show: (l) => (l.rating ? "★".repeat(l.rating) : "–") },
 ];
 const VERDICT_COL: Col = { id: "verdict", label: { en: "Verdict", fa: "نظر شما" }, value: (l) => VERDICT_RANK[l.verdict], show: () => null };

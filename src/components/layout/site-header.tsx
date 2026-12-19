@@ -14,6 +14,7 @@ const ALL_TABS = [
   { href: "/", label: { en: "Map", fa: "نقشه" } },
   { href: "/compare", label: { en: "Compare", fa: "مقایسه" } },
   { href: "/prices", label: { en: "Prices", fa: "قیمت‌ها" } },
+  { href: "/visits", label: { en: "Visits", fa: "بازدیدها" } },
   { href: "/import", label: { en: "Add listing" }, localOnly: true },
   { href: "/guide", label: { en: "Laws & taxes", fa: "قوانین و مالیات" } },
   { href: "/decisions", label: { en: "Decisions" }, localOnly: true },
@@ -31,7 +32,7 @@ export function SiteHeader() {
   const active = (href: string) => (href === "/" ? pathname === "/" || pathname.startsWith("/listing") : pathname.startsWith(href));
 
   return (
-    <header className="sticky top-0 z-[1100] border-b bg-background/90 backdrop-blur">
+    <header className="sticky top-0 z-[1100] border-b bg-background/90 backdrop-blur print:hidden">
       <div className="mx-auto flex max-w-7xl flex-wrap items-center gap-x-4 gap-y-1 px-4 py-2 lg:h-14 lg:flex-nowrap lg:py-0">
         <LLink href="/" className="font-semibold tracking-tight whitespace-nowrap" dir="ltr">
           Spain Finca Finder

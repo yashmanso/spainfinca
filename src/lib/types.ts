@@ -99,6 +99,81 @@ export interface Listing {
   notes: string;
   verdict: Verdict;
   rating: number | null;
+  /** Your due-diligence checks, by item id (decision D028). Optional because older files lack it. */
+  checklist?: Record<string, CheckEntry>;
+  /** Your own cost inputs for the true cost (decision D028). */
+  costs?: CostInputs;
+  /** Driving times to hospitals, beaches and airports (decision D028). */
+  travel?: Travel | null;
+  /** Elevation, slope and which way the land faces (decision D028). */
+  terrain?: Terrain | null;
+  /** Weather of recent years at the house (decision D028). */
+  climate?: Climate | null;
+  /** Your visits: date and impressions (decision D028). */
+  visits?: VisitEntry[];
+}
+
+export type CheckStatus = "todo" | "ok" | "problem" | "na";
+export interface CheckEntry {
+  status: CheckStatus;
+  note: string;
+  /** Date you checked it, YYYY-MM-DD. */
+  date: string | null;
+}
+
+export interface CostInputs {
+  /** Renovation you expect to spend, €. */
+  renovation: number | null;
+  /** Yearly property tax (IBI), € per year. Null means the typical value from the guide. */
+  ibi: number | null;
+  /** Yearly home insurance, €. Null means typical. */
+  insurance: number | null;
+  /** Yearly maintenance, €. Null means 1% of the price. */
+  maintenance: number | null;
+}
+
+export interface TravelItem {
+  id: string;
+  label: { en: string; fa: string };
+  name: string;
+  km: number;
+  driveMin: number | null;
+}
+export interface Travel {
+  computedAt: string;
+  items: TravelItem[];
+  error?: string;
+}
+
+export interface Terrain {
+  computedAt: string;
+  elevation: number;
+  /** Average slope around the point, in percent. */
+  slopePct: number;
+  /** Which way the ground faces: N, NE, E, SE, S, SW, W, NW, or "flat". */
+  aspect: string;
+  /** Precision of the point it was measured at. */
+  from: LocationPrecision;
+}
+
+export interface Climate {
+  computedAt: string;
+  /** Years the averages cover, for example "2023–2025". */
+  period: string;
+  source: string;
+  julyMax: number;
+  januaryMin: number;
+  hotDays: number;
+  frostDays: number;
+  rainMm: number;
+  sunHours: number;
+  /** Average monthly high and low, January first. */
+  monthly: Array<{ max: number; min: number; rain: number }>;
+}
+
+export interface VisitEntry {
+  date: string;
+  text: string;
 }
 
 /** What the parser returns before you review and save it. */

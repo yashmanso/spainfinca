@@ -72,6 +72,11 @@
       "id": "P11",
       "name": "Compare redesign, verdict colours, nearby on cards, refresh all",
       "status": "done"
+    },
+    {
+      "id": "P12",
+      "name": "Due diligence, true cost, travel, visits, climate, PDF",
+      "status": "done"
     }
   ],
   "steps": [
@@ -333,6 +338,34 @@
       "tokens": 10000,
       "kind": "estimate",
       "decision": "D027"
+    },
+    {
+      "phase": "P12",
+      "action": "Asked 3 checklist questions; checked free services (Open-Meteo archive quota used up, historical forecasts work)",
+      "tokens": 15000,
+      "kind": "estimate",
+      "decision": "D028"
+    },
+    {
+      "phase": "P12",
+      "action": "Built checklist data, true cost, travel/terrain/climate lookups, trip planner with tests (72 tests)",
+      "tokens": 70000,
+      "kind": "estimate",
+      "decision": "D028"
+    },
+    {
+      "phase": "P12",
+      "action": "Built listing cards, visit planner page, print page, Compare columns; tested pages, PDF fits one A4",
+      "tokens": 60000,
+      "kind": "estimate",
+      "decision": "D028"
+    },
+    {
+      "phase": "P12",
+      "action": "Looked up travel, terrain and climate for all 25 houses",
+      "tokens": 10000,
+      "kind": "estimate",
+      "decision": "D028"
     }
   ]
 }

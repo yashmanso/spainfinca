@@ -18,8 +18,16 @@ export async function PATCH(req: Request, ctx: RouteContext<"/api/listings/[id]"
   if (!validId(id)) return Response.json({ error: "Invalid id" }, { status: 400 });
   const l = await getListing(id);
   if (!l) return Response.json({ error: "Not found" }, { status: 404 });
-  const body = (await req.json()) as Partial<Pick<Listing, "notes" | "verdict" | "rating" | "facts" | "location" | "title">>;
-  const next: Listing = { ...l, updatedAt: new Date().toISOString() };
+  const body = (await req.json()) as Partial<Pick<Listing, "notes" | "verdict" | "rating" | "facts" | "location" | "title" | "checklist" | "costs" | "visits">>;
+  // updatedAt means "last compared with the listing site" (it drives the 30-day reminder), so only fact edits move it.
+  const now = new Date().toISOString();
+  const next: Listing = { ...l, updatedAt: body.facts || body.location || body.title ? now : l.updatedAt };
+  if (body.checklist) next.checklist = { ...(l.checklist ?? {}), ...body.checklist };
+  if (body.costs) {
+    const empty = { renovation: null, ibi: null, insurance: null, maintenance: null };
+    next.costs = Object.assign(empty, l.costs, body.costs);
+  }
+  if (body.visits) next.visits = body.visits.filter((v) => v && typeof v.date === "string" && typeof v.text === "string").slice(0, 200);
   if (body.notes !== undefined) next.notes = String(body.notes);
   if (body.verdict) next.verdict = body.verdict;
   if (body.rating !== undefined) next.rating = body.rating;
@@ -33,7 +41,7 @@ export async function PATCH(req: Request, ctx: RouteContext<"/api/listings/[id]"
   for (const k of ["facts", "location", "title"] as const) {
     if (body[k] !== undefined && JSON.stringify(l[k]) !== JSON.stringify(next[k])) changes[k] = [l[k], next[k]];
   }
-  if (Object.keys(changes).length) next.history = [...l.history, { date: next.updatedAt, kind: "edited", changes }];
+  if (Object.keys(changes).length) next.history = [...l.history, { date: now, kind: "edited", changes }];
   await writeListing(next);
   return Response.json(next);
 }

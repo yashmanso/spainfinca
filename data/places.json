@@ -1,0 +1,8 @@
+{
+  "note": "Fixed places the app measures driving time to from every house (decision D028). Add your own with a name and coordinates.",
+  "places": [
+    { "id": "agp", "label": { "en": "Málaga airport", "fa": "فرودگاه مالاگا" }, "lat": 36.6749, "lng": -4.4991 },
+    { "id": "grx", "label": { "en": "Granada airport", "fa": "فرودگاه گرانادا" }, "lat": 37.1887, "lng": -3.7773 },
+    { "id": "lei", "label": { "en": "Almería airport", "fa": "فرودگاه آلمریا" }, "lat": 36.8439, "lng": -2.3701 }
+  ]
+}

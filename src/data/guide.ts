@@ -29,6 +29,7 @@ const S = {
   taxdownItp: { label: "TaxDown: ITP en Andalucía", url: "https://taxdown.es/informacion-impuestos/itp-andalucia" },
   interforo: { label: "Interforo Abogados: impuestos compra vivienda Andalucía 2026", url: "https://interforoabogados.com/contenido-legal/impuestos-compra-vivienda-andalucia-2026/" },
   juntaTramites: { label: "Junta de Andalucía: trámites de compraventa (PDF)", url: "https://www.juntadeandalucia.es/sites/default/files/inline-files/2023/06/Trámites compraventa 14-06-23.pdf" },
+  idealistaOngoing: { label: "idealista: the real and ongoing costs when buying property in Spain (2026)", url: "https://www.idealista.com/en/news/financial-advice-in-spain/2026/05/07/896032-the-real-and-ongoing-costs-when-buying-property-in-spain" },
   idealistaCosts: { label: "idealista: costs and taxes of buying a home in Spain (2026)", url: "https://www.idealista.com/en/news/financial-advice-in-spain/2026/01/12/7875-the-costs-and-taxes-associated-with-buying-a-home-in-spain" },
   costaluzCosts: { label: "Costa Luz Lawyers: purchase costs 2026", url: "https://www.costaluzlawyers.com/spanish-property-purchase-costs-2026-notary-tax-lawyer-fees/" },
   aeatSavings: { label: "Agencia Tributaria: taxation of the savings base", url: "https://sede.agenciatributaria.gob.es/Sede/en_gb/ayuda/manuales-videos-folletos/manuales-ayuda-presentacion/irpf-2025/8-cumplimentacion-irpf/8_4-cuota-integra/8_4_4-gravamen-base-liquidable-ahorro.html" },
@@ -91,6 +92,17 @@ export const RATES = {
   registry: { value: 550, status: "estimate", note: { en: "Land registry (Registro de la Propiedad). Roughly €400 to €700.", fa: "ثبت املاک (Registro de la Propiedad). حدود 400 تا 700 یورو." }, sources: [S.idealistaCosts, S.costaluzCosts], checked: D },
   gestoria: { value: 400, status: "estimate", note: { en: "Gestoría that files the taxes and registers the deed. Often included in the lawyer's fee.", fa: "گستوریا (Gestoría) اظهارنامه‌های مالیاتی را ثبت می‌کند و سند را به ثبت می‌رساند. اغلب در دستمزد وکیل گنجانده شده است." }, sources: [S.idealistaCosts], checked: D },
   survey: { value: 1200, status: "estimate", note: { en: "For a finca: a building survey plus a topographic survey of the boundaries (often €600 to €2,000). Strongly advised, because registry, cadastre and reality often disagree on rural land.", fa: "برای فینکا: بازرسی فنی ساختمان و نقشه‌برداری مرزهای زمین (اغلب 600 تا 2,000 یورو). به‌شدت توصیه می‌شود، چون در زمین روستایی ثبت، کاداستر و واقعیت اغلب با هم نمی‌خوانند." }, sources: [S.costaluzCosts], checked: D },
+} satisfies Record<string, Rate>;
+
+/**
+ * Typical yearly costs of owning a rural house, used by the true-cost calculation (decision D028).
+ * All are estimates you can replace per house with your own figures.
+ */
+export const YEARLY = {
+  ibi: { value: 400, status: "estimate", note: { en: "Property tax (IBI). Rural receipts are often a few hundred euros a year. Ask the seller for the last receipt.", fa: "مالیات ملک (IBI). قبض‌های روستایی اغلب چند صد یورو در سال است. آخرین رسید را از فروشنده بخواهید." }, sources: [S.idealistaOngoing], checked: D },
+  basura: { value: 120, status: "estimate", note: { en: "Waste collection (basura), roughly €50 to €200 a year.", fa: "جمع‌آوری زباله (basura)، حدود 50 تا 200 یورو در سال." }, sources: [S.idealistaOngoing], checked: D },
+  insurance: { value: 350, status: "estimate", note: { en: "Home insurance for a detached rural house.", fa: "بیمهٔ خانهٔ مستقل روستایی." }, sources: [S.idealistaOngoing], checked: D },
+  maintenance: { value: 0.01, status: "estimate", note: { en: "Maintenance, a common rule of thumb of 1% of the price a year (more for old cortijos, pools and long tracks).", fa: "نگهداری، قاعدهٔ رایج 1% قیمت در سال (برای کورتیخوی قدیمی، استخر و راه طولانی بیشتر)." }, sources: [S.idealistaOngoing], checked: D },
 } satisfies Record<string, Rate>;
 
 export interface CostLine {

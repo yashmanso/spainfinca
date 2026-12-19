@@ -161,3 +161,20 @@
   background: var(--muted);
   font-family: inherit;
 }
+
+/* One-page print of a house (decision D028): A4, white paper, no app chrome. */
+@media print {
+  @page {
+    size: A4;
+    margin: 12mm;
+  }
+  html,
+  body {
+    background: #fff !important;
+    color: #000 !important;
+  }
+  main {
+    padding: 0 !important;
+    max-width: none !important;
+  }
+}
