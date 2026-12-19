@@ -107,7 +107,132 @@
   ],
   "addedAt": "2026-12-19T16:05:35.152Z",
   "updatedAt": "2026-12-19T16:05:39.115Z",
-  "nearby": null,
+  "nearby": {
+    "computedAt": "2026-12-19T16:05:35.727Z",
+    "from": "exact",
+    "places": {
+      "supermarket": [
+        {
+          "name": "Lidl",
+          "lat": 36.7549159,
+          "lng": -3.8853403,
+          "km": 1.5,
+          "driveMin": 6,
+          "driveKm": 2.3
+        },
+        {
+          "name": "Supermercado ALDI",
+          "lat": 36.7539083,
+          "lng": -3.8843604,
+          "km": 1.6,
+          "driveMin": 6,
+          "driveKm": 2.4
+        },
+        {
+          "name": "(unnamed)",
+          "lat": 36.7481576,
+          "lng": -3.8836943,
+          "km": 2.1,
+          "driveMin": 7,
+          "driveKm": 3.3
+        }
+      ],
+      "kindergarten": [
+        {
+          "name": "Pequenecos II",
+          "lat": 36.7446847,
+          "lng": -3.8849561,
+          "km": 2.3,
+          "driveMin": 9,
+          "driveKm": 4.1
+        },
+        {
+          "name": "Estudio de Pintura Infantil",
+          "lat": 36.7491435,
+          "lng": -3.8786339,
+          "km": 2.3,
+          "driveMin": 8,
+          "driveKm": 3.7
+        },
+        {
+          "name": "Dinopark",
+          "lat": 36.7438096,
+          "lng": -3.8830369,
+          "km": 2.5,
+          "driveMin": 10,
+          "driveKm": 4.3
+        }
+      ],
+      "school": [
+        {
+          "name": "Instituto El Chaparil",
+          "lat": 36.7454191,
+          "lng": -3.8852307,
+          "km": 2.2,
+          "driveMin": 9,
+          "driveKm": 4.1
+        },
+        {
+          "name": "Colegio Juan Herrera",
+          "lat": 36.7458033,
+          "lng": -3.884412,
+          "km": 2.2,
+          "driveMin": 9,
+          "driveKm": 3.8
+        },
+        {
+          "name": "Instituto de Educación Secundaria Sierra Almijara",
+          "lat": 36.7544355,
+          "lng": -3.8755841,
+          "km": 2.3,
+          "driveMin": 9,
+          "driveKm": 4.1
+        }
+      ],
+      "internationalSchool": [
+        {
+          "name": "Colegio Internacional de Granada",
+          "lat": 37.0567763,
+          "lng": -3.6445998,
+          "km": 39.9,
+          "driveMin": 62,
+          "driveKm": 80.7
+        },
+        {
+          "name": "The British School of Málaga",
+          "lat": 36.7387753,
+          "lng": -4.3814514,
+          "km": 43,
+          "driveMin": 46,
+          "driveKm": 51.9
+        },
+        {
+          "name": "Liceo Francés Internacional de Málaga",
+          "lat": 36.7296507,
+          "lng": -4.382672,
+          "km": 43.2,
+          "driveMin": 46,
+          "driveKm": 52.1
+        },
+        {
+          "name": "Colegio Diocesano Internacional Virgen de Gracia",
+          "lat": 37.1727916,
+          "lng": -3.6058059,
+          "km": 52.7,
+          "driveMin": 74,
+          "driveKm": 95
+        },
+        {
+          "name": "Kings English",
+          "lat": 36.615787,
+          "lng": -4.5105799,
+          "km": 56.8,
+          "driveMin": 64,
+          "driveKm": 76.2
+        }
+      ]
+    }
+  },
   "history": [
     {
       "date": "2026-12-19T16:05:35.152Z",
