@@ -1,22 +1,31 @@
 "use client";
 import { useMemo, useState } from "react";
-import { LLink as Link } from "@/components/layout/llink";
-import { useLang } from "@/lib/i18n";
-import { CartesianGrid, Cell, ResponsiveContainer, Scatter, ScatterChart, Tooltip, XAxis, YAxis, ZAxis } from "recharts";
 import { ArrowUpDown } from "lucide-react";
+import { LLink as Link } from "@/components/layout/llink";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
+import { ValueMap } from "@/components/compare/value-map";
+import { Ranking } from "@/components/compare/ranking";
+import { nearest } from "@/components/compare/measures";
 import { useListings } from "@/lib/use-listings";
-import { eur, eurSmall, land, m2, photoSrc, pricePerLandM2, pricePerM2, verdictOf } from "@/lib/format";
-import type { Listing, PlaceCategory } from "@/lib/types";
+import { useLang } from "@/lib/i18n";
+import { useVerdictColor } from "@/lib/use-verdict-color";
+import { eur, eurSmall, land, m2, photoSrc, pricePerLandM2, pricePerM2, shortTown, VERDICT_RANK, VERDICTS, verdictOf } from "@/lib/format";
+import type { Listing, PlaceCategory, Verdict } from "@/lib/types";
+import { cn } from "@/lib/utils";
 
-const nearest = (l: Listing, c: PlaceCategory) => l.nearby?.places[c]?.[0] ?? null;
+type L = { en: string; fa: string };
+type Col = { id: string; label: L; value: (l: Listing) => number | null; show: (l: Listing) => React.ReactNode };
 
-type Col = { id: string; label: { en: string; fa: string }; value: (l: Listing) => number | null; show: (l: Listing) => React.ReactNode };
-
+/** Driving minutes when known (what you will live with), else straight-line km. */
 const near = (c: PlaceCategory) => (l: Listing) => {
   const p = nearest(l, c);
-  return p ? `${p.km} km${p.driveMin !== null ? ` / ${p.driveMin}′` : ""}` : l.nearby ? "✕" : "–";
+  return p ? (p.driveMin !== null ? `${p.driveMin}′ · ${p.km} km` : `${p.km} km`) : l.nearby ? "✕" : "–";
+};
+const nearValue = (c: PlaceCategory) => (l: Listing) => {
+  const p = nearest(l, c);
+  // Sorting uses driving minutes only. Mixing minutes and km would make the order meaningless.
+  return p?.driveMin ?? null;
 };
 
 const COLS: Col[] = [
@@ -26,94 +35,110 @@ const COLS: Col[] = [
   { id: "ppm", label: { en: "€/m² built", fa: "€/m² زیربنا" }, value: pricePerM2, show: (l) => eur(pricePerM2(l)) },
   { id: "ppl", label: { en: "€/m² land", fa: "€/m² زمین" }, value: pricePerLandM2, show: (l) => eurSmall(pricePerLandM2(l)) },
   { id: "beds", label: { en: "Beds", fa: "خواب" }, value: (l) => l.facts.bedrooms, show: (l) => l.facts.bedrooms ?? "–" },
-  { id: "super", label: { en: "Supermarket", fa: "سوپرمارکت" }, value: (l) => nearest(l, "supermarket")?.km ?? null, show: near("supermarket") },
-  { id: "kinder", label: { en: "Kindergarten", fa: "مهدکودک" }, value: (l) => nearest(l, "kindergarten")?.km ?? null, show: near("kindergarten") },
-  { id: "school", label: { en: "School", fa: "مدرسه" }, value: (l) => nearest(l, "school")?.km ?? null, show: near("school") },
-  { id: "intl", label: { en: "Intl school", fa: "مدرسهٔ بین‌المللی" }, value: (l) => nearest(l, "internationalSchool")?.km ?? null, show: near("internationalSchool") },
+  { id: "super", label: { en: "Supermarket", fa: "سوپرمارکت" }, value: nearValue("supermarket"), show: near("supermarket") },
+  { id: "kinder", label: { en: "Kindergarten", fa: "مهدکودک" }, value: nearValue("kindergarten"), show: near("kindergarten") },
+  { id: "school", label: { en: "School", fa: "مدرسه" }, value: nearValue("school"), show: near("school") },
+  { id: "intl", label: { en: "Intl school", fa: "مدرسهٔ بین‌المللی" }, value: nearValue("internationalSchool"), show: near("internationalSchool") },
   { id: "rating", label: { en: "Rating", fa: "امتیاز" }, value: (l) => l.rating, show: (l) => (l.rating ? "★".repeat(l.rating) : "–") },
 ];
+const VERDICT_COL: Col = { id: "verdict", label: { en: "Verdict", fa: "نظر شما" }, value: (l) => VERDICT_RANK[l.verdict], show: () => null };
 
 export default function ComparePage() {
   const { listings } = useListings();
   const { t } = useLang();
-  const [sort, setSort] = useState<{ id: string; dir: 1 | -1 }>({ id: "price", dir: 1 });
-  const [showRejected, setShowRejected] = useState(false);
+  const color = useVerdictColor();
+  const [sort, setSort] = useState<{ id: string; dir: 1 | -1 }>({ id: "verdict", dir: 1 });
+  const [hidden, setHidden] = useState<Verdict[]>(["rejected"]);
 
+  // One filter row scopes both charts and the table, so they always show the same houses.
+  const shown = useMemo(() => (listings ?? []).filter((l) => !hidden.includes(l.verdict)), [listings, hidden]);
   const rows = useMemo(() => {
-    const col = COLS.find((c) => c.id === sort.id) ?? COLS[0];
-    return (listings ?? [])
-      .filter((l) => showRejected || l.verdict !== "rejected")
-      .sort((a, b) => {
-        const x = col.value(a);
-        const y = col.value(b);
-        if (x === null) return 1;
-        if (y === null) return -1;
-        return (x - y) * sort.dir;
-      });
-  }, [listings, sort, showRejected]);
+    const col = [VERDICT_COL, ...COLS].find((c) => c.id === sort.id) ?? COLS[0];
+    return [...shown].sort((a, b) => {
+      const x = col.value(a);
+      const y = col.value(b);
+      if (x === null) return 1;
+      if (y === null) return -1;
+      return (x - y) * sort.dir || (a.facts.price ?? 0) - (b.facts.price ?? 0);
+    });
+  }, [shown, sort]);
 
-  const points = rows
-    .filter((l) => l.facts.price && l.facts.plotArea)
-    .map((l) => ({ x: l.facts.plotArea! / 10000, y: l.facts.price! / 1000, z: l.facts.builtArea ?? 100, name: l.title, fill: verdictOf(l.verdict).color }));
+  const toggle = (v: Verdict) => setHidden((h) => (h.includes(v) ? h.filter((x) => x !== v) : [...h, v]));
+  const head = (c: Col) => (
+    <TableHead key={c.id}>
+      <button className="inline-flex items-center gap-1" onClick={() => setSort((s) => ({ id: c.id, dir: s.id === c.id ? (s.dir === 1 ? -1 : 1) : 1 }))}>
+        {t(c.label)} <ArrowUpDown className="size-3 opacity-50" />
+      </button>
+    </TableHead>
+  );
 
   return (
     <div className="space-y-4">
       <div>
         <h1 className="text-2xl font-semibold tracking-tight">{t({ en: "Compare", fa: "مقایسه" })}</h1>
-        <p className="text-sm text-muted-foreground">{t({ en: "Click a column to sort. Distances show straight-line km / driving minutes to the nearest place.", fa: "برای مرتب‌سازی روی یک ستون بزنید. فاصله‌ها کیلومتر مستقیم / دقیقهٔ رانندگی تا نزدیک‌ترین مکان است." })}</p>
+        <p className="text-sm text-muted-foreground">
+          {t({
+            en: "Choose which verdicts to show. The charts and the table below follow the same choice.",
+            fa: "انتخاب کنید کدام نظرها نمایش داده شوند. نمودارها و جدول زیر از همین انتخاب پیروی می‌کنند.",
+          })}
+        </p>
       </div>
 
-      <Card>
-        <CardHeader>
-          <CardTitle>{t({ en: "Price against land", fa: "قیمت در برابر زمین" })}</CardTitle>
-          <CardDescription>{t({ en: "Each dot is a house, coloured by your verdict and sized by built area. Lower right means more land for less money.", fa: "هر نقطه یک خانه است، رنگ آن بر اساس نظر شما و اندازه‌اش بر اساس زیربناست. پایین و راست یعنی زمین بیشتر با پول کمتر." })}</CardDescription>
-        </CardHeader>
-        <CardContent className="h-72" dir="ltr">
-          {points.length ? (
-            <ResponsiveContainer>
-              <ScatterChart margin={{ top: 10, right: 20, bottom: 20, left: 10 }}>
-                <CartesianGrid strokeOpacity={0.15} />
-                <XAxis type="number" dataKey="x" name="Land" unit=" ha" tick={{ fontSize: 12 }} label={{ value: t({ en: "Land (ha)", fa: "زمین (هکتار)" }), position: "insideBottom", offset: -10, fontSize: 12 }} />
-                <YAxis type="number" dataKey="y" name="Price" unit="k€" tick={{ fontSize: 12 }} />
-                <ZAxis type="number" dataKey="z" range={[40, 400]} />
-                <Tooltip
-                  cursor={{ strokeDasharray: "3 3" }}
-                  content={({ payload }) =>
-                    payload?.[0] ? (
-                      <div className="rounded-md border bg-popover p-2 text-xs text-popover-foreground">
-                        <div className="font-medium">{payload[0].payload.name}</div>
-                        <div>
-                          {payload[0].payload.y}k € · {payload[0].payload.x} ha
-                        </div>
-                      </div>
-                    ) : null
-                  }
-                />
-                <Scatter data={points}>{points.map((p, i) => <Cell key={i} fill={p.fill} />)}</Scatter>
-              </ScatterChart>
-            </ResponsiveContainer>
-          ) : (
-            <p className="text-sm text-muted-foreground">{t({ en: "Needs listings with both a price and a land size.", fa: "به آگهی‌هایی با قیمت و اندازهٔ زمین نیاز دارد." })}</p>
-          )}
-        </CardContent>
-      </Card>
+      <div className="flex flex-wrap gap-1.5">
+        {VERDICTS.map((v) => {
+          const n = (listings ?? []).filter((l) => l.verdict === v.id).length;
+          return (
+            <button
+              key={v.id}
+              onClick={() => toggle(v.id)}
+              aria-pressed={!hidden.includes(v.id)}
+              className={cn("flex items-center gap-1.5 rounded-full border px-2.5 py-0.5 text-xs", hidden.includes(v.id) && "line-through opacity-40")}
+            >
+              <span className="size-2.5 rounded-full" style={{ backgroundColor: color(v.id) }} />
+              {t(v.label)} <span className="text-muted-foreground tabular-nums">{n}</span>
+            </button>
+          );
+        })}
+      </div>
 
-      <label className="flex items-center gap-2 text-sm">
-        <input type="checkbox" checked={showRejected} onChange={(e) => setShowRejected(e.target.checked)} /> {t({ en: "Show rejected houses", fa: "نمایش خانه‌های رد شده" })}
-      </label>
+      <div className="grid grid-cols-1 items-start gap-4 xl:grid-cols-2">
+        <Card>
+          <CardHeader>
+            <CardTitle>{t({ en: "Value map: price against land", fa: "نقشهٔ ارزش: قیمت در برابر زمین" })}</CardTitle>
+            <CardDescription>
+              {t({
+                en: "Each dot is a house in its verdict colour. Your shortlisted houses carry their town name. Bottom right gives the most land for the least money.",
+                fa: "هر نقطه یک خانه با رنگ نظر شماست. خانه‌های فهرست کوتاه شما نام شهرشان را دارند. پایین و راست یعنی بیشترین زمین با کمترین پول.",
+              })}
+            </CardDescription>
+          </CardHeader>
+          <CardContent>
+            <ValueMap list={shown} />
+          </CardContent>
+        </Card>
+        <Card>
+          <CardHeader>
+            <CardTitle>{t({ en: "Ranking", fa: "رتبه‌بندی" })}</CardTitle>
+            <CardDescription>
+              {t({
+                en: "Pick a measure. Every house becomes one bar, best first, so differences are easy to read.",
+                fa: "یک معیار انتخاب کنید. هر خانه یک میله می‌شود، بهترین اول، تا تفاوت‌ها آسان خوانده شوند.",
+              })}
+            </CardDescription>
+          </CardHeader>
+          <CardContent>
+            <Ranking list={shown} />
+          </CardContent>
+        </Card>
+      </div>
 
       <div className="overflow-x-auto rounded-lg border">
         <Table>
           <TableHeader>
             <TableRow>
               <TableHead>{t({ en: "House", fa: "خانه" })}</TableHead>
-              {COLS.map((c) => (
-                <TableHead key={c.id}>
-                  <button className="inline-flex items-center gap-1" onClick={() => setSort((s) => ({ id: c.id, dir: s.id === c.id ? (s.dir === 1 ? -1 : 1) : 1 }))}>
-                    {t(c.label)} <ArrowUpDown className="size-3 opacity-50" />
-                  </button>
-                </TableHead>
-              ))}
+              {head(VERDICT_COL)}
+              {COLS.map(head)}
             </TableRow>
           </TableHeader>
           <TableBody>
@@ -127,11 +152,14 @@ export default function ComparePage() {
                         // eslint-disable-next-line @next/next/no-img-element
                         <img src={photoSrc(p)} alt="" className="h-10 w-14 rounded object-cover" />
                       )}
-                      <span className="max-w-48 truncate">
-                        <span className="me-1 inline-block size-2 rounded-full" style={{ backgroundColor: verdictOf(l.verdict).color }} />
-                        {l.location.municipality ?? l.title}
-                      </span>
+                      <span className="max-w-48 truncate" title={l.location.municipality ?? l.title}>{shortTown(l)}</span>
                     </Link>
+                  </TableCell>
+                  <TableCell>
+                    {/* The verdict as a word on its colour, so it reads without relying on colour alone (decision D027). */}
+                    <span className="inline-flex items-center rounded-full px-2 py-0.5 text-xs font-medium whitespace-nowrap text-black" style={{ backgroundColor: color(l.verdict) }}>
+                      {t(verdictOf(l.verdict).label)}
+                    </span>
                   </TableCell>
                   {COLS.map((c) => (
                     <TableCell key={c.id} className="tabular-nums whitespace-nowrap">

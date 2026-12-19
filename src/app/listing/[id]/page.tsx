@@ -16,6 +16,7 @@ import { daysAgo, eur, eurSmall, land, m2, num, photoSrc, PRECISION_LABEL, price
 import { cn } from "@/lib/utils";
 import { READ_ONLY } from "@/lib/read-only";
 import { PriceCard } from "@/components/listings/price-card";
+import { useVerdictColor } from "@/lib/use-verdict-color";
 
 const ListingMap = dynamic(() => import("@/components/listings/listing-map"), { ssr: false });
 
@@ -55,6 +56,7 @@ export default function ListingPage({ params }: PageProps<"/listing/[id]">) {
   const router = useRouter();
   const search = useSearchParams();
   const { t, lang } = useLang();
+  const verdictColor = useVerdictColor();
   const [l, setL] = useState<Listing | null>(null);
   const [err, setErr] = useState<string | null>(null);
   const [nearbyBusy, setNearbyBusy] = useState(false);
@@ -253,7 +255,7 @@ export default function ListingPage({ params }: PageProps<"/listing/[id]">) {
                     onClick={() => patch({ verdict: v.id as Verdict })}
                     disabled={READ_ONLY}
                     className={cn("rounded-full border px-3 py-1 text-xs", l.verdict === v.id ? "font-semibold text-black" : "text-muted-foreground")}
-                    style={l.verdict === v.id ? { backgroundColor: v.color, borderColor: v.color } : undefined}
+                    style={l.verdict === v.id ? { backgroundColor: verdictColor(v.id), borderColor: verdictColor(v.id) } : undefined}
                   >
                     {t(v.label)}
                   </button>

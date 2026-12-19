@@ -26,13 +26,30 @@ export const eurSmall = (n: number | null | undefined) =>
 
 export const photoSrc = (p: { file: string | null; sourceUrl: string }) => (p.file ? `/api/photos/${p.file}` : p.sourceUrl);
 
-export const VERDICTS: Array<{ id: Verdict; label: { en: string; fa: string }; color: string }> = [
-  { id: "new", label: { en: "New", fa: "جدید" }, color: "#60a5fa" },
-  { id: "interested", label: { en: "Interested", fa: "علاقه‌مند" }, color: "#f59e0b" },
-  { id: "visit", label: { en: "Want to visit", fa: "برای بازدید" }, color: "#a78bfa" },
-  { id: "favourite", label: { en: "Favourite", fa: "مورد علاقه" }, color: "#22c55e" },
-  { id: "rejected", label: { en: "Rejected", fa: "رد شده" }, color: "#6b7280" },
+/**
+ * Verdict colours (decision D027). "New" is neutral grey because most houses have no decision yet, so your shortlist
+ * stands out. The three positive verdicts use the first three slots of the validated chart palette
+ * (dataviz skill, checked with validate_palette.js in both themes, safe for colour-blind readers).
+ * Every coloured mark also has a text label.
+ */
+export const VERDICTS: Array<{ id: Verdict; label: { en: string; fa: string }; color: { dark: string; light: string } }> = [
+  { id: "new", label: { en: "New", fa: "جدید" }, color: { dark: "#8a8a8a", light: "#8a8a8a" } },
+  { id: "interested", label: { en: "Interested", fa: "علاقه‌مند" }, color: { dark: "#338ced", light: "#257de0" } },
+  { id: "visit", label: { en: "Want to visit", fa: "برای بازدید" }, color: { dark: "#e76624", light: "#f47230" } },
+  { id: "favourite", label: { en: "Favourite", fa: "مورد علاقه" }, color: { dark: "#00a888", light: "#00b894" } },
+  { id: "rejected", label: { en: "Rejected", fa: "رد شده" }, color: { dark: "#4b4b4b", light: "#b4b4b4" } },
 ];
+/**
+ * A short place name for charts. Idealista sometimes puts the street or neighbourhood before the town
+ * ("Avda Pescia - Ctra de Frigiliana, Nerja"), so the part after the last comma is used.
+ */
+export const shortTown = (l: Pick<Listing, "location" | "title">) => {
+  const full = l.location.municipality ?? l.location.district ?? l.title;
+  return full.split(",").pop()!.trim() || full;
+};
+
+/** Order for sorting: your strongest verdict first. */
+export const VERDICT_RANK: Record<Verdict, number> = { favourite: 0, visit: 1, interested: 2, new: 3, rejected: 4 };
 export const verdictOf = (v: Verdict) => VERDICTS.find((x) => x.id === v) ?? VERDICTS[0];
 
 export const PRECISION_LABEL: Record<string, { en: string; fa: string }> = {

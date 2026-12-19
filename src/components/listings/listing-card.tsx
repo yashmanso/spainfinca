@@ -1,7 +1,9 @@
 "use client";
 import { LLink as Link } from "@/components/layout/llink";
 import { useLang } from "@/lib/i18n";
-import { ImageOff, MapPin } from "lucide-react";
+import { Baby, Globe2, GraduationCap, ImageOff, MapPin, ShoppingCart } from "lucide-react";
+import { useVerdictColor } from "@/lib/use-verdict-color";
+import type { PlaceCategory } from "@/lib/types";
 import { Badge } from "@/components/ui/badge";
 import type { Listing } from "@/lib/types";
 import { eur, eurSmall, land, m2, photoSrc, pricePerLandM2, pricePerM2, verdictOf } from "@/lib/format";
@@ -30,6 +32,7 @@ function Photo({ l, role }: { l: Listing; role: "view" | "house" }) {
 export function ListingCard({ l, selected, onHover }: { l: Listing; selected?: boolean; onHover?: (id: string | null) => void }) {
   const { t } = useLang();
   const v = verdictOf(l.verdict);
+  const color = useVerdictColor();
   const ppm = pricePerM2(l);
   const change = priceChange(l);
   return (
@@ -48,7 +51,7 @@ export function ListingCard({ l, selected, onHover }: { l: Listing; selected?: b
           <div className="text-lg font-semibold tabular-nums">{eur(l.facts.price)}</div>
           <div className="truncate text-sm" dir="auto">{l.title}</div>
         </div>
-        <Badge style={{ backgroundColor: v.color, color: "#0b0b0b" }}>{t(v.label)}</Badge>
+        <Badge style={{ backgroundColor: color(l.verdict), color: "#0b0b0b" }}>{t(v.label)}</Badge>
       </div>
       <div className="mt-1 flex flex-wrap gap-x-3 gap-y-0.5 text-xs text-muted-foreground tabular-nums">
         <span>{m2(l.facts.builtArea)} {t({ en: "built", fa: "زیربنا" })}</span>
@@ -68,10 +71,34 @@ export function ListingCard({ l, selected, onHover }: { l: Listing; selected?: b
             {change.pct < 0 ? t({ en: "Dropped", fa: "کاهش" }) : t({ en: "Rose", fa: "افزایش" })} {Math.abs(change.pct)}%
           </Badge>
         )}
-        {l.nearby?.places.internationalSchool.length ? (
-          <Badge variant="outline">{t({ en: "Intl school", fa: "مدرسهٔ بین‌المللی" })} {l.nearby.places.internationalSchool[0].km} km</Badge>
-        ) : null}
       </div>
+      {l.nearby && !l.nearby.error && <NearbyRow l={l} />}
     </Link>
+  );
+}
+
+const NEARBY: Array<{ id: PlaceCategory; icon: React.ReactNode; label: { en: string; fa: string } }> = [
+  { id: "supermarket", icon: <ShoppingCart className="size-3" />, label: { en: "Supermarket", fa: "سوپرمارکت" } },
+  { id: "kindergarten", icon: <Baby className="size-3" />, label: { en: "Kindergarten", fa: "مهدکودک" } },
+  { id: "school", icon: <GraduationCap className="size-3" />, label: { en: "School", fa: "مدرسه" } },
+  { id: "internationalSchool", icon: <Globe2 className="size-3" />, label: { en: "Intl school", fa: "مدرسهٔ بین‌المللی" } },
+];
+
+/** Nearest supermarket, kindergarten, school and international school, with driving minutes when known (decision D027). */
+function NearbyRow({ l }: { l: Listing }) {
+  const { t } = useLang();
+  return (
+    <div className="mt-2 grid grid-cols-2 gap-x-3 gap-y-0.5 border-t pt-2 text-xs text-muted-foreground">
+      {NEARBY.map((c) => {
+        const p = l.nearby!.places[c.id][0];
+        return (
+          <span key={c.id} className="flex min-w-0 items-center gap-1" title={p ? `${t(c.label)}: ${p.name}` : t(c.label)}>
+            {c.icon}
+            <span className="truncate">{t(c.label)}</span>
+            <span className="ms-auto shrink-0 tabular-nums text-foreground">{p ? (p.driveMin !== null ? `${p.driveMin}′` : `${p.km} km`) : "–"}</span>
+          </span>
+        );
+      })}
+    </div>
   );
 }

@@ -27,7 +27,7 @@ const INTERNATIONAL_RADIUS_M = 70_000;
 
 /**
  * One query, two parts (decision D016).
- * Supermarkets and kindergartens within 15 km. Every school inside a box of about 70 km around the house.
+ * Supermarkets, kindergartens and childcare (guarderías) within 15 km. Every school inside a box of about 70 km around the house.
  * Filtering school names on the server took about 70 seconds and timed out, while fetching all schools in a box
  * takes about 13 seconds, so the names are matched here instead (in categorise).
  */
@@ -39,6 +39,7 @@ export function overpassQuery(lat: number, lng: number): string {
   return `[out:json][timeout:90];(
 nwr["shop"="supermarket"]${a};
 nwr["amenity"="kindergarten"]${a};
+nwr["amenity"="childcare"]${a};
 nwr["amenity"="school"]${box};
 );out center tags;`;
 }
@@ -66,7 +67,8 @@ export function categorise(origin: { lat: number; lng: number }, elements: OsmEl
     if (seen.has(key)) continue;
     seen.add(key);
     if (t.shop === "supermarket") buckets.supermarket.push(place);
-    else if (t.amenity === "kindergarten") buckets.kindergarten.push(place);
+    // Spanish nurseries (guarderías) are often tagged childcare instead of kindergarten (decision D027).
+    else if (t.amenity === "kindergarten" || t.amenity === "childcare") buckets.kindergarten.push(place);
     else if (t.amenity === "school" || t["school:type"]) {
       const international = re.test(name) || /international/i.test(t["school:type"] ?? "");
       // The box has corners beyond 70 km, so the distance is checked here.

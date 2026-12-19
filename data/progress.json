@@ -67,6 +67,11 @@
       "id": "P10",
       "name": "Farsi under /fa and phone layout",
       "status": "done"
+    },
+    {
+      "id": "P11",
+      "name": "Compare redesign, verdict colours, nearby on cards, refresh all",
+      "status": "done"
     }
   ],
   "steps": [
@@ -307,6 +312,27 @@
       "tokens": 12000,
       "kind": "estimate",
       "decision": "D026"
+    },
+    {
+      "phase": "P11",
+      "action": "Read dataviz guidance; checked data spread (land 300 m\u00b2 to 8.9 ha); validated verdict colours (old pair failed for colour-blind readers)",
+      "tokens": 25000,
+      "kind": "estimate",
+      "decision": "D027"
+    },
+    {
+      "phase": "P11",
+      "action": "Built value map (log land, medians), ranking chart, verdict column, filter row; nearby row on cards; childcare as kindergarten",
+      "tokens": 60000,
+      "kind": "estimate",
+      "decision": "D027"
+    },
+    {
+      "phase": "P11",
+      "action": "Re-read all 25 saved pages and looked up nearby places again",
+      "tokens": 10000,
+      "kind": "estimate",
+      "decision": "D027"
     }
   ]
 }

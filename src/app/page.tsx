@@ -12,6 +12,7 @@ import { VERDICTS } from "@/lib/format";
 import { READ_ONLY } from "@/lib/read-only";
 import { useLang } from "@/lib/i18n";
 import { LLink } from "@/components/layout/llink";
+import { useVerdictColor } from "@/lib/use-verdict-color";
 import type { Listing, Verdict } from "@/lib/types";
 import { cn } from "@/lib/utils";
 
@@ -26,6 +27,7 @@ type SortKey = "added" | "price" | "plot" | "ppm";
 export default function HomePage() {
   const { listings, error, reload } = useListings();
   const { t } = useLang();
+  const verdictColor = useVerdictColor();
   const [hidden, setHidden] = useState<Verdict[]>(["rejected"]);
   const [maxPrice, setMaxPrice] = useState("");
   const [minPlot, setMinPlot] = useState("");
@@ -101,7 +103,7 @@ export default function HomePage() {
             onClick={() => toggle(v.id)}
             className={cn("flex items-center gap-1.5 rounded-full border px-2.5 py-0.5 text-xs", hidden.includes(v.id) && "opacity-40 line-through")}
           >
-            <span className="size-2.5 rounded-full" style={{ backgroundColor: v.color }} />
+            <span className="size-2.5 rounded-full" style={{ backgroundColor: verdictColor(v.id) }} />
             {t(v.label)}
           </button>
         ))}

@@ -4,8 +4,9 @@ import { Circle, CircleMarker, LayersControl, MapContainer, Popup, TileLayer, us
 import { useTheme } from "next-themes";
 import { LLink as Link } from "@/components/layout/llink";
 import { useLang } from "@/lib/i18n";
+import { useVerdictColor } from "@/lib/use-verdict-color";
 import type { Listing } from "@/lib/types";
-import { eur, land, m2, photoSrc, PRECISION_LABEL, verdictOf } from "@/lib/format";
+import { eur, land, m2, photoSrc, PRECISION_LABEL } from "@/lib/format";
 
 /** Centre of Andalusia, roughly between Granada, Málaga and Almería. */
 const ANDALUSIA: [number, number] = [37.2, -4.3];
@@ -35,6 +36,7 @@ export default function ListingMap({
 }) {
   const { resolvedTheme } = useTheme();
   const { t, fa } = useLang();
+  const verdictColor = useVerdictColor();
   const dark = resolvedTheme !== "light";
   const placed = listings.filter((l) => l.location.lat !== null && l.location.lng !== null);
   const points = placed.map((l) => [l.location.lat!, l.location.lng!] as [number, number]);
@@ -62,7 +64,7 @@ export default function ListingMap({
       <FitBounds points={points} focus={focus} />
       {placed.map((l) => {
         const pos: [number, number] = [l.location.lat!, l.location.lng!];
-        const color = verdictOf(l.verdict).color;
+        const color = verdictColor(l.verdict);
         const house = l.photos.find((p) => p.role === "house") ?? l.photos[0];
         const popup = (
           <Popup>
